@@ -677,6 +677,10 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 4px;
   }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
   .border-l-\[14px\] {
     border-left-style: var(--tw-border-style);
     border-left-width: 14px;
@@ -707,6 +711,9 @@
   }
   .border-zinc-300 {
     border-color: var(--color-zinc-300);
+  }
+  .border-l-marca {
+    border-left-color: var(--color-marca);
   }
   .\!bg-marca {
     background-color: var(--color-marca) !important;
@@ -1207,6 +1214,9 @@
     }
     .lg\:grid-cols-8 {
       grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-\[1\.5fr_1fr\] {
+      grid-template-columns: 1.5fr 1fr;
     }
   }
 }

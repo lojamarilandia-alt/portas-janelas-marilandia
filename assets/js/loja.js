@@ -52,9 +52,9 @@ const PRODUTO = document.body.dataset.produto || "";   // preenchido nas página
 function card(p) {
   const v = menor(p), varia = p.v.some(x => x.p !== v.p), d = desc(v), md = maiorDesc(p);
   return `<article data-abrir="${p.f}" class="cursor-pointer relative flex min-w-0 flex-col rounded-xl border-2 border-transparent bg-white p-3 transition hover:border-marca hover:shadow-lg">
-  <div class="relative"><a href="${p.url}" tabindex="-1"><img src="${p.k}" alt="${E(p.t)}" width="720" height="720" loading="lazy" decoding="async" class="aspect-square h-auto w-full rounded-lg object-cover"></a>${p.i.length > 1 ? `<span class="pointer-events-none absolute bottom-1 right-1 rounded-full bg-grafite/75 px-2 py-0.5 text-[10px] font-bold text-white">📷 ${p.i.length} imagens</span>` : ""}${p.il ? `<span class="pointer-events-none absolute bottom-1 left-1 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold">Foto ilustrativa</span>` : ""}</div>
+  <div class="relative"><a href="${p.url}" data-modal="${p.f}" tabindex="-1"><img src="${p.k}" alt="${E(p.t)}" width="720" height="720" loading="lazy" decoding="async" class="aspect-square h-auto w-full rounded-lg object-cover"></a>${p.i.length > 1 ? `<span class="pointer-events-none absolute bottom-1 right-1 rounded-full bg-grafite/75 px-2 py-0.5 text-[10px] font-bold text-white">📷 ${p.i.length} imagens</span>` : ""}${p.il ? `<span class="pointer-events-none absolute bottom-1 left-1 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold">Foto ilustrativa</span>` : ""}</div>
   ${md ? `<span class="absolute left-3 top-3 rounded bg-urgente px-2 py-1 text-xs font-bold text-white">${d ? "" : "até "}${d || md}% OFF</span>` : ""}${coracao(p)}
-  <h3 class="mt-2 text-sm font-bold leading-snug"><a href="${p.url}" class="hover:underline">${E(p.t)}</a></h3>
+  <h3 class="mt-2 text-sm font-bold leading-snug"><a href="${p.url}" data-modal="${p.f}" class="hover:underline">${E(p.t)}</a></h3>
   <p class="resumo mt-1.5 text-xs leading-5 text-zinc-600">${E(p.r)}</p>
   <p class="mt-2 text-[11px] font-semibold text-acao">✔ Qualidade Comprovada • Envio Seguro</p>
   <div class="mt-auto pt-3"><p class="h-5 text-xs text-zinc-500">${varia ? "A partir de" : d ? `<s>${R(v.o)}</s>` : ""}</p><p class="text-2xl font-extrabold">${R(v.p)}</p><p class="text-xs text-zinc-500">${parcelamento()}</p>
@@ -68,14 +68,14 @@ function modal() {
   const p = aberto, v = variante, chaves = [...new Set(p.v.flatMap(x => Object.keys(x.a)))];
   const rel = P.filter(x => x.c === p.c && x !== p).slice(0, 4);
   $("#modal").innerHTML = `<div class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-zinc-200 bg-white px-4 py-3"><p class="truncate text-xs text-zinc-500">${E(p.c)}</p><button data-fechar class="cursor-pointer text-sm font-bold">Fechar ✕</button></div>
-  <article class="p-4 md:p-6"><div class="grid gap-6 md:grid-cols-2"><div class="min-w-0"><div class="relative"><div class="zoom rounded-xl border border-zinc-200 bg-white"><img src="${p.i[fotoAtual]}" alt="${E(p.t)}" class="aspect-square w-full object-contain"></div>${coracao(p)}</div><p class="mt-1 min-h-4 text-xs text-zinc-500">${E(p.l[fotoAtual])}</p>${p.i.length > 1 ? `<div class="mt-2 grid grid-cols-5 gap-2">${p.i.map((u, i) => `<button class="pill min-w-0 !p-1" data-foto="${i}" aria-pressed="${i === fotoAtual}" aria-label="${E(p.l[i] || "Foto " + (i + 1))}"><img src="${u}" alt="" loading="lazy" decoding="async" class="aspect-square w-full object-contain"></button>`).join("")}</div>` : ""}</div>
+  <article class="p-4 md:p-6"><div class="grid gap-6 md:grid-cols-2"><div class="min-w-0"><div class="relative"><div class="zoom rounded-xl border border-zinc-200 bg-white"><img src="${p.i[fotoAtual]}" alt="${E(p.t)}" loading="lazy" decoding="async" class="aspect-square w-full object-cover"></div>${coracao(p)}</div><p class="mt-1 min-h-4 text-xs text-zinc-500">${E(p.l[fotoAtual])}</p>${p.i.length > 1 ? `<div class="mt-2 grid grid-cols-5 gap-2">${p.i.map((u, i) => `<button class="pill min-w-0 !p-1" data-foto="${i}" aria-pressed="${i === fotoAtual}" aria-label="${E(p.l[i] || "Foto " + (i + 1))}"><img src="${u}" alt="" loading="lazy" decoding="async" class="aspect-square w-full object-cover"></button>`).join("")}</div>` : ""}</div>
   <div class="min-w-0"><h2 class="text-xl font-extrabold md:text-2xl">${E(p.t)}</h2><p class="mt-2 text-sm text-zinc-600">${E(p.r)}</p>
   ${chaves.map(k => `<fieldset class="mt-4"><legend class="mb-1.5 text-xs font-bold uppercase tracking-wide">${k === "Tamanho" ? "Medida" : k === "Lado" ? "Lado de abertura" : E(k)}: <span class="font-semibold text-zinc-500">${E(v.a[k])}</span></legend><div class="flex flex-wrap gap-2">${[...new Set(p.v.map(x => x.a[k]))].map(o => `<button class="pill" data-k="${E(k)}" data-o="${E(o)}" aria-pressed="${v.a[k] === o}">${E(o)}</button>`).join("")}</div></fieldset>${k === "Lado" ? AJUDA_LADO : ""}`).join("")}
   <div class="mt-4">${desc(v) ? `<s class="mr-2 text-sm text-zinc-400">${R(v.o)}</s><span class="rounded bg-urgente px-2 py-0.5 text-xs font-bold text-white">${desc(v)}% OFF</span>` : ""}<p class="text-4xl font-extrabold">${R(v.p)}</p><p class="text-sm text-zinc-500">${parcelamento()}</p></div>
   <button class="btn mt-4 w-full bg-acao text-base text-white hover:bg-grafite" data-comprar="${v.s}"><i data-lucide="shopping-cart" class="size-5"></i>Comprar</button>
-  <a class="btn mt-2 w-full border-2 border-grafite" target="_blank" rel="noopener" href="${zap(`Olá! Tenho uma dúvida sobre ${p.t} (${v.n}) [${v.s}]`)}">Tirar dúvida pelo WhatsApp</a><div class="mt-3 rounded-xl border-2 border-marca bg-claro p-3 text-xs"><p><b>🏬 Retirada gratuita na loja física</b> (bairro Tirol, Belo Horizonte - MG)</p><p class="mt-1">🚚 Ou entrega por transportadora, com frete sob consulta</p></div><p class="mt-3 text-xs font-semibold text-acao">✔ Atendimento Especializado via WhatsApp • Envio Seguro • Qualidade Comprovada • Parcelamento Facilitado</p><p class="mt-2 text-xs text-zinc-500">Código ${E(v.s)}. Imagens ilustrativas.</p></div></div>
-  <div class="texto mt-4 max-w-3xl text-sm"><h2>Sobre o produto</h2><p>${E(p.d.intro)}</p>${p.d.ficha ? `<h2>Especificações</h2><table class="w-full text-left">${p.d.ficha.map(([a, b]) => `<tr class="border-b border-zinc-200"><th class="w-2/5 py-2 pr-3 align-top">${E(a)}</th><td class="py-2">${E(b)}</td></tr>`).join("")}</table>` : ""}<h2>Diferenciais técnicos</h2><ul>${p.d.itens.map(x => `<li>${E(x)}</li>`).join("")}</ul>${p.d.inclui ? `<h2>Itens inclusos</h2><p>${E(p.d.inclui)}</p>` : ""}<h2>Perguntas frequentes sobre este produto</h2>${p.d.faq.map(([q, a]) => `<details class="border-b border-zinc-200 py-2" open><summary class="cursor-pointer font-bold">${E(q)}</summary><p class="mt-1">${E(a)}</p></details>`).join("")}</div>
-  <p class="mt-4"><a class="font-bold underline" href="${p.url}">Abrir a página completa deste produto</a></p><h2 class="mb-3 mt-8 text-lg font-extrabold">Produtos relacionados</h2><div class="grid grid-cols-2 gap-3 md:grid-cols-4">${rel.map(x => `<a href="#produto-${x.f}" class="min-w-0 rounded-xl border-2 border-zinc-200 p-2 text-xs font-bold hover:border-marca"><img src="${x.k}" alt="" loading="lazy" decoding="async" class="aspect-square w-full rounded-lg object-cover">${E(x.t)}<span class="mt-1 block text-base">${R(menor(x).p)}</span></a>`).join("")}</div></article>`;
+  <a class="btn mt-2 w-full border-2 border-grafite" target="_blank" rel="noopener" href="${zap(`Olá! Tenho uma dúvida sobre ${p.t} (${v.n}) [${v.s}]`)}">Tirar dúvida pelo WhatsApp</a><a class="aviso-obra mt-3 block rounded-xl border border-zinc-300 border-l-4 border-l-marca bg-white p-3 text-xs leading-5 hover:bg-claro" target="_blank" rel="noopener" href="${zap(`Olá! Estou comprando para obra ou em quantidade e quero cotar um pacote com o produto: ${p.t}`)}">🏗️ <b>Comprando para obra ou em quantidade?</b> Condições especiais para construtores, engenheiros e empreiteiros. <span class="font-bold underline">Cotar pacote no WhatsApp →</span></a><div class="mt-3 rounded-xl border-2 border-marca bg-claro p-3 text-xs"><p><b>🏬 Retirada gratuita na loja física</b> (bairro Tirol, Belo Horizonte - MG)</p><p class="mt-1">🚚 Ou entrega por transportadora, com frete sob consulta</p></div><p class="mt-3 text-xs font-semibold text-acao">✔ Atendimento Especializado via WhatsApp • Envio Seguro • Qualidade Comprovada • Parcelamento Facilitado</p><p class="mt-2 text-xs text-zinc-500">Código ${E(v.s)}. Imagens ilustrativas.</p></div></div>
+  <div class="texto mt-4 max-w-3xl text-sm"><h2>Sobre o produto</h2><p>${E(p.d.intro)}</p><h2>Diferenciais técnicos</h2><ul>${p.d.itens.map(x => { const i = x.indexOf(": "); return `<li><b>${E(x.slice(0, i))}:</b> ${E(x.slice(i + 2))}</li>`; }).join("")}</ul>${p.d.inclui ? `<h2>Itens inclusos</h2><p>${E(p.d.inclui)}</p>` : ""}<h2>Perguntas frequentes sobre este produto</h2>${p.d.faq.map(([q, a]) => `<details class="border-b border-zinc-200 py-2" open><summary class="cursor-pointer font-bold">${E(q)}</summary><p class="mt-1">${E(a)}</p></details>`).join("")}</div>
+  <p class="mt-4"><a class="font-bold underline" href="${p.url}">Abrir a página completa deste produto</a></p><h2 class="mb-3 mt-8 text-lg font-extrabold">Produtos relacionados</h2><div class="grid grid-cols-2 gap-3 md:grid-cols-4">${rel.map(x => `<a href="${x.url}" data-modal="${x.f}" class="min-w-0 rounded-xl border-2 border-zinc-200 p-2 text-xs font-bold hover:border-marca"><img src="${x.k}" alt="" loading="lazy" decoding="async" class="aspect-square w-full rounded-lg object-cover">${E(x.t)}<span class="mt-1 block text-base">${R(menor(x).p)}</span></a>`).join("")}</div></article>`;
   icones();
 }
 
@@ -170,8 +170,13 @@ function rota() {
   else { ver("home"); if (h === "#inicio") scrollTo({ top: 0, behavior: "instant" }); else document.getElementById(chave)?.scrollIntoView(); }
   icones();
 }
+function abrirProduto(f) {
+  if (!PRODUTO) { if (location.hash === "#produto-" + f) rota(); else location.hash = "produto-" + f; return; }
+  aberto = prod(f); variante = menor(aberto); fotoAtual = 0; modal();
+  if (!$("#modal").open) $("#modal").showModal(); $("#modal").scrollTop = 0;
+}
 function fecharProduto() { // volta ao endereço da tela que estava aberta
-  aberto = null; document.title = TITULO;
+  aberto = null; if (!PRODUTO) document.title = TITULO;
   if (location.hash.startsWith("#produto-")) { try { history.replaceState(null, "", vista); } catch (e) { location.hash = vista; } }
 }
 
@@ -203,6 +208,12 @@ const INFO = {
 
 /* ===== EVENTOS ===== */
 document.addEventListener("click", ev => {
+  const lp = ev.target.closest("a[data-modal]");
+  if (lp) {
+    // Ctrl, Cmd, Shift ou outro botão: o navegador abre a página do produto normalmente
+    if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault(); abrirProduto(lp.dataset.modal); return;
+  }
   // nas páginas de produto, os atalhos "#..." levam de volta à loja
   const ancora = PRODUTO && ev.target.closest('a[href^="#"]');
   if (ancora) { ev.preventDefault(); location.href = BASE + "index.html" + ancora.getAttribute("href"); return; }
