@@ -211,6 +211,9 @@
   }
 }
 @layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
   .absolute {
     position: absolute;
   }
@@ -247,11 +250,17 @@
   .right-0 {
     right: 0px;
   }
+  .right-1 {
+    right: var(--spacing);
+  }
   .right-2 {
     right: calc(var(--spacing) * 2);
   }
   .right-4 {
     right: calc(var(--spacing) * 4);
+  }
+  .bottom-1 {
+    bottom: var(--spacing);
   }
   .bottom-3 {
     bottom: calc(var(--spacing) * 3);
@@ -261,6 +270,9 @@
   }
   .-left-3 {
     left: calc(var(--spacing) * -3);
+  }
+  .left-1 {
+    left: var(--spacing);
   }
   .left-3 {
     left: calc(var(--spacing) * 3);
@@ -427,6 +439,9 @@
   .h-52 {
     height: calc(var(--spacing) * 52);
   }
+  .h-auto {
+    height: auto;
+  }
   .h-full {
     height: 100%;
   }
@@ -435,6 +450,9 @@
   }
   .max-h-\[94vh\] {
     max-height: 94vh;
+  }
+  .min-h-4 {
+    min-height: calc(var(--spacing) * 4);
   }
   .w-2\/5 {
     width: calc(2 / 5 * 100%);
@@ -529,6 +547,9 @@
   }
   .grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -690,6 +711,12 @@
   .bg-grafite {
     background-color: var(--color-grafite);
   }
+  .bg-grafite\/75 {
+    background-color: color-mix(in srgb, #18181B 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-grafite) 75%, transparent);
+    }
+  }
   .bg-marca {
     background-color: var(--color-marca);
   }
@@ -703,6 +730,12 @@
     background-color: color-mix(in srgb, #fff 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-white) 50%, transparent);
+    }
+  }
+  .bg-white\/90 {
+    background-color: color-mix(in srgb, #fff 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 90%, transparent);
     }
   }
   .object-contain {
@@ -1374,3 +1407,5 @@
   .pulsa{animation:pisca 2s ease-in-out infinite} @keyframes pisca{50%{box-shadow:0 0 0 8px rgb(220 38 38/.25)}}
   @media (max-width:767px){.cena,.z1,.z2,.z3,.fundo,.veu{transform:none}.fundo,.veu{inset:0;width:100%;height:100%}.veu{background:linear-gradient(rgb(9 9 11/.88),rgb(9 9 11/.78))}}
   @media (prefers-reduced-motion:reduce){.flutua,.pulsa{animation:none}.cena{transform:none}html{scroll-behavior:auto}.pin::before{animation:none}}
+
+.zoom{overflow:hidden;cursor:zoom-in}.zoom img{transition:transform .35s ease;transform-origin:var(--ox,50%) var(--oy,50%)}@media (hover:hover){.zoom:hover img{transform:scale(1.8)}}@media (prefers-reduced-motion:reduce){.zoom img{transition:none}}
