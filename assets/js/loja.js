@@ -48,6 +48,8 @@ const comItens = k => P.some(FILTROS[k][1]);
 
 /* ===== C. CARD DE PRODUTO ===== */
 const coracao = p => { const on = favs.includes(p.f); return `<button class="absolute right-2 top-2 cursor-pointer rounded-full bg-white px-2.5 py-1 text-xl leading-6 shadow ${on ? "text-urgente" : ""}" data-fav="${p.f}" aria-pressed="${on}" aria-label="Favoritar">${on ? "♥" : "♡"}</button>`; };
+const tplLista = document.getElementById("tpl-lista");   // filtro e ordenação ficam fora da tela até serem usados
+if (tplLista) document.getElementById("lista").append(tplLista.content);
 const PRODUTO = document.body.dataset.produto || "";   // preenchido nas páginas de produto
 function card(p) {
   const v = menor(p), varia = p.v.some(x => x.p !== v.p), d = desc(v), md = maiorDesc(p);
@@ -88,17 +90,17 @@ const AMBIENTES = [
 /* ===== HERO 3D ===== */
 // [foto de fundo, produto em destaque, título, texto, botão, destino]
 const SLIDES = [
-  ["sala", "p007", "Sua casa merece a entrada perfeita: Design, Segurança e Qualidade Comprovada", "Portas, janelas e basculantes para valorizar a sua obra.", "Explorar Ofertas Agora →", "#lista-ofertas"],
+  ["sala", "p007", "Portas e Janelas em Belo Horizonte e Grande BH: Design, Segurança e Qualidade", "Atendimento presencial no Tirol (Barreiro - BH) e entregas rápidas em toda a Grande BH.", "Explorar Ofertas Agora →", "#lista-ofertas"],
   ["quarto", "p013", "Quartos com ventilação, privacidade e proteção", "Modelos com grade e venezianas em várias medidas.", "Ver janelas com grade →", "#lista-grade"],
   ["kit", "p003", "Kits prontos para adiantar a sua obra", "Compare os conjuntos e confirme os itens de cada um.", "Ver kits prontos →", "#lista-kits"]
 ];
 let slide = 0, pausado = matchMedia("(prefers-reduced-motion: reduce)").matches, sobre = false;
 function carrossel() {
   const [img, f, t, s, cta, h] = SLIDES[slide], p = prod(f), v = menor(p), tag = slide ? "h2" : "h1";
-  $("#slides").innerHTML = `<img class="fundo" src="${AMB[img]}" alt=""><div class="veu"></div>
+  $("#slides").innerHTML = `${slide ? `<h1 class="sr-only">${SLIDES[0][2]}</h1>` : ""}<img class="fundo" src="${AMB[img]}" alt=""><div class="veu"></div>
   <div class="wrap relative grid items-center gap-8 pb-20 pt-10 md:min-h-[500px] md:grid-cols-[1.3fr_1fr] [transform-style:preserve-3d]">
     <div class="z2 min-w-0 text-white">${CONFIG.seloHero ? `<span class="pulsa inline-block rounded-full bg-urgente px-4 py-1.5 text-xs font-extrabold tracking-wider">${CONFIG.seloHero}</span>` : ""}
-      <${tag} class="mt-4 text-3xl font-extrabold leading-tight [text-shadow:0_4px_18px_rgb(0_0_0/.7)] md:text-5xl">${t}</${tag}><p class="mt-3 max-w-lg text-zinc-200">${s}</p>
+      <${tag} class="mt-4 text-3xl font-extrabold leading-tight [text-shadow:0_4px_18px_rgb(0_0_0/.7)] ${t.length > 50 ? "md:text-4xl" : "md:text-5xl"}">${t}</${tag}><p class="mt-3 max-w-lg text-zinc-200">${s}</p>
       <a href="${h}" class="btn mt-6 border-b-4 border-yellow-600 bg-marca px-7 py-4 text-base text-grafite shadow-xl hover:brightness-105 active:translate-y-1 active:border-b-0">${cta}</a></div>
     <div class="z1 relative mx-auto w-full max-w-[300px] [transform-style:preserve-3d]">
       <div class="z3 absolute -left-3 -top-4 z-10 -rotate-6 rounded-xl border-b-4 border-red-900 bg-urgente px-4 py-2 text-center font-extrabold leading-tight text-white shadow-2xl">${maiorDesc(p) ? `ATÉ ${maiorDesc(p)}% OFF<span class="block text-[10px] font-semibold">neste produto</span>` : "OFERTA"}</div>
