@@ -6,7 +6,7 @@
     var q = new URLSearchParams(location.search);
     termo = q.get("busca") || q.get("q") || "";
     if (!termo) {
-      var genericas = ["produtos", "produto", "products", "categorias", "categoria", "collections", "search", "busca", "page", "us", "br", "index"];
+      var genericas = ["guias", "produtos", "produto", "products", "categorias", "categoria", "collections", "search", "busca", "page", "us", "br", "index"];
       var partes = decodeURIComponent(location.pathname).split("/").map(function (s) { return s.replace(/\.(html?|php)$/i, ""); })
         .filter(function (s) { return s && genericas.indexOf(s.toLowerCase()) < 0 && !/^\d+$/.test(s) && !/\.[a-z0-9]{2,4}$/i.test(s); });
       var ultima = (partes.pop() || "").toLowerCase();
