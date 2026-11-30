@@ -1,1 +1,19 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Página não encontrada | Marilândia</title><link rel="stylesheet" href="/assets/css/estilo.css"></head><body><main class="wrap py-16 text-center"><h1 class="h2s">Página não encontrada</h1><p class="mt-4"><a class="btn bg-marca" href="/">Voltar para a Loja</a></p></main></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Redirecionando | Marilândia</title>
+<script>(function () {
+  var base = "https://portasejanelasmarilandia.com.br";
+  var termo = "";
+  try {
+    var q = new URLSearchParams(location.search);
+    termo = q.get("busca") || q.get("q") || "";
+    if (!termo) {
+      var genericas = ["produtos", "produto", "products", "categorias", "categoria", "collections", "search", "busca", "page", "us", "br", "index"];
+      var partes = decodeURIComponent(location.pathname).split("/").map(function (s) { return s.replace(/\.(html?|php)$/i, ""); })
+        .filter(function (s) { return s && genericas.indexOf(s.toLowerCase()) < 0 && !/^\d+$/.test(s) && !/\.[a-z0-9]{2,4}$/i.test(s); });
+      var ultima = (partes.pop() || "").toLowerCase();
+      var institucionais = ["portas-e-janelas-marilandia", "quem-somos", "perguntas-frequentes", "politica-de-privacidade", "trocas-e-devolucoes"];
+      if (institucionais.indexOf(ultima) < 0) termo = ultima.replace(/[-_+]+/g, " ").trim();
+    }
+  } catch (e) {}
+  window.location.replace(termo ? base + "/?busca=" + encodeURIComponent(termo.slice(0, 100)) : base + "/");
+})();</script>
+<link rel="stylesheet" href="/assets/css/estilo.css"></head><body><main class="wrap py-16 text-center"><h1 class="h2s">Estamos levando você à loja</h1><p class="mt-4"><a class="btn bg-marca" href="https://portasejanelasmarilandia.com.br/">Ir para a loja</a></p></main></body></html>

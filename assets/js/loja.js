@@ -125,10 +125,21 @@ const PAGINAS = {
 let vista = "#inicio", termo = "";
 const TITULO = document.title;
 const ver = id => ["home", "lista", "pagina"].forEach(x => $("#" + x).hidden = x !== id);
+const VAZIAS = ["de", "da", "do", "e", "c", "com", "em", "para", "a", "o", "cm"];
+function buscar(texto) {
+  const todas = N(texto).split(/[^a-z0-9,]+/).filter(Boolean);
+  const palavras = todas.filter(w => !VAZIAS.includes(w)).map(w => w.length > 3 ? w.replace(/s$/, "") : w);
+  if (!palavras.length) return todas.length ? [] : [...P];
+  const notas = P.map(p => { const alvo = N(p.t + " " + p.c); return [p, palavras.filter(w => alvo.includes(w)).length]; });
+  const exatos = notas.filter(([, n]) => n === palavras.length);
+  if (exatos.length) return exatos.map(([p]) => p);
+  const melhor = Math.max(...notas.map(([, n]) => n));
+  return melhor && melhor >= palavras.length / 2 ? notas.filter(([, n]) => n === melhor).map(([p]) => p) : [];
+}
 function listar() {
   const k = vista.startsWith("#lista-") ? vista.slice(7) : vista === "#favoritos" ? "favoritos" : "todos";
   const [nome, regra] = FILTROS[k] || FILTROS.todos;
-  let l = P.filter(p => regra(p) && (vista !== "#busca" || N(termo).split(/\s+/).every(w => N(p.t + " " + p.c).includes(w))));
+  let l = vista === "#busca" ? buscar(termo) : P.filter(regra);
   const o = +$("#ordem").value; if (o) l.sort((a, b) => o * (menor(a).p - menor(b).p));
   const t = vista === "#busca" ? `Resultados para "${termo}"` : nome;
   $("#titulo").textContent = $("#trilha").textContent = t;
@@ -258,7 +269,10 @@ setInterval(() => { if (!pausado && !sobre && !$("#home").hidden && !$("dialog[o
 $("#carrossel").onmouseenter = () => sobre = true; $("#carrossel").onmouseleave = () => sobre = false;
 $("#carrossel").addEventListener("pointermove", inclinar);
 $("#carrossel").addEventListener("pointerleave", () => ["--rx", "--ry", "--px", "--py"].forEach(v => $("#slides").style.removeProperty(v)));
-carrossel(); abas("todos"); rota();
+carrossel(); abas("todos");
+const pedido = (new URLSearchParams(location.search).get("busca") || "").trim().slice(0, 100);
+if (pedido) { termo = pedido; $("#q").value = pedido; history.replaceState(null, "", location.pathname + "#busca"); }
+rota();
 }
 icones();
 
