@@ -12,6 +12,8 @@ MAPA = {
     'porta-macica-tauari-diagonal': ('porta-macica-tauari-diagonal-82', {}),
     'dobradica-solufer-c-anel': ('dobradica-solufer', {'665481824': 'Com anel'}),
     'espuma-expansiva-500ml': ('espuma-expansiva-500ml', {}),
+    'maximo-ar-de-aluminio-branco': ('vitro-maxi-ar-branco', {'671212827': '50x50', '671212826': '60x60'}),
+    'porta-lambril-black-fechada-sem-vidro': ('porta-lambril-black-fechada-sem-vidro', {}),
 }
 def absoluto(m):
     atr, v = m.group(1), m.group(2)
