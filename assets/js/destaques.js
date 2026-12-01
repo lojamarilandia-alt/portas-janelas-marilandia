@@ -34,8 +34,7 @@
       <h3><a href="${p.url}" data-modal="${p.f}">${esc(p.t)}</a></h3>
       <p class="dq-med"><b>${rotulo}:</b> ${esc(lista)}</p>
       <div class="dq-base"><p class="dq-apartir">${varia ? "A partir de" : "Preço"}</p><p class="dq-preco">${reais(preco)}</p>
-      <a class="btn mt-3 w-full bg-acao text-white hover:bg-grafite" href="#produto-${p.f}">Escolher Medida e Comprar</a>
-      <a class="dq-ver" href="${p.url}">Ver página do produto</a></div></article>`;
+      <a class="btn mt-3 w-full bg-acao text-white hover:bg-grafite" href="#produto-${p.f}">Escolher Medida e Comprar</a></div></article>`;
   }
 
   const verTodos = document.getElementById("dq-vertodos");
