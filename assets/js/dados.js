@@ -4,7 +4,7 @@ const CONFIG = {
   whatsapp: "5531972592933",
   parcelas: 0,                    // ex.: 10 mostra "até 10x no cartão"
   seloHero: "QUALIDADE COMPROVADA",  // "" esconde o selo
-  tituloVitrine: "Destaques da Loja",
+  tituloVitrine: "Mais Produtos da Loja",
   lancamentos: ["p104","p106","p110","p101","p093","p099","p107","p094"] // códigos de produtos novos, ex.: ["p071","p083"]
 };
 const P = [
