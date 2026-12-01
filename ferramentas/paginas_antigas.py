@@ -24,16 +24,22 @@ MAPA = {
     'alcapao-metalon': ('alcapao-metalon', {'665473076': '60x60', '665473078': '60x80'}),
     'porta-lisa-com-primer-montada-com-batente-16-cm-e-fechadura': ('porta-lisa-com-primer-batente-16cm', {'677226761': '65x214', '677226763': '75x214'}),
     'porta-de-abrir-mista-com-postigo-grade-linha-universal-brasil': ('porta-mista-com-postigo-e-grade', {'1246021119': 'Sob consulta'}),
-    'janela-de-aco-veneziana-6-folhas-com-grade': ('janela-de-aco-veneziana-6-folhas-com-grade', {'1557036398': '100x100', '670351514': '100x200'}),
+    'janela-de-aco-veneziana-6-folhas-com-grade': ('janela-branca-veneziana-6-folhas-com-vidro-e-grade', {'670351510': '100x120', '670351512': '100x150'}),
+    'porta-de-aluminio-e-grade': ('porta-aluminio-social-brilhante-completa', {'671178631': '210x86'}),
     'maximo-ar-de-aluminio-branco': ('vitro-maxi-ar-branco', {'671212827': '50x50', '671212826': '60x60'}),
     'porta-lambril-black-fechada-sem-vidro': ('porta-lambril-black-fechada-sem-vidro', {}),
+}
+# endereço antigo que atende dois produtos: as variantes abaixo são levadas para a subpasta "consulta/"
+DESVIO = {
+    'janela-de-aco-veneziana-6-folhas-com-grade': ('janela-de-aco-veneziana-6-folhas-com-grade', {'1557036398': '100x100', '670351514': '100x200'}),
 }
 def absoluto(m):
     atr, v = m.group(1), m.group(2)
     if re.match(r'(#|/|[a-z][a-z0-9+.-]*:)', v, re.I) or not v: return m.group(0)
     return f'{atr}="{urllib.parse.urljoin("/produtos/pagina.html", v)}"'
 n = 0
-for antigo, (atual, variantes) in MAPA.items():
+def gerar(antigo, atual, variantes, sub='', desvio=()):
+    global n
     pagina = open(f'produtos/{atual}.html', encoding='utf-8').read()
     for opcao in variantes.values():
         assert f'data-po="{opcao}"' in pagina, (atual, opcao)
@@ -43,8 +49,16 @@ for antigo, (atual, variantes) in MAPA.items():
         js = ('<script>addEventListener("load",function(){var o=' + json.dumps(variantes) +
               '[new URLSearchParams(location.search).get("variant")];if(o){var b=document.querySelector(\'[data-po="\'+o+\'"]\');if(b)b.click()}})</script>')
         pagina = pagina.replace('</body>', js + '</body>', 1)
-    for pasta in (f'produtos/{antigo}', f'us/products/{antigo}'):
+    if desvio:
+        js = ('<script>if(' + json.dumps(list(desvio)) + '.indexOf(new URLSearchParams(location.search).get("variant"))>-1)'
+              f'location.replace("/produtos/{antigo}/consulta/"+location.search)</script>')
+        pagina = pagina.replace('<head>', '<head>' + js, 1)
+    for pasta in (f'produtos/{antigo}{sub}', f'us/products/{antigo}{sub}'):
         os.makedirs(pasta, exist_ok=True)
         open(f'{pasta}/index.html', 'w', encoding='utf-8').write(pagina)
         n += 1
+for antigo, (atual, variantes) in MAPA.items():
+    gerar(antigo, atual, variantes, desvio=DESVIO.get(antigo, ('', {}))[1])
+for antigo, (atual, variantes) in DESVIO.items():
+    gerar(antigo, atual, variantes, sub='/consulta')
 print('páginas antigas geradas', n)
