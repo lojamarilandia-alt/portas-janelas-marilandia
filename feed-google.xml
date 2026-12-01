@@ -1373,5 +1373,28 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
   </item>
+  <item>
+    <g:id>p126</g:id>
+    <g:title>Porta Pivotante Lambril Branca com Puxador</g:title>
+    <g:description>Porta Pivotante Lambril Branca com Puxador tem folha em lambril de alumínio branco, puxador vertical e fechadura com chave, para uma entrada larga e clara. É uma escolha para entradas, salas e acessos externos ou internos. Compare as opções e peça apoio à equipe da Marilândia, que atende o Barreiro e a Grande BH, para acertar a medida antes da compra.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/porta-pivotante-lambril-branca-com-puxador.html</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/porta-pivotante-lambril-branca-com-puxador.webp</g:image_link>
+    <g:additional_image_link>https://portasejanelasmarilandia.com.br/assets/img/porta-pivotante-lambril-branca-com-puxador-2.webp</g:additional_image_link>
+    <g:price>2590.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+  </item>
+  <item>
+    <g:id>p127</g:id>
+    <g:title>Porta Lambril com Vidro Fumê</g:title>
+    <g:description>Porta Lambril com Vidro Fumê combina folha em lambril de alumínio em tom escuro, visor vertical de vidro fumê e puxador comprido. É uma escolha para entradas, salas e acessos externos ou internos. Compare as opções e peça apoio à equipe da Marilândia, que atende o Barreiro e a Grande BH, para acertar a medida antes da compra.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/porta-lambril-com-vidro-fume.html</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/porta-lambril-com-vidro-fume.webp</g:image_link>
+    <g:price>1290.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+  </item>
 </channel>
 </rss>
