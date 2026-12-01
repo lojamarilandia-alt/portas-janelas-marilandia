@@ -1,6 +1,8 @@
-/* Vitrine "Destaques da Loja" da página inicial. Nomes, fotos, medidas e preços vêm de dados.js.
-   Para trocar um produto, mude o código na lista abaixo (os 2 primeiros de cada grupo aparecem em "Todos"). */
+/* Vitrine "Mais Acessados" da página inicial. Nomes, fotos, medidas e preços vêm de dados.js.
+   ACESSADOS = produtos com mais visualizações no Google Analytics (Páginas e telas), de 02/09 a 30/11/2026, em ordem.
+   Para atualizar a vitrine, troque os códigos nas listas abaixo. */
 (() => {
+  const ACESSADOS = ["p014", "p005", "p026", "p007", "p077", "p012", "p002", "p020", "p004", "p025"];
   const GRUPOS = {
     madeira: { ids: ["p107", "p104", "p106", "p032", "p056"], link: "#lista-m0", ver: "Ver todas as portas de madeira" },
     janelas: { ids: ["p044", "p033", "p013", "p022", "p064"], link: "categorias/janelas-de-aluminio.html", ver: "Ver todas as janelas de alumínio" },
@@ -25,12 +27,12 @@
     return ["Opções", curto(unicos(nomes.map(n => n.replace(/(\d)\s*(cm|ml|L)\b/g, "$1 $2"))), " · ")];
   }
 
-  function cartao(id) {
+  function cartao(id, selo) {
     const p = P.find(x => x.f === id);
     if (!p) return "";
     const preco = Math.min(...p.v.map(v => v.p)), varia = p.v.some(v => v.p !== preco), [rotulo, lista] = medidas(p);
     return `<article class="dq-card cursor-pointer" data-abrir="${p.f}">
-      <div class="dq-foto"><span class="dq-selo">★ Destaque</span><a href="${p.url}" data-modal="${p.f}" tabindex="-1"><img src="${p.k}" alt="${esc(p.t)}" width="720" height="720" loading="lazy" decoding="async"></a>${p.il ? '<span class="dq-ilus">Foto ilustrativa</span>' : ""}</div>
+      <div class="dq-foto"><span class="dq-selo">★ ${selo}</span><a href="${p.url}" data-modal="${p.f}" tabindex="-1"><img src="${p.k}" alt="${esc(p.t)}" width="720" height="720" loading="lazy" decoding="async"></a>${p.il ? '<span class="dq-ilus">Foto ilustrativa</span>' : ""}</div>
       <h3><a href="${p.url}" data-modal="${p.f}">${esc(p.t)}</a></h3>
       <p class="dq-med"><b>${rotulo}:</b> ${esc(lista)}</p>
       <div class="dq-base"><p class="dq-apartir">${varia ? "A partir de" : "Preço"}</p><p class="dq-preco">${reais(preco)}</p>
@@ -40,7 +42,7 @@
   const verTodos = document.getElementById("dq-vertodos");
   function mostrar(g) {
     const grupo = GRUPOS[g];
-    grade.innerHTML = (grupo ? grupo.ids : Object.values(GRUPOS).flatMap(x => x.ids.slice(0, 2))).map(cartao).join("");
+    grade.innerHTML = (grupo ? grupo.ids : ACESSADOS).map(id => cartao(id, grupo ? "Destaque" : "Mais acessado")).join("");
     verTodos.href = grupo ? grupo.link : "#lista-todos";
     verTodos.textContent = (grupo ? grupo.ver : "Ver todos os produtos") + " →";
     document.querySelectorAll("[data-destaque]").forEach(b => b.setAttribute("aria-pressed", b.dataset.destaque === (g || "todos")));
