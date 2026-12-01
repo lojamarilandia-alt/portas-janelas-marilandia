@@ -50,10 +50,7 @@
     if (ativo) faixa.scrollLeft = ativo.offsetLeft - faixa.offsetLeft - (faixa.clientWidth - ativo.offsetWidth) / 2;
   }
 
-  document.querySelectorAll("[data-destaque]").forEach(b => b.addEventListener("click", () => {
-    mostrar(b.dataset.destaque);
-    if (b.closest(".dq-rapido")) document.getElementById("lancamentos").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }));
+  document.querySelectorAll("[data-destaque]").forEach(b => b.addEventListener("click", () => mostrar(b.dataset.destaque)));
   mostrar("todos");
   if (location.hash === "#lancamentos") document.getElementById("lancamentos").scrollIntoView();
 })();
