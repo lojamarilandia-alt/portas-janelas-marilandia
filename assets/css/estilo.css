@@ -21,8 +21,6 @@
 .dq-base{margin-top:auto;padding-top:.5rem}
 .dq-apartir{font-size:.7rem;color:#71717a}
 .dq-preco{font-size:1.3rem;font-weight:800;line-height:1.2}
-.dq-zap{display:flex;align-items:center;justify-content:center;min-height:2.75rem;margin-top:.45rem;border-radius:.5rem;background:#157a3a;color:#fff;padding:.4rem .5rem;text-align:center;font-size:.78rem;font-weight:800;line-height:1.15}
-.dq-zap:hover{background:#0f5f2d}
 .dq-ver{display:block;margin-top:.4rem;text-align:center;font-size:.72rem;font-weight:600;text-decoration:underline}
 .dq-rodape{margin-top:1rem;text-align:center;font-size:.875rem;font-weight:800;text-decoration:underline}
 .dq-banner{position:relative;display:flex;align-items:center;gap:1.25rem;overflow:hidden;border-radius:1rem;background:linear-gradient(105deg,var(--color-grafite) 0%,var(--color-grafite) 58%,#3a3320 100%);border-bottom:4px solid var(--color-marca);padding:.9rem 1.25rem;color:#fff}

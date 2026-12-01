@@ -29,14 +29,13 @@
     const p = P.find(x => x.f === id);
     if (!p) return "";
     const preco = Math.min(...p.v.map(v => v.p)), varia = p.v.some(v => v.p !== preco), [rotulo, lista] = medidas(p);
-    const msg = `Olá! Quero comprar ou fazer um orçamento: ${p.t}. Preço no site: ${varia ? "a partir de " : ""}${reais(preco)}. Pode confirmar medida, disponibilidade e frete?`;
-    return `<article class="dq-card">
+    return `<article class="dq-card cursor-pointer" data-abrir="${p.f}">
       <div class="dq-foto"><span class="dq-selo">★ Destaque</span><a href="${p.url}" data-modal="${p.f}" tabindex="-1"><img src="${p.k}" alt="${esc(p.t)}" width="720" height="720" loading="lazy" decoding="async"></a>${p.il ? '<span class="dq-ilus">Foto ilustrativa</span>' : ""}</div>
       <h3><a href="${p.url}" data-modal="${p.f}">${esc(p.t)}</a></h3>
       <p class="dq-med"><b>${rotulo}:</b> ${esc(lista)}</p>
       <div class="dq-base"><p class="dq-apartir">${varia ? "A partir de" : "Preço"}</p><p class="dq-preco">${reais(preco)}</p>
-      <a class="dq-zap" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" aria-label="Comprar ou orçar pelo WhatsApp: ${esc(p.t)}">Comprar no WhatsApp</a>
-      <a class="dq-ver" href="${p.url}" data-modal="${p.f}">Ver medidas e detalhes</a></div></article>`;
+      <a class="btn mt-3 w-full bg-acao text-white hover:bg-grafite" href="#produto-${p.f}">Escolher Medida e Comprar</a>
+      <a class="dq-ver" href="${p.url}">Ver página do produto</a></div></article>`;
   }
 
   const verTodos = document.getElementById("dq-vertodos");
