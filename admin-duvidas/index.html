@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Painel de Dúvidas | Marilândia</title>
+<link rel="stylesheet" href="../assets/css/admin-duvidas.css?v=1">
+<link rel="icon" href="../assets/img/logo.svg">
+</head>
+<body>
+<header><div class="topo"><h1>Painel de dúvidas e avaliações</h1><button id="sair" type="button" hidden>Sair</button></div></header>
+<main>
+  <p id="aviso" role="status" aria-live="polite"></p>
+  <section id="semConfig" class="caixa" hidden>
+    <h2>Falta configurar o banco</h2>
+    <p>Siga os 3 passos do arquivo <a href="https://github.com/lojamarilandia-alt/portas-janelas-marilandia/blob/main/GUIA-AVALIACOES.md" target="_blank" rel="noopener">GUIA-AVALIACOES.md</a> e recarregue esta página.</p>
+  </section>
+  <form id="entrar" class="caixa" method="post" hidden>
+    <h2>Entrar</h2>
+    <label for="email">E-mail de acesso</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button type="submit" class="principal">Entrar</button>
+  </form>
+  <section id="painel" hidden>
+    <nav id="abas" aria-label="Situação">
+      <button type="button" data-aba="pendente" aria-pressed="true">Pendentes <b></b></button>
+      <button type="button" data-aba="aprovado" aria-pressed="false">Publicados <b></b></button>
+      <button type="button" data-aba="excluido" aria-pressed="false">Excluídos <b></b></button>
+      <button type="button" id="atualizar">Atualizar</button>
+    </nav>
+    <div class="filtros">
+      <label>Tipo <select id="fTipo"><option value="">Todos</option><option value="avaliacao">Avaliações</option><option value="pergunta">Perguntas e comentários</option></select></label>
+      <label>Origem <select id="fOrigem"><option value="">Todas</option><option value="produto:">Produtos</option><option value="blog:">Blog</option></select></label>
+    </div>
+    <p class="regra">Regra do Google: publique avaliações verdadeiras, boas ou ruins. Exclua somente spam, ofensas, dados pessoais ou mensagens que não são sobre o produto. Não ofereça desconto ou brinde em troca de avaliação.</p>
+    <ul id="lista"></ul>
+  </section>
+</main>
+<script src="../assets/js/avaliacoes-config.js"></script>
+<script src="../assets/js/avaliacoes-banco.js?v=1"></script>
+<script src="../assets/js/admin-duvidas.js?v=1"></script>
+</body>
+</html>
