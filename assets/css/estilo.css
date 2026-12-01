@@ -2,7 +2,6 @@
 
 .bl-video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:1rem;background:#18181B}.bl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.texto .bl-leg{font-size:.75rem;color:#52525b}.texto .bl-leg a,.texto figcaption a,.texto td a,.texto p a,.texto li a{text-decoration:underline}.bl-capa{margin:1rem 0}.bl-capa img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border:1px solid #e4e4e7;border-radius:1rem;background:#fff}.bl-capa figcaption{margin-top:.4rem;font-size:.75rem;color:#52525b}.bl-fotos{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:1rem 0}.bl-fig{display:flex;flex-direction:column;min-width:0;margin:0;overflow:hidden;border:1px solid #e4e4e7;border-radius:1rem;background:#fff}.bl-fig img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}.bl-fig figcaption{padding:.7rem .8rem;font-size:.78rem;line-height:1.45;color:#3f3f46}.bl-tab{overflow-x:auto;margin:.75rem 0}.bl-tab table{min-width:34rem}.texto .bl-tab td,.texto .bl-tab th{overflow-wrap:normal}.bl-cta{margin:1.75rem 0;border-radius:1.25rem;border:2px solid #FFD100;background:#fffbeb;padding:1.1rem}.texto .bl-cta h2{margin-top:0}.bl-cta .bx-btn{margin-top:.5rem}.bl-cta .bx-btn.bx-verde{text-decoration:none}.bl-topo h1{font-size:1.75rem;font-weight:800;line-height:1.2}.bl-topo p{margin-top:.5rem;color:#52525b}.bl-grade{display:grid;gap:1rem;margin-top:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}.bl-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #e4e4e7;border-radius:1.25rem;background:#fff}.bl-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:.75rem}.bl-card>div{display:flex;flex:1;flex-direction:column;gap:.5rem;padding:1rem;border-top:4px solid #FFD100}.bl-card h2{font-size:1.02rem;font-weight:800;line-height:1.35}.bl-card p{font-size:.85rem;color:#52525b}.bl-ler{margin-top:auto;font-weight:800;font-size:.9rem;text-decoration:underline}
 .dq{padding-top:1.5rem;padding-bottom:1rem;scroll-margin-top:10.5rem}
-.dq-sub{margin-top:.25rem;font-size:.875rem;color:#52525b}
 .dq-chips{display:flex;gap:.5rem;overflow-x:auto;margin:.8rem 0;padding-bottom:.25rem}
 .dq-chips .pill{flex:none;white-space:nowrap}
 .dq-chips .pill[aria-pressed=true]{border-color:var(--color-grafite);background:var(--color-marca)}
@@ -26,3 +25,15 @@
 .dq-zap:hover{background:#0f5f2d}
 .dq-ver{display:block;margin-top:.4rem;text-align:center;font-size:.72rem;font-weight:600;text-decoration:underline}
 .dq-rodape{margin-top:1rem;text-align:center;font-size:.875rem;font-weight:800;text-decoration:underline}
+.dq-banner{position:relative;display:flex;align-items:center;gap:1.25rem;overflow:hidden;border-radius:1rem;background:linear-gradient(105deg,var(--color-grafite) 0%,var(--color-grafite) 58%,#3a3320 100%);border-bottom:4px solid var(--color-marca);padding:.9rem 1.25rem;color:#fff}
+.dq-btxt{flex:1;min-width:0}
+.dq-bselo{display:inline-block;border-radius:999px;background:var(--color-marca);color:var(--color-grafite);padding:.15rem .6rem;font-size:.65rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.dq-banner h2{margin-top:.3rem;font-size:1.5rem;font-weight:800;line-height:1.15}
+.dq-banner h2 em{font-style:normal;color:var(--color-marca)}
+.dq-banner p{margin-top:.2rem;font-size:.8125rem;line-height:1.4;color:#e4e4e7}
+.dq-bfotos{display:none;flex:none;gap:.5rem}
+.dq-bfotos img{width:5.25rem;height:5.25rem;border-radius:.75rem;background:#fff;object-fit:contain;padding:.2rem;box-shadow:0 8px 16px -6px rgb(0 0 0/.5)}
+.dq-bzap{flex:none;border-radius:.6rem;background:#157a3a;padding:.7rem 1rem;text-align:center;font-size:.8125rem;font-weight:800;color:#fff}
+.dq-bzap:hover{background:#0f5f2d}
+@media(min-width:1024px){.dq-bfotos{display:flex}.dq-banner h2{font-size:1.75rem}}
+@media(max-width:639px){.dq-banner{flex-direction:column;align-items:stretch;gap:.65rem;padding:.85rem 1rem}.dq-banner h2{font-size:1.35rem}}
