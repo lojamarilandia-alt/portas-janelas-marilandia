@@ -12,6 +12,7 @@ MAPA = {
     'porta-macica-tauari-diagonal': ('porta-macica-tauari-diagonal-82', {}),
     'dobradica-solufer-c-anel': ('dobradica-solufer', {'665481824': 'Com anel'}),
     'espuma-expansiva-500ml': ('espuma-expansiva-500ml', {}),
+    'janela-de-aluminio-veneziana-com-vidro-e-com-grade-6-folhas': ('janela-aluminio-6-folhas-veneziana-c-grade', {'670328535': '100x120', '670328537': '100x150'}),
     'maximo-ar-de-aluminio-branco': ('vitro-maxi-ar-branco', {'671212827': '50x50', '671212826': '60x60'}),
     'porta-lambril-black-fechada-sem-vidro': ('porta-lambril-black-fechada-sem-vidro', {}),
 }
