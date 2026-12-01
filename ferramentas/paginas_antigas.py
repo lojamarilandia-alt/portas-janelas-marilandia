@@ -20,6 +20,11 @@ MAPA = {
     'porta-lambril-pivoltante': ('porta-pivotante-lambril-branca-com-puxador', {'671191580': '210x100', '671191582': '210x120'}),
     'porta-lambril-com-vidro-fume': ('porta-lambril-com-vidro-fume', {'671194563': '210x80', '671194566': '210x90'}),
     'porta-lambril-aluminio-branco-linha-25-premium': ('porta-e-marco-de-aluminio', {'1556876861': '60cm', '1556876860': '60cm', '1023847176': '70cm', '1023847165': '70cm', '1121960976': '80cm', '1121960961': '80cm'}),
+    'porta-pivotante-toquio-arco-p-vidro-montada-em-madeira-macica-cedro-arana-casmavi': ('porta-pivotante-toquio-arco-cedro-arana', {'683079987': '210x82', '683079989': '210x92', '683079990': '210x100'}),
+    'alcapao-metalon': ('alcapao-metalon', {'665473076': '60x60', '665473078': '60x80'}),
+    'porta-lisa-com-primer-montada-com-batente-16-cm-e-fechadura': ('porta-lisa-com-primer-batente-16cm', {'677226761': '65x214', '677226763': '75x214'}),
+    'porta-de-abrir-mista-com-postigo-grade-linha-universal-brasil': ('porta-mista-com-postigo-e-grade', {'1246021119': 'Sob consulta'}),
+    'janela-de-aco-veneziana-6-folhas-com-grade': ('janela-de-aco-veneziana-6-folhas-com-grade', {'1557036398': '100x100', '670351514': '100x200'}),
     'maximo-ar-de-aluminio-branco': ('vitro-maxi-ar-branco', {'671212827': '50x50', '671212826': '60x60'}),
     'porta-lambril-black-fechada-sem-vidro': ('porta-lambril-black-fechada-sem-vidro', {}),
 }
