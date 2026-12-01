@@ -19,6 +19,7 @@ MAPA = {
     'porta-lambril-branca-c-macaneta': ('porta-pivotante-lambril-branca-com-puxador', {'671191580': '210x100', '671191582': '210x120'}),
     'porta-lambril-pivoltante': ('porta-pivotante-lambril-branca-com-puxador', {'671191580': '210x100', '671191582': '210x120'}),
     'porta-lambril-com-vidro-fume': ('porta-lambril-com-vidro-fume', {'671194563': '210x80', '671194566': '210x90'}),
+    'porta-lambril-aluminio-branco-linha-25-premium': ('porta-e-marco-de-aluminio', {'1556876861': '60cm', '1556876860': '60cm', '1023847176': '70cm', '1023847165': '70cm', '1121960976': '80cm', '1121960961': '80cm'}),
     'maximo-ar-de-aluminio-branco': ('vitro-maxi-ar-branco', {'671212827': '50x50', '671212826': '60x60'}),
     'porta-lambril-black-fechada-sem-vidro': ('porta-lambril-black-fechada-sem-vidro', {}),
 }
