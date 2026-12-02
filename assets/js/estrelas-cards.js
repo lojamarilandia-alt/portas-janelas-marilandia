@@ -41,6 +41,16 @@
     if (!Object.keys(notas).length) return;
     pintar();
     /* a vitrine é redesenhada ao filtrar ou pesquisar */
-    new MutationObserver(pintar).observe(document.body, { childList: true, subtree: true });
+    var agendado = false;
+    var obs = new MutationObserver(function () {
+      if (agendado) return;
+      agendado = true;
+      (window.requestIdleCallback || function (f) { setTimeout(f, 60); })(function () {
+        agendado = false;
+        pintar();
+        obs.takeRecords(); /* ignora as mudanças feitas pela própria pintura */
+      });
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
   }).catch(function () { /* sem estrelas se o banco não responder */ });
 })();

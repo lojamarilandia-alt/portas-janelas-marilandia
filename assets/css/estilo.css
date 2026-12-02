@@ -46,3 +46,14 @@
 .pp-comp img{width:4.5rem;height:4.5rem;flex:none;border-radius:.5rem;background:#fff;object-fit:contain}
 .pp-comp span{min-width:0;font-size:.8rem;font-weight:700;line-height:1.35}
 .pp-comp b{display:block;font-size:.82rem;white-space:nowrap}
+
+/* Acessibilidade: áreas de toque de pelo menos 24px (ideal 44px) */
+#pontos button{box-sizing:border-box;width:28px;height:28px;padding:9px;background-clip:content-box;background-origin:content-box}
+.vidro{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+header [data-info=conta],header [data-carrinho],header a[href="#favoritos"]{min-width:44px;min-height:44px;justify-content:center}
+#chamadaTopo{display:inline-block;padding:.35rem 0}
+#deptos~a{display:inline-flex;align-items:center;min-height:44px}
+article h3 a,.dq-card h3 a{display:inline-block;padding:.35rem 0}
+#dq-vertodos,.dq-rodape a,#verAba,footer a,a[href="produtos/index.html"].underline{display:inline-block;padding:.35rem 0}
+footer li{line-height:1.4}
+a[href="#lista-ofertas"].underline{display:inline-block;padding:.35rem 0}
