@@ -152,7 +152,7 @@ $('obForm').addEventListener('submit',function(e){
  if(f('obRec'))t+='Recebimento: '+f('obRec')+'\n';
  if(f('obObs'))t+='Observações: '+f('obObs')+'\n';
  t+=f('obNome')?'Nome: '+f('obNome'):'Nome: ____';
- var h=$('obRes');h.innerHTML='<div class="ob-res"><h2 style="margin-top:0">Sua lista está pronta</h2><pre></pre><p style="margin-top:1rem"><a class="bx-btn bx-verde" target="_blank" rel="noopener">Enviar lista para o WhatsApp da loja</a> <button type="button" id="obCop" class="bx-btn bx-contorno" style="cursor:pointer">Copiar lista</button></p><p class="bl-leg">Orçamento sem compromisso. Preços, frete e prazo são informados pela equipe no WhatsApp.</p></div>';
+ var h=$('obRes');h.innerHTML='<div class="ob-res"><h2 style="margin-top:0">Sua lista está pronta</h2><pre></pre><p style="margin-top:1rem"><a class="bx-btn bx-verde" target="_blank" rel="noopener">Enviar lista para cotação no WhatsApp</a> <button type="button" id="obCop" class="bx-btn bx-contorno" style="cursor:pointer">Copiar lista</button></p><p class="bl-leg">Orçamento sem compromisso. Preços, frete e prazo são informados pela equipe no WhatsApp.</p></div>';
  h.querySelector('pre').textContent=t;h.querySelector('a').href=WA+encodeURIComponent(t);
  $('obCop').addEventListener('click',function(){try{navigator.clipboard.writeText(t).then(function(){$('obCop').textContent='Copiado!'},function(){$('obCop').textContent='Selecione e copie o texto acima'})}catch(x){$('obCop').textContent='Selecione e copie o texto acima'}});
  h.scrollIntoView({behavior:'smooth',block:'nearest'});
