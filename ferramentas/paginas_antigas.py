@@ -4,6 +4,9 @@ import os, re, sys, json, urllib.parse
 os.chdir(sys.argv[1])
 # endereço antigo: (produto atual, {código da variante antiga: opção a marcar})
 MAPA = {
+    'porta-de-madeira-angelim-macica': ('porta-de-madeira-macica-angelim-diagonal', {'915095917': '82x210'}),
+    'dobradica-solufer-simples': ('dobradica-solufer', {'665480500': 'Simples'}),
+    'maxim-ar-aluminio-preto-linha-25-premium': ('vitro-maxi-ar-preto', {'671154203': '60x60 alumínio'}),
     'porta-de-madeira-macica-angelim': ('porta-de-madeira-macica-angelim-diagonal', {'915095917': '82x210'}),
     'alisar-interno-e-externo-angelim': ('alisar-madeira-angelim', {'665469552': '5cm', '665469557': '7cm'}),
     'cola-sapateiro-adesivo-de-contato': ('cola-de-sapateiro-750g', {}),
