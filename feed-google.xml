@@ -535,6 +535,7 @@
     <g:price>599.00 BRL</g:price>
     <g:availability>in_stock</g:availability>
     <g:brand>Vitralfer</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
   </item>
   <item>
@@ -623,6 +624,7 @@
     <g:price>1240.00 BRL</g:price>
     <g:availability>in_stock</g:availability>
     <g:brand>Mapaf</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
   </item>
   <item>
@@ -667,6 +669,7 @@
     <g:price>379.00 BRL</g:price>
     <g:availability>in_stock</g:availability>
     <g:brand>Esquadrias Bergamo</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
   </item>
   <item>
@@ -755,6 +758,7 @@
     <g:price>899.00 BRL</g:price>
     <g:availability>in_stock</g:availability>
     <g:brand>Vitralfer</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
   </item>
   <item>
@@ -898,6 +902,7 @@
     <g:price>890.00 BRL</g:price>
     <g:availability>in_stock</g:availability>
     <g:brand>MGM</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
   </item>
   <item>
