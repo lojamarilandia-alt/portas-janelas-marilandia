@@ -40,5 +40,29 @@ for it in itens:
     if p:
         problemas += 1
         print(pid, '; '.join(p))
-print(f'{len(itens)} itens, {problemas} com problema')
+
+# feed local (inventário da loja do Tirol)
+STORE = '04203847500375120729'
+loc = open('feed-local.xml', encoding='utf8').read()
+litens = re.findall(r'<item>.*?</item>', loc, re.S)
+ref = {re.search(r'<g:id>([^<]*)', i)[1]: re.search(r'<g:price>([^<]*)', i)[1] for i in itens}
+vistos = set()
+for it in litens:
+    g = lambda t: (re.search(rf'<g:{t}>([^<]*)<', it) or [None, ''])[1]
+    pid = g('id')
+    p = []
+    if g('store_code') != STORE: p.append('store_code diferente')
+    if pid not in ref: p.append('id não existe no feed principal')
+    elif g('price') != ref[pid]: p.append(f"preço {g('price')} x feed {ref[pid]}")
+    if g('availability') != 'in_stock': p.append('availability != in_stock')
+    if pid in vistos: p.append('id repetido')
+    vistos.add(pid)
+    if p:
+        problemas += 1
+        print('local', pid, '; '.join(p))
+for pid in ref:
+    if pid not in vistos:
+        problemas += 1
+        print('local', pid, 'ausente no feed-local.xml')
+print(f'{len(itens)} itens, {len(litens)} itens no feed local, {problemas} com problema')
 sys.exit(1 if problemas else 0)
