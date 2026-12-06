@@ -760,5 +760,35 @@
     <g:availability>in_stock</g:availability>
     <g:price>1290.00 BRL</g:price>
   </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>p128</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3290.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>p129</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>149.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>p130</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>259.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>p131</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>890.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>p132</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>649.00 BRL</g:price>
+  </item>
 </channel>
 </rss>
