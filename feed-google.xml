@@ -14,6 +14,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>9.6 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -30,6 +31,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>9.6 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -46,6 +48,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -63,6 +66,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>23.8 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -78,6 +82,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>16 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -93,6 +98,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -109,6 +115,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>23.8 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -124,6 +131,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -141,6 +149,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -157,6 +166,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -172,6 +182,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -187,6 +198,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -204,6 +216,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -220,6 +233,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -236,6 +250,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>28.6 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -256,6 +271,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>26 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -272,6 +288,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -288,6 +305,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -304,6 +322,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>3 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -320,6 +339,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>31.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -336,6 +356,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>3 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -351,6 +372,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -368,6 +390,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>52.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -384,6 +407,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -399,6 +423,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>76.7 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -415,6 +440,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -431,6 +457,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>13.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -447,6 +474,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>57.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -462,6 +490,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>16.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -478,6 +507,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>47 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -494,6 +524,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -511,6 +542,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>26 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -527,6 +559,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>14.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -544,6 +577,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>17 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -560,6 +594,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>8.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -575,6 +610,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12.6 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -592,6 +628,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -609,6 +646,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>17 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -625,6 +663,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -642,6 +681,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>4.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -659,6 +699,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>14.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Marcos e batentes</g:product_type>
@@ -674,6 +715,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>13.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -691,6 +733,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -707,6 +750,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -724,6 +768,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>25.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -739,6 +784,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Marcos e batentes</g:product_type>
@@ -754,6 +800,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>1.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -770,6 +817,7 @@
     <g:brand>Vitralfer</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>17 kg</g:shipping_weight>
       <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
     <g:adult>no</g:adult>
@@ -785,6 +833,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>44.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -802,6 +851,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>26.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -818,6 +868,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>23.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -834,6 +885,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>180 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -850,6 +902,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>34.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -865,6 +918,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>26.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -881,6 +935,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Marcos e batentes</g:product_type>
@@ -897,6 +952,7 @@
     <g:brand>Mapaf</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>34.4 kg</g:shipping_weight>
       <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
     <g:adult>no</g:adult>
@@ -911,6 +967,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>75 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -927,6 +984,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>17 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -943,6 +1001,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>17 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -961,6 +1020,7 @@
     <g:brand>Esquadrias Bergamo</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>12 kg</g:shipping_weight>
       <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
     <g:adult>no</g:adult>
@@ -977,6 +1037,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>26.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -993,6 +1054,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>26.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1009,6 +1071,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>19.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1025,6 +1088,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>19.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1041,6 +1105,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>13.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1057,6 +1122,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1074,6 +1140,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>60.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1092,6 +1159,7 @@
     <g:brand>Vitralfer</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>31.1 kg</g:shipping_weight>
       <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
     <g:adult>no</g:adult>
@@ -1106,6 +1174,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>23.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1123,6 +1192,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>23.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1140,6 +1210,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1157,6 +1228,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>59.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1174,6 +1246,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>59.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1191,6 +1264,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>61.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1207,6 +1281,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>61.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1223,6 +1298,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>77.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1239,6 +1315,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>58 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1255,6 +1332,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>61.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1271,6 +1349,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>73.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1287,6 +1366,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>13.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1305,6 +1385,7 @@
     <g:brand>MGM</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>31.1 kg</g:shipping_weight>
       <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
     <g:adult>no</g:adult>
@@ -1321,6 +1402,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>19.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1337,6 +1419,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>17 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1354,6 +1437,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>1.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1369,6 +1453,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>84 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1384,6 +1469,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>0.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1399,6 +1485,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>0.8 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1414,6 +1501,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>0.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1429,6 +1517,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>0.6 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1444,6 +1533,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>1.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1459,6 +1549,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>0.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1474,6 +1565,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>3 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1489,6 +1581,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1504,6 +1597,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1520,6 +1614,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1536,6 +1631,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>0.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1551,6 +1647,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>0.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1566,6 +1663,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>3.6 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1581,6 +1679,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>14 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1596,6 +1695,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>5.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1611,6 +1711,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>5.3 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1626,6 +1727,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>4.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1642,6 +1744,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>34.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1657,6 +1760,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>46 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1672,6 +1776,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>34.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1688,6 +1793,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>34.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1704,6 +1810,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>26 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1720,6 +1827,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>15.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1735,6 +1843,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>21.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1751,6 +1860,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>21.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1767,6 +1877,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>19.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1783,6 +1894,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>19.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1799,6 +1911,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>14.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1814,6 +1927,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>4.2 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1830,6 +1944,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>6.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
@@ -1846,6 +1961,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>34.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1861,6 +1977,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>34.4 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1876,6 +1993,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1892,6 +2010,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1909,6 +2028,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>13.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1925,6 +2045,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>13.9 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1940,6 +2061,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>20.8 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1955,6 +2077,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -1971,6 +2094,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -1988,6 +2112,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>23.1 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -2004,6 +2129,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
       <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -2019,6 +2145,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>51.7 kg</g:shipping_weight>
     <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -2035,6 +2162,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>8 kg</g:shipping_weight>
     <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials</g:google_product_category>
     <g:product_type>Acessórios e acabamento</g:product_type>
@@ -2051,6 +2179,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>27 kg</g:shipping_weight>
     <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -2067,6 +2196,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>18.5 kg</g:shipping_weight>
     <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
     <g:product_type>Portas</g:product_type>
@@ -2083,6 +2213,7 @@
     <g:availability>in_stock</g:availability>
     <g:identifier_exists>no</g:identifier_exists>
     <g:condition>new</g:condition>
+      <g:shipping_weight>26 kg</g:shipping_weight>
     <g:brand>Marilândia</g:brand>
     <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
     <g:product_type>Janelas e basculantes</g:product_type>
