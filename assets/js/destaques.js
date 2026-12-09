@@ -2,7 +2,7 @@
    ACESSADOS = produtos com mais visualizações no Google Analytics (Páginas e telas), de 02/09 a 30/11/2026, em ordem.
    Para atualizar a vitrine, troque os códigos nas listas abaixo. */
 (() => {
-  const ACESSADOS = ["p014", "p005", "p026", "p007", "p077", "p012", "p002", "p020", "p004", "p025"];
+  const ACESSADOS = ["p014", "p005", "p026", "p007", "p077", "p012", "p020", "p004", "p025"];
   const GRUPOS = {
     madeira: { ids: ["p107", "p104", "p106", "p032", "p056"], link: "#lista-m0", ver: "Ver todas as portas de madeira" },
     janelas: { ids: ["p044", "p033", "p013", "p022", "p064"], link: "categorias/janelas-de-aluminio.html", ver: "Ver todas as janelas de alumínio" },
