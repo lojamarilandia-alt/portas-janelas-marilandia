@@ -1,0 +1,174 @@
+/*!
+ * geo.js — Conteúdo dinâmico por localização (Belo Horizonte e Minas Gerais)
+ * Sem dependências. Carregue com <script src="/assets/js/geo.js" defer></script>
+ *
+ * Ordem de decisão (cascata):
+ *   1) Parâmetro de URL  ?local= | ?bairro= | ?cidade=   -> salvo no sessionStorage
+ *   2) Valor já salvo na sessão
+ *   3) Geolocalização por IP (ipwho.is, depois ipapi.co), só se o estado for MG
+ *   4) Fallback: não altera nada (o texto padrão do HTML permanece)
+ *
+ * Marcação no HTML:
+ *   <span data-geo="local">sua região</span>                       -> "Savassi"
+ *   <span data-geo="frase-com-preposicao">na sua região</span>      -> "na Savassi" / "em Belo Horizonte"
+ *   <span data-geo="preposicao">em</span>                           -> "na" / "no" / "em"
+ * O texto escrito dentro da tag é o padrão (SEO e carregamento instantâneo).
+ */
+(function (root) {
+  'use strict';
+
+  var CONFIG = {
+    params: ['local', 'bairro', 'cidade'],   // ordem de prioridade na URL
+    storageKey: 'geo_local_v1',
+    timeoutMs: 2000,                          // orçamento total das consultas por IP
+    maxLen: 40,
+    fadeMs: 180
+  };
+
+  /* ---------- Preposições ---------- */
+  // Chave: nome sem acento e em minúsculas. Valor: preposição + artigo.
+  // Quem não estiver aqui usa "em" (correto para cidades: em Contagem, em Betim...).
+  var PREP = {
+    'savassi': 'na', 'pampulha': 'na', 'serra': 'na', 'cidade nova': 'na',
+    'lagoinha': 'na', 'floresta': 'na', 'liberdade': 'na', 'gloria': 'na',
+    'centro': 'no', 'barreiro': 'no', 'buritis': 'no', 'sion': 'no',
+    'belvedere': 'no', 'mangabeiras': 'no', 'castelo': 'no', 'gutierrez': 'no',
+    'santo agostinho': 'no', 'santo antonio': 'no', 'anchieta': 'no',
+    'cruzeiro': 'no', 'prado': 'no', 'luxemburgo': 'no', 'padre eustaquio': 'no',
+    'jaragua': 'no', 'carmo': 'no', 'coracao eucaristico': 'no',
+    'funcionarios': 'nos',
+    'lourdes': 'em', 'santa tereza': 'em', 'venda nova': 'em', 'santa efigenia': 'em',
+    'belo horizonte': 'em', 'contagem': 'em', 'betim': 'em', 'ibirite': 'em',
+    'nova lima': 'em', 'santa luzia': 'em', 'ribeirao das neves': 'em',
+    'sabara': 'em', 'vespasiano': 'em', 'sete lagoas': 'em', 'sarzedo': 'em',
+    'uberlandia': 'em', 'juiz de fora': 'em'
+  };
+
+  var SMALL = { 'de': 1, 'da': 1, 'do': 1, 'das': 1, 'dos': 1, 'e': 1 };
+
+  /* ---------- Funções puras (testáveis) ---------- */
+  function normalizeKey(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  // Limpa e formata: "santo  agostinho" -> "Santo Agostinho"; "ribeirão das neves" -> "Ribeirão das Neves".
+  // Retorna '' se o valor for inválido (evita injetar lixo vindo da URL).
+  function formatPlace(raw) {
+    if (raw == null) return '';
+    var s = String(raw).replace(/[+_]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!s || s.length > CONFIG.maxLen) return '';
+    // só letras (inclui acentos), espaços, hífen, apóstrofo e ponto
+    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ .'\-]*$/.test(s)) return '';
+    return s.toLowerCase().split(' ').map(function (w, i) {
+      if (i > 0 && SMALL[w]) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ');
+  }
+
+  function getPreposition(place) {
+    return PREP[normalizeKey(place)] || 'em';
+  }
+
+  function withPreposition(place) {
+    return getPreposition(place) + ' ' + place;
+  }
+
+  function readUrlPlace(search) {
+    var q;
+    try { q = new URLSearchParams(search || ''); } catch (e) { return ''; }
+    for (var i = 0; i < CONFIG.params.length; i++) {
+      var v = formatPlace(q.get(CONFIG.params[i]));
+      if (v) return v;
+    }
+    return '';
+  }
+
+  // Aceita as respostas do ipwho.is e do ipapi.co
+  function placeFromIpData(d) {
+    if (!d || d.success === false || d.error) return '';
+    var code = String(d.region_code || '').toUpperCase();
+    var region = normalizeKey(d.region || '');
+    if (code !== 'MG' && region !== 'minas gerais') return '';
+    // Essas APIs não entregam bairro; se um dia entregarem, "district" tem prioridade
+    return formatPlace(d.district || d.neighbourhood || d.city);
+  }
+
+  /* ---------- Armazenamento ---------- */
+  function store(place, src) {
+    try { sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({ p: place, s: src })); } catch (e) {}
+  }
+  function load() {
+    try {
+      var o = JSON.parse(sessionStorage.getItem(CONFIG.storageKey) || 'null');
+      if (o && typeof o.p === 'string') return o;
+    } catch (e) {}
+    return null;
+  }
+
+  /* ---------- Consulta por IP com timeout total ---------- */
+  var ENDPOINTS = ['https://ipwho.is/', 'https://ipapi.co/json/'];
+
+  function lookupByIp() {
+    if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return Promise.resolve('');
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, CONFIG.timeoutMs);
+    function tryAt(i) {
+      if (i >= ENDPOINTS.length) return Promise.resolve('');
+      return fetch(ENDPOINTS[i], { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+        .then(function (d) { return placeFromIpData(d); })
+        .catch(function () { return ctl.signal.aborted ? '' : tryAt(i + 1); });
+    }
+    return tryAt(0).then(function (p) { clearTimeout(timer); return p; });
+  }
+
+  /* ---------- Aplicação no DOM ---------- */
+  function setText(el, text) {
+    if (el.textContent === text) return;
+    el.style.transition = 'opacity ' + CONFIG.fadeMs + 'ms ease';
+    el.style.opacity = '0';
+    setTimeout(function () {
+      el.textContent = text;          // textContent: nunca interpreta HTML
+      el.style.opacity = '1';
+    }, CONFIG.fadeMs);
+  }
+
+  function apply(place, doc) {
+    doc = doc || document;
+    var nodes = doc.querySelectorAll('[data-geo]');
+    for (var i = 0; i < nodes.length; i++) {
+      var kind = nodes[i].getAttribute('data-geo');
+      if (kind === 'local') setText(nodes[i], place);
+      else if (kind === 'frase-com-preposicao') setText(nodes[i], withPreposition(place));
+      else if (kind === 'preposicao') setText(nodes[i], getPreposition(place));
+    }
+    if (doc.documentElement) doc.documentElement.setAttribute('data-geo-local', place);
+  }
+
+  function run() {
+    // 1) URL
+    var fromUrl = readUrlPlace(root.location && root.location.search);
+    if (fromUrl) { store(fromUrl, 'url'); apply(fromUrl); return; }
+    // 2) Sessão
+    var saved = load();
+    if (saved) { if (saved.p) apply(saved.p); return; }   // p vazio = já tentamos e não era MG
+    // 3) IP
+    lookupByIp().then(function (place) {
+      store(place || '', 'ip');
+      if (place) apply(place);                              // 4) sem lugar: mantém o texto padrão
+    });
+  }
+
+  var api = {
+    formatPlace: formatPlace, getPreposition: getPreposition, withPreposition: withPreposition,
+    readUrlPlace: readUrlPlace, placeFromIpData: placeFromIpData, apply: apply, run: run
+  };
+  root.GeoLocal = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+
+  if (root.document) {
+    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', run);
+    else run();
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
