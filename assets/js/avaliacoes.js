@@ -157,9 +157,8 @@
       try { j = JSON.parse(s.textContent); } catch (e) { return; }
       var prod = (j['@graph'] || [j]).filter(function (x) { return x['@type'] === 'Product'; })[0];
       if (!prod) return;
-      delete prod.aggregateRating;
-      delete prod.review;
       if (avaliacoes.length) {
+        delete prod.review;
         prod.aggregateRating = { '@type': 'AggregateRating', ratingValue: media.toFixed(1), reviewCount: avaliacoes.length, bestRating: 5, worstRating: 1 };
         prod.review = avaliacoes.slice(0, 10).map(function (a) {
           return {
