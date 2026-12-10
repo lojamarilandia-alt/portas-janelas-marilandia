@@ -44,6 +44,14 @@
     'uberlandia': 'em', 'juiz de fora': 'em'
   };
 
+  // Por IP, só personaliza para cidades onde a loja atende com retirada/entrega regular (Grande BH).
+  // Via URL (?local=) qualquer lugar é aceito, pois quem decide é o anúncio.
+  var SERVED = {};
+  ['belo horizonte','contagem','betim','nova lima','ibirite','ribeirao das neves','santa luzia','sabara',
+   'vespasiano','lagoa santa','sete lagoas','sarzedo','mario campos','igarape','brumadinho','esmeraldas',
+   'pedro leopoldo','caete','raposos','rio acima','sao jose da lapa','juatuba','mateus leme'
+  ].forEach(function (k) { SERVED[k] = 1; });
+
   var SMALL = { 'de': 1, 'da': 1, 'do': 1, 'das': 1, 'dos': 1, 'e': 1 };
 
   /* ---------- Funções puras (testáveis) ---------- */
@@ -91,7 +99,8 @@
     var region = normalizeKey(d.region || '');
     if (code !== 'MG' && region !== 'minas gerais') return '';
     // Essas APIs não entregam bairro; se um dia entregarem, "district" tem prioridade
-    return formatPlace(d.district || d.neighbourhood || d.city);
+    var place = formatPlace(d.district || d.neighbourhood || d.city);
+    return place && SERVED[normalizeKey(place)] ? place : '';
   }
 
   /* ---------- Armazenamento ---------- */
@@ -124,8 +133,9 @@
   }
 
   /* ---------- Aplicação no DOM ---------- */
-  function setText(el, text) {
+  function setText(el, text, instant) {
     if (el.textContent === text) return;
+    if (instant) { el.textContent = text; return; }
     el.style.transition = 'opacity ' + CONFIG.fadeMs + 'ms ease';
     el.style.opacity = '0';
     setTimeout(function () {
@@ -134,14 +144,14 @@
     }, CONFIG.fadeMs);
   }
 
-  function apply(place, doc) {
+  function apply(place, doc, instant) {
     doc = doc || document;
     var nodes = doc.querySelectorAll('[data-geo]');
     for (var i = 0; i < nodes.length; i++) {
       var kind = nodes[i].getAttribute('data-geo');
-      if (kind === 'local') setText(nodes[i], place);
-      else if (kind === 'frase-com-preposicao') setText(nodes[i], withPreposition(place));
-      else if (kind === 'preposicao') setText(nodes[i], getPreposition(place));
+      if (kind === 'local') setText(nodes[i], place, instant);
+      else if (kind === 'frase-com-preposicao') setText(nodes[i], withPreposition(place), instant);
+      else if (kind === 'preposicao') setText(nodes[i], getPreposition(place), instant);
     }
     if (doc.documentElement) doc.documentElement.setAttribute('data-geo-local', place);
   }
@@ -160,9 +170,15 @@
     });
   }
 
+  // Reaplica o lugar salvo sem animação (para conteúdo redesenhado por outros scripts, ex.: carrossel)
+  function reapply() {
+    var saved = load();
+    if (saved && saved.p) apply(saved.p, document, true);
+  }
+
   var api = {
     formatPlace: formatPlace, getPreposition: getPreposition, withPreposition: withPreposition,
-    readUrlPlace: readUrlPlace, placeFromIpData: placeFromIpData, apply: apply, run: run
+    readUrlPlace: readUrlPlace, placeFromIpData: placeFromIpData, apply: apply, reapply: reapply, run: run
   };
   root.GeoLocal = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
