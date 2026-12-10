@@ -82,6 +82,15 @@
     return getPreposition(place) + ' ' + place;
   }
 
+  // "Entrega rápida [prep + local] e região (demais cidades da lista), ..." sem repetir o local.
+  var CIDADES_ENTREGA = ['Belo Horizonte', 'Contagem', 'Betim', 'Ibirité', 'Sarzedo'];
+  function entregaFrase(place) {
+    var key = normalizeKey(place);
+    var outras = CIDADES_ENTREGA.filter(function (c) { return normalizeKey(c) !== key; });
+    var lista = outras.length > 1 ? outras.slice(0, -1).join(', ') + ' e ' + outras[outras.length - 1] : outras.join('');
+    return 'Entrega rápida ' + withPreposition(place) + ' e região (' + lista + ')';
+  }
+
   function readUrlPlace(search) {
     var q;
     try { q = new URLSearchParams(search || ''); } catch (e) { return ''; }
@@ -151,6 +160,7 @@
       var kind = nodes[i].getAttribute('data-geo');
       if (kind === 'local') setText(nodes[i], place, instant);
       else if (kind === 'frase-com-preposicao') setText(nodes[i], withPreposition(place), instant);
+      else if (kind === 'entrega') setText(nodes[i], entregaFrase(place), instant);
       else if (kind === 'preposicao') setText(nodes[i], getPreposition(place), instant);
     }
     if (doc.documentElement) doc.documentElement.setAttribute('data-geo-local', place);
@@ -178,7 +188,7 @@
 
   var api = {
     formatPlace: formatPlace, getPreposition: getPreposition, withPreposition: withPreposition,
-    readUrlPlace: readUrlPlace, placeFromIpData: placeFromIpData, apply: apply, reapply: reapply, run: run
+    readUrlPlace: readUrlPlace, entregaFrase: entregaFrase, placeFromIpData: placeFromIpData, apply: apply, reapply: reapply, run: run
   };
   root.GeoLocal = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
