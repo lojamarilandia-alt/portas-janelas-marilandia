@@ -102,6 +102,17 @@
   }
 
   // Aceita as respostas do ipwho.is e do ipapi.co
+  // Visitante do Brasil, mas de outro estado que não MG → true
+  var BR_FRASE = 'com Envio para Todo o Brasil';
+  function isBrazilOutsideMG(d) {
+    if (!d || d.success === false || d.error) return false;
+    var country = String(d.country_code || d.countryCode || '').toUpperCase();
+    if (country !== 'BR') return false;
+    var code = String(d.region_code || '').toUpperCase();
+    var region = normalizeKey(d.region || '');
+    if (!code && !region) return false;          // estado desconhecido: mantém o padrão
+    return code !== 'MG' && region !== 'minas gerais';
+  }
   function placeFromIpData(d) {
     if (!d || d.success === false || d.error) return '';
     var code = String(d.region_code || '').toUpperCase();
@@ -113,8 +124,8 @@
   }
 
   /* ---------- Armazenamento ---------- */
-  function store(place, src) {
-    try { sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({ p: place, s: src })); } catch (e) {}
+  function store(place, src, br) {
+    try { sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({ p: place, s: src, b: br ? 1 : 0 })); } catch (e) {}
   }
   function load() {
     try {
@@ -128,20 +139,19 @@
   var ENDPOINTS = ['https://ipwho.is/', 'https://ipapi.co/json/'];
 
   function lookupByIp() {
-    if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return Promise.resolve('');
+    var none = { p: '', b: false };
+    if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return Promise.resolve(none);
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, CONFIG.timeoutMs);
     function tryAt(i) {
-      if (i >= ENDPOINTS.length) return Promise.resolve('');
+      if (i >= ENDPOINTS.length) return Promise.resolve(none);
       return fetch(ENDPOINTS[i], { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
         .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
-        .then(function (d) { return placeFromIpData(d); })
-        .catch(function () { return ctl.signal.aborted ? '' : tryAt(i + 1); });
+        .then(function (d) { return { p: placeFromIpData(d), b: isBrazilOutsideMG(d) }; })
+        .catch(function () { return ctl.signal.aborted ? none : tryAt(i + 1); });
     }
-    return tryAt(0).then(function (p) { clearTimeout(timer); return p; });
+    return tryAt(0).then(function (r) { clearTimeout(timer); return r; });
   }
-
-  /* ---------- Aplicação no DOM ---------- */
   function setText(el, text, instant) {
     if (el.textContent === text) return;
     if (instant) { el.textContent = text; return; }
@@ -166,17 +176,25 @@
     if (doc.documentElement) doc.documentElement.setAttribute('data-geo-local', place);
   }
 
+  // Brasil fora de MG: só a frase do título muda; o resto fica com o texto padrão
+  function applyBrazil(doc, instant) {
+    doc = doc || document;
+    var nodes = doc.querySelectorAll('[data-geo="frase-com-preposicao"]');
+    for (var i = 0; i < nodes.length; i++) setText(nodes[i], BR_FRASE, instant);
+    if (doc.documentElement) doc.documentElement.setAttribute('data-geo-local', 'brasil');
+  }
   function run() {
     // 1) URL
     var fromUrl = readUrlPlace(root.location && root.location.search);
     if (fromUrl) { store(fromUrl, 'url'); apply(fromUrl); return; }
     // 2) Sessão
     var saved = load();
-    if (saved) { if (saved.p) apply(saved.p); return; }   // p vazio = já tentamos e não era MG
+    if (saved) { if (saved.p) apply(saved.p); else if (saved.b) applyBrazil(); return; }   // p vazio = já tentamos e não era cidade atendida
     // 3) IP
-    lookupByIp().then(function (place) {
-      store(place || '', 'ip');
-      if (place) apply(place);                              // 4) sem lugar: mantém o texto padrão
+    lookupByIp().then(function (r) {
+      store(r.p || '', 'ip', r.b);
+      if (r.p) apply(r.p);                                  // 4) sem lugar: mantém o texto padrão
+      else if (r.b) applyBrazil();                          //    Brasil fora de MG: "com Envio para Todo o Brasil"
     });
   }
 
@@ -184,6 +202,7 @@
   function reapply() {
     var saved = load();
     if (saved && saved.p) apply(saved.p, document, true);
+    else if (saved && saved.b) applyBrazil(document, true);
   }
 
   var api = {
