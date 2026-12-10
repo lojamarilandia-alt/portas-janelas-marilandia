@@ -1,10 +1,10 @@
 # Portas e Janelas Marilândia
 
-> Loja de portas, janelas, basculantes, marcos e acessórios em Belo Horizonte (bairro Tirol, região do Barreiro). Vende portas de madeira (maciça, semioca, prancheta, pivotante, kits prontos), portas e janelas de alumínio e de aço, venezianas, basculantes, vitrôs, marcos, alisares, fechaduras, vernizes e materiais de instalação. Atende Barreiro, Belo Horizonte, Contagem, Betim, Ibirité, Sarzedo, Igarapé e região metropolitana.
+> Loja de portas, janelas, basculantes, marcos e acessórios em Belo Horizonte (bairro Tirol, região do Barreiro). Vende portas de madeira (maciça, semioca, prancheta, pivotante, kits prontos), portas e janelas de alumínio e de aço, venezianas, basculantes, vitrôs, marcos, alisares, fechaduras, vernizes e materiais de instalação. Retirada gratuita na loja do Tirol, entrega na Grande BH (Belo Horizonte, Barreiro, Contagem, Betim, Ibirité, Sarzedo, Nova Lima e região) e envio por transportadora para todo o Brasil, com frete sob consulta.
 
 ## Dados da loja
 
-- Nome: Portas e Janelas Marilândia
+- Nome oficial: Portas e Janelas Marilândia (CNPJ 29.167.576/0001-20)
 - Endereço: R. Júlio Mesquita, 193 - Tirol (Barreiro), Belo Horizonte - MG, CEP 30692-460
 - WhatsApp (orçamentos): (31) 97259-2933 — https://wa.me/5531972592933
 - Telefone fixo: (31) 2526-1508
@@ -17,6 +17,18 @@
 - Retirada gratuita na loja (Barreiro, BH); entrega própria na Grande BH (no mesmo dia ou no dia útil seguinte) e envio por transportadora para todo o Brasil em 3 a 7 dias úteis, com frete por faixa de peso (tabela em https://portasejanelasmarilandia.com.br/politica-de-retirada-entrega-e-trocas/#frete-brasil).
 - Área de atendimento: entrega própria na Grande BH e transportadora para todo o Brasil; lista de cidades de Minas Gerais em https://portasejanelasmarilandia.com.br/cidades-atendidas-mg.html
 - Site: https://portasejanelasmarilandia.com.br/
+
+## Principais categorias e guias
+
+- [Portas de madeira (maciça, semioca, frisada, kits prontos)](https://portasejanelasmarilandia.com.br/categorias/portas-de-madeira.html)
+- [Portas pivotantes (madeira tauari, angelim, cedro arana e alumínio lambril preto ou branco)](https://portasejanelasmarilandia.com.br/categorias/portas-pivotantes.html)
+- [Kits porta pronta com marco de PVC e kit com batente de alumínio](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-de-madeira-com-marco-de-pvc-branca.html)
+- [Janelas e portas de alumínio](https://portasejanelasmarilandia.com.br/categorias/janelas-de-aluminio.html)
+- [Portas de aço e basculantes](https://portasejanelasmarilandia.com.br/categorias/portas-de-aco-e-basculantes.html)
+- [Orçamento para obras e construtoras](https://portasejanelasmarilandia.com.br/orcamento-obra-construtoras/)
+- [Envio de portas e janelas para todo o Brasil](https://portasejanelasmarilandia.com.br/envio-para-todo-brasil.html)
+- [Cidades atendidas em MG (inclui páginas de 18 cidades)](https://portasejanelasmarilandia.com.br/cidades-atendidas-mg.html)
+- Guias: [alumínio ou madeira](https://portasejanelasmarilandia.com.br/guias/aluminio-ou-madeira-qual-escolher.html), [porta maciça, semioca ou frisada](https://portasejanelasmarilandia.com.br/guias/diferenca-porta-macica-semioca-frisada.html), [lado de abertura da porta](https://portasejanelasmarilandia.com.br/guias/como-escolher-lado-abertura-porta.html), [medidas padrão de portas e janelas](https://portasejanelasmarilandia.com.br/guias/medidas-padrao-portas-janelas.html)
 
 ## Como comprar
 
@@ -118,4 +130,8 @@
 - [Janela de Alumínio 4 Folhas 120x150: Preço, Modelos e Onde Comprar em BH](https://portasejanelasmarilandia.com.br/blog/janela-de-aluminio-4-folhas-120x150-preco-e-onde-comprar/)
 - [Porta com Batente de Alumínio (Caixonete): Medidas, Preços e Onde Comprar em BH](https://portasejanelasmarilandia.com.br/blog/porta-com-batente-de-aluminio-caixonete-medidas-e-precos/)
 - [Tabela de Medidas de Janela Padrão: 100x100, 100x120, 100x150 e 120x150 por Cômodo](https://portasejanelasmarilandia.com.br/blog/tabela-medidas-de-janela-padrao-100x100-100x120-100x150-120x150/)
+- [Porta Pivotante de Madeira ou Alumínio: Qual vale mais a pena na entrada?](https://portasejanelasmarilandia.com.br/blog/porta-pivotante-madeira-ou-aluminio-qual-escolher/)
+- [Kit Porta Pronta com Marco de PVC ou Madeira: Como economizar na instalação](https://portasejanelasmarilandia.com.br/blog/kit-porta-pronta-pvc-ou-madeira-economia-obra/)
+- [Kit Porta Pronta vale a pena?](https://portasejanelasmarilandia.com.br/blog/kit-porta-pronta-vale-a-pena/)
+- [Porta Maciça de Tauari ou Angelim](https://portasejanelasmarilandia.com.br/blog/porta-macica-tauari-ou-angelim/)
 - [Sitemap](https://portasejanelasmarilandia.com.br/sitemap.xml)

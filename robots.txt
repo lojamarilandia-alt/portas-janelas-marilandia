@@ -16,4 +16,15 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://portasejanelasmarilandia.com.br/sitemap.xml
+
+# Guia do site para IAs (llms.txt): https://portasejanelasmarilandia.com.br/llms.txt
