@@ -74,3 +74,5 @@ a[href="#lista-ofertas"].underline{display:inline-block;padding:.35rem 0}
 .pp-seguro-grade p{margin:0;font-size:.85rem;line-height:1.5;color:#3f3f46}
 .pp-seguro-zap{display:inline-block;margin-top:.75rem;padding:.55rem 0;font-size:.85rem;font-weight:700;text-decoration:underline}
 @media(max-width:767px){.pp-seguro-grade{grid-template-columns:1fr}.pp-seguro{padding:.8rem}}
+
+table.w-full th[scope=row]{font-weight:400;text-align:left}
