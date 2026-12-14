@@ -23,7 +23,7 @@ def carrega_feed():
     s = open(FEED, encoding='utf-8').read()
     mapa = {}
     for it in re.findall(r'<item>(.*?)</item>', s, re.S):
-        pid = re.search(r'<g:id>(.*?)</g:id>', it).group(1)
+        pid = (re.search(r'<g:item_group_id>(.*?)</g:item_group_id>', it) or re.search(r'<g:id>(.*?)</g:id>', it)).group(1)
         lk = re.search(r'<g:link>(.*?)</g:link>', it, re.S) or re.search(r'<link>(.*?)</link>', it, re.S)
         titulo = html.unescape(re.search(r'<g:title>(.*?)</g:title>', it, re.S).group(1))
         mapa[urlparse(html.unescape(lk.group(1).strip())).path.rstrip('/')] = (pid, titulo)
