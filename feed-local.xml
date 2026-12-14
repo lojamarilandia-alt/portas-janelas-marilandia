@@ -186,24 +186,6 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>MRL-JAL-0005-100X100-V01</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>229.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>MRL-JAL-0005-100X120-V02</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>249.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>MRL-JAL-0005-100X150-V03</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>299.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-ACE-0006-V02</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>89.00 BRL</g:price>
