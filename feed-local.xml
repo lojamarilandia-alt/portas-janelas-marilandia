@@ -6,147 +6,837 @@
   <description>Inventário local da loja R. Júlio Mesquita, 193 - Tirol, Belo Horizonte - MG.</description>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p001</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>199.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p002</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>259.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p003</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>289.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p004</g:id>
+    <g:id>MRL-JAL-0001-080X080-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>299.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p005</g:id>
+    <g:id>MRL-JAL-0001-080X100-V02</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>229.00 BRL</g:price>
+    <g:price>199.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p006</g:id>
+    <g:id>MRL-JAL-0001-080X120-V03</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>89.00 BRL</g:price>
+    <g:price>219.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p007</g:id>
+    <g:id>MRL-JAL-0001-100X100-V04</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>269.00 BRL</g:price>
+    <g:price>259.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p008</g:id>
+    <g:id>MRL-JAL-0001-100X120-V05</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>439.00 BRL</g:price>
+    <g:price>299.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p009</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>189.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p010</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>289.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p011</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>189.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p012</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>285.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p013</g:id>
+    <g:id>MRL-JAL-0001-100X150-V06</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>399.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p014</g:id>
+    <g:id>MRL-JAL-0001-120X100-V07</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>439.00 BRL</g:price>
+    <g:price>299.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p015</g:id>
+    <g:id>MRL-JAL-0001-120X120-V08</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>449.00 BRL</g:price>
+    <g:price>399.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p016</g:id>
+    <g:id>MRL-JAL-0001-120X150-V09</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>459.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0002-80X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>259.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0002-100X100-V02</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>279.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p017</g:id>
+    <g:id>MRL-JAL-0002-100X120-V03</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>285.00 BRL</g:price>
+    <g:price>309.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p018</g:id>
+    <g:id>MRL-JAL-0002-100X150-V04</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>699.00 BRL</g:price>
+    <g:price>399.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p019</g:id>
+    <g:id>MRL-JAL-0002-120X100-V05</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>149.00 BRL</g:price>
+    <g:price>309.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p020</g:id>
+    <g:id>MRL-JAL-0002-100X200-V06</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>449.00 BRL</g:price>
+    <g:price>579.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p021</g:id>
+    <g:id>MRL-JAL-0002-120X120-V07</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>69.00 BRL</g:price>
+    <g:price>429.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p022</g:id>
+    <g:id>MRL-JAL-0002-120X150-V08</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>499.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0002-120X200-V09</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>649.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0003-60CM-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>289.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0003-60CM-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>289.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0003-70CM-DIR-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>289.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0003-70CM-ESQ-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>289.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0003-80CM-DIR-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>289.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0003-80CM-ESQ-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>289.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0004-065X215-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0004-065X215-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0004-075X215-DIR-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0004-075X215-ESQ-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0004-085X215-DIR-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0004-085X215-ESQ-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0005-100X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>229.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0005-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>249.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0005-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0006-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>89.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0006-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>99.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0007-215X65-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>269.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0007-215X65-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>269.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0007-215X75-DIR-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>269.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0007-215X75-ESQ-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>269.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0007-215X85-DIR-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>269.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0007-215X85-ESQ-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>269.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0008-64X214-DIR-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>439.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p023</g:id>
+    <g:id>MRL-PMD-0008-64X214-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0008-74X214-DIR-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0008-74X214-ESQ-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0008-84X214-DIR-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0008-84X214-ESQ-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0008-94X214-DIR-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0008-94X214-ESQ-V08</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-80X80-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-80X100-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>239.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-80X120-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-100X100-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>189.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-100X120-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>209.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-100X150-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>319.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-120X120-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>359.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-120X150-V08</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>419.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-100X80-V09</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>219.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-120X80-V10</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0009-120X100-V11</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0010-100X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>289.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0010-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>329.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0010-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>379.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0010-120X120-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>479.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0010-120X150-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>569.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>189.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>259.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>219.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>259.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V08</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>189.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0011-V09</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>259.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0012-210X60-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0012-210X60-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0012-210X70-DIR-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0012-210X70-ESQ-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0012-210X80-DIR-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0012-210X80-ESQ-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0013-100X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0013-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>419.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0013-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>549.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0013-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>679.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0013-100X200-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>629.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0013-120X200-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>889.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0013-120X120-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0013-120X150-V08</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>649.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0014-64X214-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0014-64X214-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0014-74X214-DIR-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0014-74X214-ESQ-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0014-84X214-DIR-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0014-84X214-ESQ-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0014-94X214-DIR-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0014-94X214-ESQ-V08</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0015-080X210-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>449.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0015-080X210-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>449.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0016-100X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0016-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0016-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0016-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>699.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0017-64X214-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0017-74X214-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0017-84X214-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>285.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0018-185X60-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>699.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0018-185X70-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>749.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0018-185X80-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>799.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0019-40X40-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>149.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0019-50X50-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>159.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0019-60X60-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>179.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0019-40X40G-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>169.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0019-50X50G-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0019-60X60G-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>229.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0020-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>449.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0020-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>449.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-30X30-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>69.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-30X60-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>99.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-40X40-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>79.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-40X60-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>99.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-40X80-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>149.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-40X100-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-50X50-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>99.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-50X100-V08</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>209.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-60X40-V09</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>99.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-60X60-V10</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>129.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-60X80-V11</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>189.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-60X100-V12</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>189.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-80X100-V13</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>249.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-80X80-V14</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0021-100X100-V15</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0022-100X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>439.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0022-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>549.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0022-100X200-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>649.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0022-100X150-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>589.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0023-210X180-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>1790.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p024</g:id>
+    <g:id>MRL-PAL-0023-210X200-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1890.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0024-5CM-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>119.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0024-7CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>129.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -156,13 +846,67 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p026</g:id>
+    <g:id>MRL-JAL-0026-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>279.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p027</g:id>
+    <g:id>MRL-JAL-0026-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>309.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0026-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>389.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0026-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>499.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0026-120X120-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>449.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0026-120X150-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>499.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0026-120X200-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>799.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0027-210X90-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>699.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0027-210X80-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>569.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0027-210X70-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>529.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0027-210X60-V03</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>469.00 BRL</g:price>
   </item>
@@ -174,9 +918,27 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p029</g:id>
+    <g:id>MRL-PAL-0029-210X90-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>990.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0029-210X70-V02</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>619.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0029-210X80-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>619.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0029-210X86-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>979.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -186,33 +948,111 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p031</g:id>
+    <g:id>MRL-JAL-0031-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>429.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p032</g:id>
+    <g:id>MRL-JAL-0031-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>469.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0031-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>569.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0031-120X120-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0031-120X150-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>699.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0032-82X210-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>1190.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p033</g:id>
+    <g:id>MRL-PMD-0032-72X210-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1190.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0032-62X210-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1190.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0033-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>529.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p034</g:id>
+    <g:id>MRL-JAL-0033-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>629.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0034-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>329.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p035</g:id>
+    <g:id>MRL-JAC-0034-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>349.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0034-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0034-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0035-060X120-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>359.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0035-060X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>449.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0035-050X100-V03</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>249.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0035-040X120-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -222,63 +1062,267 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p037</g:id>
+    <g:id>MRL-JAL-0037-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>249.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p038</g:id>
+    <g:id>MRL-JAL-0037-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0037-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0038-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>329.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p039</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>1490.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p040</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>129.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p041</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>219.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p042</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>549.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p043</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>329.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p044</g:id>
+    <g:id>MRL-JAC-0038-100X120-V02</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>349.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p045</g:id>
+    <g:id>MRL-JAC-0038-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0038-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0039-210X80-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1490.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0039-210X90-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1590.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0039-210X100-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>2990.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0039-210X120-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3290.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0040-80X30-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>129.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0040-100X30-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>159.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0040-120X30-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0041-13CM-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>219.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0041-14CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>219.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0041-16CM-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>249.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0041-18CM-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0041-20CM-V05</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>319.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p046</g:id>
+    <g:id>MRL-PAL-0042-210X90-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>799.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0042-210X80-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>649.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0042-210X70-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0042-210X60-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>549.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0043-100X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>329.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0043-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>379.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0043-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>449.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0043-120X120-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>529.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0043-120X150-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>629.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0044-100X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>349.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0044-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>429.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0044-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>479.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0044-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X60-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>319.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X62-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>319.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X70-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>319.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X72-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>319.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X80-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>319.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X82-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>319.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X90-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>379.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X92-V08</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>379.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0045-210X100-V09</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>379.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0046-V02</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>269.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0046-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>349.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0046-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>379.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -288,27 +1332,69 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p048</g:id>
+    <g:id>MRL-JAL-0048-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>599.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p049</g:id>
+    <g:id>MRL-JAL-0048-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>649.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0048-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>749.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0048-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>999.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0049-210X160-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1590.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0049-210X140-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1390.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0049-210X150-V03</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>1340.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p050</g:id>
+    <g:id>MRL-JMD-0050-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>799.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p051</g:id>
+    <g:id>MRL-JMD-0050-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>929.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0051-100X210-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>2990.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0051-120X210-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3290.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -318,15 +1404,33 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p053</g:id>
+    <g:id>MRL-PMD-0053-210X82-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>2090.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p054</g:id>
+    <g:id>MRL-PMD-0053-210X92-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>2490.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0053-210X100-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>2690.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0054-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>920.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0054-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1090.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -336,7 +1440,37 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p056</g:id>
+    <g:id>MRL-PMD-0056-210X82-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1240.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0056-210X82-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1240.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0056-210X92-DIR-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1240.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0056-210X92-ESQ-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1240.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0056-210X100-DIR-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1240.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0056-210X100-ESQ-V06</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>1240.00 BRL</g:price>
   </item>
@@ -348,45 +1482,117 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p059</g:id>
+    <g:id>MRL-JAC-0059-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>599.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p060</g:id>
+    <g:id>MRL-JAC-0059-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>699.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0059-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>799.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0059-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1240.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0060-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>549.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p061</g:id>
+    <g:id>MRL-JAC-0060-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>649.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0060-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>749.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0060-100X200-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1190.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0061-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>379.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p062</g:id>
+    <g:id>MRL-JAL-0061-100X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>419.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0061-100X150-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>499.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0062-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>849.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p063</g:id>
+    <g:id>MRL-JMD-0062-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>999.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0063-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>549.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p064</g:id>
+    <g:id>MRL-JMD-0063-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>649.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0064-100X150-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>799.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0064-100X120-V02</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>720.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p065</g:id>
+    <g:id>MRL-JAL-0065-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>739.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0065-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>899.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -402,27 +1608,51 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p068</g:id>
+    <g:id>MRL-PAC-0068-160X210-V02</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>2990.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p069</g:id>
+    <g:id>MRL-PAC-0068-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3690.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0069-215X85-ESQ-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>899.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p070</g:id>
+    <g:id>MRL-PAL-0069-215X85-DIR-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>899.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0070-210X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>2990.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p071</g:id>
+    <g:id>MRL-PAL-0070-210X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3290.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0071-210X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>2990.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0071-210X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3290.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -432,15 +1662,27 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p073</g:id>
+    <g:id>MRL-PAC-0073-153X215-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>2590.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p074</g:id>
+    <g:id>MRL-PAC-0073-200X215-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3190.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0074-153X215-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>2490.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAC-0074-200X215-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>2990.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -480,7 +1722,37 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p081</g:id>
+    <g:id>MRL-PAL-0081-60-DIR-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>719.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0081-60-ESQ-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>719.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0081-70-DIR-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>719.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0081-70-ESQ-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>719.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0081-80-DIR-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>719.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0081-80-ESQ-V06</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>719.00 BRL</g:price>
   </item>
@@ -492,13 +1764,37 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p083</g:id>
+    <g:id>MRL-JAL-0083-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>599.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p084</g:id>
+    <g:id>MRL-JAL-0083-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>699.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0084-100X120-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>579.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0084-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>679.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0084-100X200-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>890.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0084-100X100-V04</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>459.00 BRL</g:price>
   </item>
@@ -516,9 +1812,15 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p087</g:id>
+    <g:id>MRL-ACE-0087-75G-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>15.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0087-200G-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>25.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -528,9 +1830,21 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p089</g:id>
+    <g:id>MRL-ACE-0089-SIMPLES-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>25.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0089-COMANEL-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>30.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0089-COMANELREFORADA-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>45.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -540,87 +1854,303 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p091</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>27.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p092</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>149.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p093</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>579.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p094</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>39.90 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p095</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>37.90 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p096</g:id>
+    <g:id>MRL-ACE-0091-12X12-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>39.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p097</g:id>
+    <g:id>MRL-ACE-0091-17X21-V02</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>2.00 BRL</g:price>
+    <g:price>35.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p098</g:id>
+    <g:id>MRL-ACE-0091-18X30-V03</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>3.90 BRL</g:price>
+    <g:price>27.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p099</g:id>
+    <g:id>MRL-ACE-0091-TACO-V04</g:id>
     <g:availability>in_stock</g:availability>
-    <g:price>159.00 BRL</g:price>
+    <g:price>27.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p100</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>599.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p101</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>279.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p102</g:id>
-    <g:availability>in_stock</g:availability>
-    <g:price>199.00 BRL</g:price>
-  </item>
-  <item>
-    <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p103</g:id>
+    <g:id>MRL-ACE-0092-30CM-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>149.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p104</g:id>
+    <g:id>MRL-ACE-0092-80CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>319.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0092-100M-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>349.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0093-SOKIT-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>579.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0093-COMPORTA82CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>790.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0093-COMPORTA92CM-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>890.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0093-COMPORTA100CM-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>940.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0094-900ML-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>39.90 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0094-36L-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>99.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0095-900ML-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>37.90 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0095-36L-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>110.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0096-900ML-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>39.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0096-36L-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>109.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0097-12-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>2.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0097-34-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>2.50 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0097-1-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0097-112-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>4.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0097-2-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>5.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0097-212-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>6.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0097-3-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>9.50 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0098-5CM-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3.90 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ACE-0098-9CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>4.90 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0099-3DEGRAUS-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>159.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0099-4DEGRAUS-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>179.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0099-5DEGRAUS-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>209.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0099-6DEGRAUS-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>249.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0099-7DEGRAUS-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0099-8DEGRAUS-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>339.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0099-9DEGRAUS-V07</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0100-2X8DEGRAUS-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0100-2X9DEGRAUS-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>659.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PRO-0100-2X12DEGRAUS-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>879.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0101-50X50-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0101-60X60-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>299.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0102-50X50-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0102-60X40-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JMD-0102-60X60-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>219.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0103-50X50-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>149.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0103-60X60-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>179.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0103-50X100-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>269.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0103-50X150-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>359.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0103-60X60QUADRICULADO-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>199.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0103-60X60ALUMNIO-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>229.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0104-82CM-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>990.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0104-92CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1190.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0104-100CM-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1290.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -642,7 +2172,19 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p108</g:id>
+    <g:id>MRL-PMD-0108-62CM-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0108-72CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0108-82CM-V03</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>399.00 BRL</g:price>
   </item>
@@ -654,39 +2196,93 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p110</g:id>
+    <g:id>MRL-PAL-0110-72CM-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>649.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p111</g:id>
+    <g:id>MRL-PAL-0110-82CM-V02</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>699.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p112</g:id>
+    <g:id>MRL-PAL-0110-92CM-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>749.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0111-72CM-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>699.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0111-82CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>779.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0111-92CM-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>839.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0112-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>719.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p113</g:id>
+    <g:id>MRL-JAC-0112-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>790.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAL-0113-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>949.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p114</g:id>
+    <g:id>MRL-JAL-0113-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1149.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0114-100X120-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>315.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p115</g:id>
+    <g:id>MRL-JAC-0114-100X150-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>349.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAC-0114-100X200-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0115-50X50-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>229.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-0115-60X60-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>269.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -696,15 +2292,39 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p117</g:id>
+    <g:id>MRL-PMD-0117-82CM-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>1390.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p118</g:id>
+    <g:id>MRL-PMD-0117-92CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1690.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0117-100CM-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1890.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0118-82CM-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>1290.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0118-92CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1490.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PMD-0118-100CM-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1590.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -720,15 +2340,51 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p121</g:id>
+    <g:id>MRL-PAL-0121-BRANCA-60CM-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>399.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p122</g:id>
+    <g:id>MRL-PAL-0121-BRANCA-70CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0121-BRANCA-80CM-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0121-PRETA-60CM-V04</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0121-PRETA-70CM-V05</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0121-PRETA-80CM-V06</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>399.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0122-60CM-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>990.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0122-70CM-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1090.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -744,39 +2400,81 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p125</g:id>
+    <g:id>MRL-PAL-0125-210X80-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>1040.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p126</g:id>
+    <g:id>MRL-PAL-0125-210X90-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1190.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0126-210X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>2590.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p127</g:id>
+    <g:id>MRL-PAL-0126-210X120-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>2790.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-PAL-0127-210X80-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>1290.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p128</g:id>
+    <g:id>MRL-PAL-0127-210X90-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>1390.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-POR-0128-210X82-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>3290.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p129</g:id>
+    <g:id>MRL-POR-0128-210X92-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3490.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-POR-0128-210X100-V03</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>3690.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-ALA-0129-60X60-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>149.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p130</g:id>
+    <g:id>MRL-ALA-0129-60X80-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>179.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-POR-0130-65X214-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>259.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-POR-0130-75X214-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>279.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
@@ -786,9 +2484,15 @@
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
-    <g:id>p132</g:id>
+    <g:id>MRL-JAN-0132-100X100-V01</g:id>
     <g:availability>in_stock</g:availability>
     <g:price>649.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-JAN-0132-100X200-V02</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>949.00 BRL</g:price>
   </item>
 </channel>
 </rss>
