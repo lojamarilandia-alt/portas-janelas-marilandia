@@ -36,7 +36,7 @@
 
   function tipoPagina() {
     var p = location.pathname.replace(/index\.html$/, '');
-    if (/^\/produtos\/[^\/]+\.html$/.test(p) && document.body.getAttribute('data-produto')) return 'produto';
+    if (/^\/produtos\/[^\/]+(\.html|\/)$/.test(p) && document.body.getAttribute('data-produto')) return 'produto';
     if (/^\/portas-e-janelas-[a-z0-9-]+\/?$/.test(p)) return 'cidade';
     if (/^\/blog\/[^\/]+\/?$/.test(p) || /^\/guias\/[^\/]+\.html$/.test(p)) return 'artigo';
     return 'geral';
