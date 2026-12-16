@@ -87,6 +87,9 @@ input[type=file]{max-width:100%}
 .aud details{margin:8px 0}.aud summary{cursor:pointer;font-weight:600}
 .aud li{margin:10px 0;overflow-wrap:anywhere}.aud li p{margin:2px 0}
 .aud li button{font-size:.85rem}
+.utm{display:flex;flex-wrap:wrap;gap:12px}.utm label{display:grid;gap:4px;flex:1 1 220px}.utm select,.utm input{padding:8px;font:inherit;width:100%;box-sizing:border-box}
+#utmLink,#rsLinks{overflow-wrap:anywhere}#rsGrafico svg{width:100%;height:auto}#rsGrafico text{fill:currentColor;font-size:11px}
+#rsCards ol{padding-left:18px;margin:6px 0;font-size:.85rem;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -104,6 +107,7 @@ input[type=file]{max-width:100%}
     <button type="button" data-aba="resumo" aria-current="page"><i aria-hidden="true">▦</i>Resumo dos relatórios</button>
     <button type="button" data-aba="tempo"><i aria-hidden="true">◉</i>Tempo real</button>
     <button type="button" data-aba="aquisicao"><i aria-hidden="true">↘</i>Aquisição</button>
+    <button type="button" data-aba="redes"><i aria-hidden="true">📱</i>Redes Sociais</button>
     <button type="button" data-aba="palavras"><i aria-hidden="true">⌕</i>Palavras-chave (Google)</button>
     <button type="button" data-aba="engajamento"><i aria-hidden="true">☝</i>Engajamento</button>
     <button type="button" data-aba="usuario"><i aria-hidden="true">◍</i>Tecnologia e local</button>
@@ -167,6 +171,36 @@ input[type=file]{max-width:100%}
     <div id="gfiltro"><button type="button" data-g="todas" aria-pressed="true">Todas</button> <button type="button" data-g="organico" aria-pressed="false">Orgânico</button> <button type="button" data-g="anuncios" aria-pressed="false">Anúncios</button></div>
     <div class="scroll"><table><thead><tr><th>Página de entrada</th><th class="n">Visitas</th></tr></thead><tbody id="gpag"></tbody></table></div>
   </section>
+  </div>
+
+  <div class="aba" data-p="redes" hidden>
+    <section class="card">
+      <h2>Comparativo por rede (últimos 30 dias)</h2>
+      <p class="muted" id="rsAviso"></p>
+      <div class="audKpis" id="rsCards"></div>
+      <p class="muted">Conversão social: parte das visitas da rede que clicou no WhatsApp ou em orçamento. É pedido de contato, não venda fechada.</p>
+    </section>
+    <section class="card" id="rsExtra" hidden>
+      <h2>Visitas vindas das redes, dia a dia</h2>
+      <div id="rsGrafico"></div>
+      <details><summary>Ver em tabela</summary><div class="scroll" id="rsTabela"></div></details>
+      <h2>Links de posts (campanhas)</h2>
+      <div class="scroll"><table><thead><tr><th>Campanha</th><th class="n">Visitas</th><th class="n">Pediram contato</th></tr></thead><tbody id="rsCampanhas"></tbody></table></div>
+    </section>
+    <section class="card">
+      <h2>Gerador de link rastreável (UTM)</h2>
+      <div class="utm">
+        <label>Onde vai colar <select id="utmRede"></select></label>
+        <label>Página <input id="utmPagina" list="utmLista" placeholder="Digite o nome do produto"><datalist id="utmLista"></datalist></label>
+        <label>Nome do post (opcional) <input id="utmNome" placeholder="promo porta pivotante"></label>
+      </div>
+      <p><output id="utmLink"></output></p>
+      <button type="button" id="utmCopiar">Copiar link</button>
+    </section>
+    <section class="card">
+      <h2>Auditoria dos links sociais do site</h2>
+      <div id="rsLinks">Carregando…</div>
+    </section>
   </div>
 
   <div class="aba" data-p="palavras" hidden>
@@ -400,12 +434,13 @@ document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
   document.querySelectorAll('[data-aba]').forEach(o => o === b ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current'));
   document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== aba);
   $('titulo').textContent = b.lastChild.textContent;
-  $('periodo').hidden = ['tempo', 'avaliacoes', 'auditoria'].includes(aba);
+  $('periodo').hidden = ['tempo', 'avaliacoes', 'auditoria', 'redes'].includes(aba);
   menu(false);
   scrollTo(0, 0);
   grafico();
   tempoReal();
   if (aba === 'auditoria') auditoria();
+  if (aba === 'redes') redesSociais();
   if (aba === 'avaliacoes' && !DEMO && !$('moderacao').src) $('moderacao').src = '/admin-duvidas/';
 });
 // o menu do painel antigo de avaliações fica escondido dentro da aba
@@ -461,6 +496,88 @@ document.querySelector('[data-p=auditoria]').onclick = async e => {
   try { await navigator.clipboard.writeText(audPrompts[b.dataset.copiar]); b.textContent = 'Copiado ✓'; }
   catch (err) { prompt('Copie o texto:', audPrompts[b.dataset.copiar]); }
 };
+
+// redes sociais
+const REDES = [['Instagram', '#2a78d6'], ['Facebook', '#eb6834'], ['YouTube', '#1baf7a'], ['TikTok', '#eda100']];
+const DESTINOS = [['Instagram Bio', 'instagram', 'bio'], ['Instagram Stories', 'instagram', 'stories'], ['Instagram Post/Reels', 'instagram', 'post'],
+  ['Facebook', 'facebook', 'post'], ['TikTok', 'tiktok', 'bio'], ['YouTube', 'youtube', 'descricao'], ['Pinterest', 'pinterest', 'pin'], ['WhatsApp', 'whatsapp', 'status']];
+$('utmRede').innerHTML = DESTINOS.map((d, i) => `<option value="${i}">${d[0]}</option>`).join('');
+const endereco = p => 'https://portasejanelasmarilandia.com.br' + p.replace(/index\.html$/, '');
+function gerarUtm() {
+  let p = $('utmPagina').value.trim() || '/';
+  if (!p.startsWith('/')) p = '/' + p;
+  const [, rede, meio] = DESTINOS[$('utmRede').value];
+  const u = new URL(endereco(p.replace(/^\/\/+/, '/')));
+  u.searchParams.set('utm_source', rede);
+  u.searchParams.set('utm_medium', meio);
+  const nome = $('utmNome').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (nome) u.searchParams.set('utm_campaign', nome);
+  $('utmLink').textContent = u.href;
+  $('utmCopiar').textContent = 'Copiar link';
+}
+['utmRede', 'utmPagina', 'utmNome'].forEach(i => $(i).oninput = gerarUtm);
+$('utmCopiar').onclick = async () => {
+  try { await navigator.clipboard.writeText($('utmLink').textContent); $('utmCopiar').textContent = 'Copiado ✓'; }
+  catch (e) { prompt('Copie o link:', $('utmLink').textContent); }
+};
+gerarUtm();
+
+function graficoRedes(r) {
+  const dias = r.dias, series = REDES.map(([nome, cor]) => ({ nome, cor, v: dias.map(d => r.diario.find(x => x.rede === nome && x.d === d)?.v || 0) }));
+  const max = Math.max(1, ...series.flatMap(s => s.v)), W = 600, H = 200;
+  const x = i => 34 + i * (W - 44) / Math.max(1, dias.length - 1), y = v => H - 22 - v * (H - 34) / max;
+  $('rsGrafico').innerHTML = `<p>${series.map(s => `<span style="margin-right:14px;white-space:nowrap"><b style="color:${s.cor}">●</b> ${s.nome}</span>`).join('')}</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitas por rede social por dia">
+    ${[0, max].map(v => `<line x1="34" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="#8886"/><text x="28" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+    <text x="34" y="${H - 6}">${dia(dias[0])}</text><text x="${W - 10}" y="${H - 6}" text-anchor="end">${dia(dias.at(-1))}</text>
+    ${series.map(s => `<polyline fill="none" stroke="${s.cor}" stroke-width="2" points="${s.v.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`).join('')}
+    ${dias.map((d, i) => `<rect x="${x(i) - 8}" y="0" width="16" height="${H}" fill="transparent"><title>${dia(d)}: ${series.map(s => s.nome + ' ' + s.v[i]).join(', ')}</title></rect>`).join('')}</svg>`;
+  $('rsTabela').innerHTML = `<table><tr><th>Dia</th>${series.map(s => `<th class="n">${s.nome}</th>`).join('')}</tr>${dias.map((d, i) => `<tr><td>${dia(d)}</td>${series.map(s => `<td class="n">${s.v[i]}</td>`).join('')}</tr>`).join('')}</table>`;
+}
+
+const demoRedes = () => { const dias = exemplo(30).daily.map(x => x.d); return {
+  redes: [{ rede: 'Instagram', visitas: 210, pedidos: 19 }, { rede: 'Facebook', visitas: 64, pedidos: 3 }], dias,
+  diario: dias.flatMap((d, i) => [{ rede: 'Instagram', d, v: 5 + i % 6 }, { rede: 'Facebook', d, v: i % 4 }]),
+  paginas: [{ rede: 'Instagram', path: '/', v: 90 }], campanhas: [{ rede: 'Instagram', campanha: 'promo-porta', visitas: 40, pedidos: 5 }], cliques: [{ rede: 'Instagram', v: 33 }] }; };
+
+async function redesSociais() {
+  try {
+    audDados = audDados || await (await fetch('auditoria.json', { cache: 'no-cache' })).json();
+    const ruins = new Set(audDados.itens.filter(i => i.tipo === 'zap').map(i => i.pagina));
+    $('utmLista').innerHTML = audDados.paginas.filter(p => p.startsWith('/produtos/') && !ruins.has(p))
+      .map(p => `<option value="${esc(p.replace(/index\.html$/, ''))}">`).join('');
+    const l = audDados.sociais || [], sem = l.flatMap(x => x.semNovaAba);
+    const insta = l.filter(x => /instagram\.com/.test(x.url)).reduce((a, x) => a + x.botoes, 0), face = l.filter(x => /facebook\.com|fb\.me/.test(x.url)).reduce((a, x) => a + x.botoes, 0);
+    $('rsLinks').innerHTML = `<p>${nf(insta)} botões de Instagram e ${nf(face)} de Facebook encontrados. ${sem.length ? `<b>Não abrem em nova aba:</b> ${sem.map(esc).join(', ')}` : 'Todos os links sociais abrem em nova aba.'}</p>
+      <ul>${l.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a> (${nf(x.botoes)} botões): abra para conferir se é o perfil certo.</li>`).join('')}</ul>
+      ${face ? '' : '<p class="muted">O site não tem nenhum botão de Facebook.</p>'}<p class="muted">Varredura de ${audDados.data.split('-').reverse().join('/')}.</p>`;
+  } catch (e) { $('rsLinks').textContent = 'Não foi possível carregar a auditoria dos links.'; }
+
+  const t = ler()?.token || token;
+  let r, completo = true;
+  try {
+    try { r = DEMO ? demoRedes() : await post('/rest/v1/rpc/redes', { p_days: 30 }, t); }
+    catch (e) {
+      if (e.status !== 404) throw e;
+      completo = false;   // banco ainda sem analytics-7.sql: usa o que já é registrado
+      const s = await post('/rest/v1/rpc/stats', { p_days: 30 }, t);
+      const soma = (l, n) => l.filter(o => o.k === n || o.k === n + ' Ads').reduce((a, o) => a + o.v, 0);
+      r = { redes: ['Instagram', 'Facebook'].map(n => ({ rede: n, visitas: soma(s.sources, n), pedidos: soma(s.zap_origem, n) })), paginas: [], cliques: [] };
+    }
+  } catch (e) { $('rsAviso').textContent = 'Não foi possível ler os dados do Supabase. Entre de novo.'; return; }
+  $('rsAviso').textContent = completo ? '' : 'Por enquanto só Instagram e Facebook, com cliques (não pessoas). TikTok, YouTube, páginas por rede, gráfico e campanhas aparecem depois de rodar o analytics-7.sql no Supabase.';
+  $('rsCards').innerHTML = REDES.map(([nome, cor]) => {
+    const o = r.redes.find(x => x.rede === nome), sem = !completo && !o;
+    const v = o?.visitas || 0, p = o?.pedidos || 0, pags = r.paginas.filter(x => x.rede === nome);
+    return `<div style="border-top-color:${cor}">${nome}<b>${sem ? '–' : nf(v)}</b>visitas<br>${sem ? '–' : nf(p)} pedidos de contato<br>Conversão: ${v ? nf((100 * p / v).toFixed(1)) + '%' : '–'}
+      ${completo ? `<br>${nf(r.cliques.find(x => x.rede === nome)?.v)} cliques no link da loja<ol>${pags.map(x => `<li>${esc(x.path)} (${nf(x.v)})</li>`).join('')}</ol>` : ''}</div>`;
+  }).join('');
+  $('rsExtra').hidden = !completo;
+  if (completo) {
+    graficoRedes(r);
+    $('rsCampanhas').innerHTML = r.campanhas.map(c => `<tr><td>${esc(c.campanha)}<small>${esc(c.rede)}</small></td><td class="n">${nf(c.visitas)}</td><td class="n">${nf(c.pedidos)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum link de post usado ainda.</td></tr>';
+  }
+}
 
 const cartao = (id, ver) => $(id).closest('[data-extra]').hidden = !ver;
 

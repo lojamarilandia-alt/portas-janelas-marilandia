@@ -67,10 +67,19 @@
     for (var k in origem || {}) dados[k] = origem[k];
     enviar('track_event', dados);
   }
+  // links e ícones das redes da loja
+  function redeDoLink(el) {
+    var h = el.href ? String(el.hostname || '') : '';
+    var redes = [['Instagram', /(^|\.)instagram\.com$/], ['Facebook', /(^|\.)(facebook\.com|fb\.me)$/],
+      ['YouTube', /(^|\.)(youtube\.com|youtu\.be)$/], ['TikTok', /(^|\.)tiktok\.com$/], ['Pinterest', /(^|\.)(pinterest\.com|pin\.it)$/]];
+    for (var i = 0; i < redes.length; i++) if (redes[i][1].test(h)) return redes[i][0];
+  }
   function clique(e) {
     var el = e.target.closest && e.target.closest('a, button, [role="button"], input[type="submit"]');
     if (!el || (e.type === 'auxclick' && e.button !== 1)) return;
     if (el.href && ZAP.test(el.href)) return evento('whatsapp');
+    var rede = redeDoLink(el);
+    if (rede) return enviar('track_social', { p_rede: rede, p_path: location.pathname });
     if (/or[çc]amento/i.test(el.textContent || el.value || '')) {
       var antes = Date.now();
       setTimeout(function () { if (ultimoZap < antes) evento('orcamento'); }, 0);

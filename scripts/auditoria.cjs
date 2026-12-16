@@ -27,7 +27,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
     .filter(f => !/http-equiv=["']refresh/i.test(fs.readFileSync(path.join(RAIZ, f), 'utf8'))).sort();
   const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   const itens = [], titulos = new Map(), add = (tipo, pagina, detalhe = '') => itens.push({ tipo, pagina: '/' + pagina, detalhe });
-  const fila = [...paginas];
+  const fila = [...paginas], sociais = new Map();
   await Promise.all([1, 2].map(async () => {
     const aba = await navegador.newPage({ viewport: { width: 390, height: 800 } });
     await aba.route('**/*', r => r.request().url().startsWith(base) && !/\.(png|jpe?g|webp|gif|mp4|woff2?)(\?|$)/i.test(r.request().url()) ? r.continue() : r.abort());
@@ -46,6 +46,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
           zap: !!document.querySelector('#ppZap[href*="wa.me/"]'),   // botão de orçamento do próprio produto
           rastreador: !!document.querySelector('script[src*="rastreador.js"]'),
           links: [...document.querySelectorAll('a[href]')].map(a => a.href),
+          redes: [...document.querySelectorAll('a')].filter(a => /(^|\.)(instagram\.com|facebook\.com|fb\.me|youtube\.com|youtu\.be|tiktok\.com|pinterest\.com)$/.test(a.hostname)
+            || /instagram|facebook/i.test(a.getAttribute('aria-label') || '')).map(a => ({ url: a.href, novaAba: a.target === '_blank' })),
           imgs: [...document.querySelectorAll('img')].map(i => ({ src: i.getAttribute('src') ? i.src : '', alt: i.getAttribute('alt') }))
         };
       });
@@ -56,6 +58,11 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
         const p = i.src && /^https?:/.test(i.src) && arq(i.src);
         if (p) { const a = arquivo(p); if (!a) quebrados.add(p); else { const kb = fs.statSync(path.join(RAIZ, a)).size / 1024; if (kb > 300) pesadas.add(`${p} (${Math.round(kb)} KB)`); } }
         if (i.alt === null) semAlt.add(p || (i.src.startsWith('data:') ? 'imagem embutida na própria página' : i.src) || 'imagem sem endereço');   // alt="" é decorativa, de propósito
+      }
+      for (const r of d.redes) {
+        const x = sociais.get(r.url) || { url: r.url, botoes: 0, semNovaAba: [] };
+        x.botoes++; if (!r.novaAba && !x.semNovaAba.includes('/' + f)) x.semNovaAba.push('/' + f);
+        sociais.set(r.url, x);
       }
       quebrados.forEach(x => add('link', f, x));
       if (erros.length) add('js', f, erros[0].slice(0, 160));
@@ -78,7 +85,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
   for (const [t, fs_] of titulos) if (fs_.length > 1) fs_.sort().forEach(f => add('duplicado', f, `"${t}" também em ${fs_.filter(o => o !== f).map(o => '/' + o).join(', ')}`));
   await navegador.close(); srv.close();
   itens.sort((a, b) => a.tipo.localeCompare(b.tipo) || a.pagina.localeCompare(b.pagina));
-  fs.writeFileSync(path.join(RAIZ, 'painel/auditoria.json'), JSON.stringify({ data: new Date().toLocaleDateString('sv', { timeZone: 'America/Sao_Paulo' }), paginas: paginas.map(f => '/' + f), itens }));
+  fs.writeFileSync(path.join(RAIZ, 'painel/auditoria.json'), JSON.stringify({ data: new Date().toLocaleDateString('sv', { timeZone: 'America/Sao_Paulo' }), paginas: paginas.map(f => '/' + f), itens, sociais: [...sociais.values()].sort((a, b) => b.botoes - a.botoes) }));
   const n = {}; itens.forEach(i => n[i.tipo] = (n[i.tipo] || 0) + 1);
   console.log(paginas.length, 'páginas', n);
   for (const t of Object.keys(n)) console.log(t, itens.filter(i => i.tipo === t).slice(0, 4));
