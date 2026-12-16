@@ -23,9 +23,10 @@ main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;max-width:1
 #conteudo,.aba{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-content:start}
 #abas{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:2px}
 #abas strong{padding:6px 16px 14px;font-size:15px}
-#abas button{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;border-radius:0 24px 24px 0;padding:11px 16px}
+#abas a{color:inherit;text-decoration:none;margin-top:10px;border-top:1px solid var(--line)}
+#abas button,#abas a{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;border-radius:0 24px 24px 0;padding:11px 16px}
 #abas i{font-style:normal;width:18px;text-align:center}
-#abas button:hover{background:var(--line)}
+#abas button:hover,#abas a:hover{background:var(--line)}
 #abas button[aria-current]{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue);font-weight:600;box-shadow:inset 4px 0 var(--blue)}
 #menu{display:none}
 .vivo{display:block;font-size:64px;line-height:1.1;color:var(--blue)}
@@ -59,9 +60,7 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
 #horas i{display:block;background:var(--blue);border-radius:4px 4px 0 0}
 .eixo{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:4px}
 :root[data-theme=dark] .d.bom{color:#5fd38a}:root[data-theme=dark] .d.ruim{color:#ff8a80}
-#gfiltro{margin-bottom:8px}.atalho{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none}
-.gsc th,.gsc td{padding:8px 4px}
-@media(max-width:720px){.gsc{font-size:12px}}
+#gfiltro{margin-bottom:8px}
 #resumo{border-left:4px solid var(--blue)}#resumo ul{padding-left:18px}
 @media (max-width:720px){.pg th:nth-child(3),.pg td:nth-child(3){display:none}.pg th,.pg td{padding:8px 3px;font-size:13px}body{padding:12px}main{grid-template-columns:minmax(0,1fr)}#menu{display:block}
 #abas{position:fixed;z-index:3;top:0;left:0;height:100%;width:260px;padding:16px 8px 16px 0;background:var(--card);border-right:1px solid var(--line);transform:translateX(-100%);visibility:hidden;transition:.2s;overflow:auto}
@@ -84,10 +83,10 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
     <button type="button" data-aba="resumo" aria-current="page"><i aria-hidden="true">▦</i>Resumo dos relatórios</button>
     <button type="button" data-aba="tempo"><i aria-hidden="true">◉</i>Tempo real</button>
     <button type="button" data-aba="aquisicao"><i aria-hidden="true">↘</i>Aquisição</button>
-    <button type="button" data-aba="palavras"><i aria-hidden="true">⌕</i>Palavras-chave (Google)</button>
     <button type="button" data-aba="engajamento"><i aria-hidden="true">☝</i>Engajamento</button>
     <button type="button" data-aba="usuario"><i aria-hidden="true">◍</i>Tecnologia e local</button>
     <button type="button" data-aba="avaliacoes"><i aria-hidden="true">★</i>Avaliações da loja</button>
+    <a href="https://search.google.com/search-console?resource_id=sc-domain%3Aportasejanelasmarilandia.com.br" target="_blank" rel="noopener"><i aria-hidden="true">↗</i>Abrir Search Console</a>
   </nav>
   <div id="veu" hidden></div>
   <div id="conteudo">
@@ -139,15 +138,6 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
     <h2>Páginas que mais recebem visitas vindas do Google</h2>
     <div id="gfiltro"><button type="button" data-g="todas" aria-pressed="true">Todas</button> <button type="button" data-g="organico" aria-pressed="false">Orgânico</button> <button type="button" data-g="anuncios" aria-pressed="false">Anúncios</button></div>
     <div class="scroll"><table><thead><tr><th>Página de entrada</th><th class="n">Visitas</th></tr></thead><tbody id="gpag"></tbody></table></div>
-  </section>
-  </div>
-
-  <div class="aba" data-p="palavras" hidden>
-  <section class="card">
-    <h2>Palavras-chave mais buscadas no Google</h2>
-    <p class="muted" id="gscInfo">Carregando…</p>
-    <div class="scroll"><table class="gsc" id="gscTabela" hidden><thead><tr><th>Termo pesquisado</th><th class="n">Cliques</th><th class="n" title="Quantas vezes o site apareceu no Google">Impressões</th><th class="n">Posição média</th></tr></thead><tbody id="gsc"></tbody></table></div>
-    <p><a class="atalho" target="_blank" rel="noopener" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aportasejanelasmarilandia.com.br">Abrir meu Google Search Console ↗</a></p>
   </section>
   </div>
 
@@ -324,32 +314,12 @@ document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
   desenharGoogle();
 });
 
-let gscEm = '';   // evita consultar o Google a cada atualização de 1 minuto
-async function google(n, pedidoAtual) {
+async function paginasGoogle(n, pedidoAtual) {
   try {
     const r = DEMO ? [{ path: '/', title: 'Início', organico: 120, anuncios: 40 }] : await post('/rest/v1/rpc/google_paginas', { p_days: n }, token);
     if (pedidoAtual !== pedido) return;
     gPaginas = r; desenharGoogle();
   } catch (e) { $('gpag').innerHTML = '<tr><td colspan="2" class="muted">Não foi possível carregar.</td></tr>'; }
-
-  const chave = n + ':' + Math.floor(Date.now() / 36e5);
-  if (gscEm === chave) return;
-  gscEm = chave;
-  $('gscTabela').hidden = true; $('gscInfo').textContent = 'Carregando…';
-  try {
-    const r = DEMO ? { configurado: true, inicio: '2026-11-14', fim: '2026-12-13', termos: [{ q: 'porta de aluminio bh', cliques: 42, impressoes: 610, posicao: 4.3 }] }
-      : await post('/functions/v1/gsc', { dias: n }, token);
-    if (gscEm !== chave) return;
-    if (!r.configurado) { $('gscInfo').textContent = 'Falta cadastrar a chave do Google. Siga o guia GUIA-SEARCH-CONSOLE.md.'; return; }
-    $('gscInfo').textContent = `Dados do Google de ${dia(r.inicio)} a ${dia(r.fim)} (ele leva 2 a 3 dias para liberar e oculta buscas muito raras).`;
-    $('gsc').innerHTML = r.termos.map(t => `<tr><td>${esc(t.q)}</td><td class="n">${nf(t.cliques)}</td><td class="n">${nf(t.impressoes)}</td><td class="n">${nf(t.posicao.toFixed(1))}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Sem buscas no período.</td></tr>';
-    $('gscTabela').hidden = false;
-  } catch (e) {
-    gscEm = '';
-    $('gscInfo').textContent = e.status === 404 || e instanceof TypeError
-      ? 'Ainda não configurado: falta publicar a função e cadastrar a chave (GUIA-SEARCH-CONSOLE.md).'
-      : 'Não foi possível consultar o Google: ' + e.message;
-  }
 }
 
 let aba = 'resumo', vivoOk = false;
@@ -449,7 +419,7 @@ async function carregar() {
     const r = DEMO ? exemplo(dias) : await post('/rest/v1/rpc/stats', { p_days: dias }, token);
     if (meu !== pedido) return;
     dados = r; mostrar();
-    google(dias, meu);
+    paginasGoogle(dias, meu);
     detalhes(dias, meu);
     tempoReal();
   } catch (e) {
