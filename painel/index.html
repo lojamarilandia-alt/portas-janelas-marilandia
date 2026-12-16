@@ -161,7 +161,12 @@ input[type=file]{max-width:100%}
   </div>
 
   <div class="aba" data-p="palavras" hidden>
-    <section class="card">
+    <section class="card" id="autoCartao" hidden>
+      <h2>Palavras-chave mais buscadas no Google</h2>
+      <p class="muted" id="autoInfo"></p>
+      <div class="scroll"><table class="kw"><thead><tr><th>Termo pesquisado</th><th class="n">Cliques</th><th class="n" title="Quantas vezes o site apareceu no Google">Impressões</th><th class="n">Posição média</th></tr></thead><tbody id="auto"></tbody></table></div>
+    </section>
+    <section class="card" id="importarCartao">
       <h2>Importar do Google Search Console</h2>
       <p>1. <a target="_blank" rel="noopener" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aportasejanelasmarilandia.com.br">Abra o relatório de Desempenho ↗</a><br>2. Clique em <b>Exportar</b> (no alto, à direita) e em <b>Baixar CSV</b>.<br>3. Escolha aqui o arquivo baixado (o ZIP inteiro ou o <b>Consultas.csv</b>).</p>
       <p style="margin-top:12px"><input type="file" id="arquivo" accept=".zip,.csv"></p>
@@ -369,7 +374,7 @@ document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
   document.querySelectorAll('[data-aba]').forEach(o => o === b ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current'));
   document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== aba);
   $('titulo').textContent = b.lastChild.textContent;
-  $('periodo').hidden = ['tempo', 'avaliacoes', 'palavras'].includes(aba);
+  $('periodo').hidden = ['tempo', 'avaliacoes'].includes(aba);
   menu(false);
   scrollTo(0, 0);
   grafico();
@@ -484,6 +489,21 @@ $('arquivo').onchange = async e => {
 $('kwApagar').onclick = () => { try { localStorage.removeItem('mrl_gsc'); } catch (e) {} desenharPalavras(null); };
 try { desenharPalavras(JSON.parse(localStorage.getItem('mrl_gsc'))); } catch (e) { desenharPalavras(null); }
 
+// palavras-chave que o Apps Script grava no banco
+async function palavrasAuto(n, meu) {
+  try {
+    const r = DEMO ? { inicio: '2026-11-16', fim: '2026-12-13', termos: [{ q: 'porta de aluminio bh', c: 42, i: 610, p: 4.3 }] } : await post('/rest/v1/rpc/gsc_listar', { p_days: n }, token);
+    if (meu !== pedido) return;
+    const tem = r.termos.length > 0;
+    $('autoCartao').hidden = !tem;
+    $('importarCartao').hidden = tem;
+    if (tem) $('kwCartao').hidden = true;
+    if (!tem) return;
+    $('autoInfo').textContent = `Dados do Google de ${dia(r.inicio)} a ${dia(r.fim)}, atualizados uma vez por dia.`;
+    $('auto').innerHTML = r.termos.map(t => `<tr><td>${esc(t.q)}</td><td class="n">${nf(t.c)}</td><td class="n">${nf(t.i)}</td><td class="n">${nf(t.p)}</td></tr>`).join('');
+  } catch (e) {}   // banco ainda sem a tabela: fica a importação manual
+}
+
 function mostrar() {
   const d = dados, seg = Math.round((d.avg_ms || 0) / 1000);
   $('k1').textContent = nf(d.pageviews);
@@ -530,6 +550,7 @@ async function carregar() {
     if (meu !== pedido) return;
     dados = r; mostrar();
     paginasGoogle(dias, meu);
+    palavrasAuto(dias, meu);
     detalhes(dias, meu);
     tempoReal();
   } catch (e) {
