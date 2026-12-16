@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de Analytics</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fcfcfb;--ink:#0b0b0b;--muted:#5f5e5a;--line:#e4e3df;--blue:#2a78d6}
+@media (prefers-color-scheme:dark){:root{--bg:#111110;--card:#1a1a19;--ink:#fff;--muted:#c3c2b7;--line:#333331;--blue:#3987e5}}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:20px}
+main{max-width:1080px;margin:auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{font-size:20px}h2{font-size:14px;margin-bottom:14px}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.kpis{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.kpis b{display:block;font-size:28px;font-weight:600}.kpis span,.muted{color:var(--muted)}
+.duo{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-size:11px}
+#plot{position:relative}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--muted);word-break:break-all}
+.row{margin-bottom:12px}.row div{display:flex;justify-content:space-between;gap:8px}
+.row i{display:block;height:8px;margin-top:4px;background:var(--blue);border-radius:0 4px 4px 0}
+#login{max-width:320px;margin:15vh auto;display:grid;gap:12px}
+#msg{color:var(--muted)}
+summary{cursor:pointer;color:var(--muted);margin-top:12px}
+@media (max-width:720px){body{padding:12px}.kpis{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<form id="login" class="card">
+  <h1>Painel de Analytics</h1>
+  <input id="email" type="email" placeholder="E-mail" autocomplete="username" required>
+  <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+  <button>Entrar</button>
+  <p id="msg" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <header>
+    <h1>Visão geral <span id="demo" class="muted" hidden>· DADOS FICTÍCIOS (demonstração)</span></h1>
+    <nav>
+      <button data-d="7" aria-pressed="true">7 dias</button>
+      <button data-d="30" aria-pressed="false">30 dias</button>
+      <button data-d="90" aria-pressed="false">90 dias</button>
+      <button id="sair">Sair</button>
+    </nav>
+  </header>
+  <p id="erro" role="alert" hidden></p>
+  <section class="kpis">
+    <div class="card"><span>Visualizações</span><b id="k1">–</b></div>
+    <div class="card"><span title="Contados por dia: quem volta em outro dia conta de novo">Visitantes únicos ⓘ</span><b id="k2">–</b></div>
+    <div class="card"><span>Tempo médio na página</span><b id="k3">–</b></div>
+    <div class="card"><span title="Visitas que viram só uma página">Taxa de rejeição ⓘ</span><b id="k4">–</b></div>
+  </section>
+  <section class="card">
+    <h2>Visualizações por dia</h2>
+    <div id="plot"></div>
+    <details><summary>Ver em tabela</summary><div class="scroll" id="diario"></div></details>
+  </section>
+  <section class="card">
+    <h2>Páginas mais visitadas</h2>
+    <div class="scroll"><table><thead><tr><th>Página</th><th class="n">Acessos</th><th class="n">% do total</th></tr></thead><tbody id="paginas"></tbody></table></div>
+  </section>
+  <section class="duo">
+    <div class="card"><h2>Origem das visitas</h2><div id="origens"></div></div>
+    <div class="card"><h2>Dispositivos</h2><div id="aparelhos"></div></div>
+  </section>
+</main>
+
+<script src="/assets/js/avaliacoes-config.js"></script>
+<script>
+const URL_SUPABASE = window.MRL_BANCO.url;
+const CHAVE_ANON = window.MRL_BANCO.chave;
+
+const $ = id => document.getElementById(id);
+const DEMO = location.hash === '#demo';
+const nf = n => Number(n || 0).toLocaleString('pt-BR');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const dia = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+let token = sessionStorage.getItem('tk'), dias = 7, dados, pedido = 0;
+
+async function post(path, body, auth) {
+  const r = await fetch(URL_SUPABASE + path, {
+    method: 'POST',
+    headers: { apikey: CHAVE_ANON, 'Content-Type': 'application/json', ...(auth && { Authorization: 'Bearer ' + auth }) },
+    body: JSON.stringify(body)
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.message || j.error_description || j.msg || 'Erro ' + r.status), { status: r.status });
+  return j;
+}
+
+function exemplo(n) {
+  const daily = Array.from({ length: n }, (_, i) => ({
+    d: new Date(Date.now() - (n - 1 - i) * 864e5).toISOString().slice(0, 10),
+    v: Math.round(120 + 45 * Math.sin(i / 2) + (i % 7) * 9)
+  }));
+  const t = daily.reduce((a, b) => a + b.v, 0), p = x => Math.round(t * x);
+  return { pageviews: t, visitors: p(.52), avg_ms: 74000, bounce: 48.3, daily,
+    pages: [{ path: '/', title: 'Início', v: p(.41) }, { path: '/produtos', title: 'Produtos', v: p(.27) }, { path: '/contato', title: 'Contato', v: p(.12) }],
+    sources: [{ k: 'Google', v: 420 }, { k: 'Direto', v: 260 }, { k: 'Redes Sociais', v: 190 }],
+    devices: [{ k: 'Mobile', v: 640 }, { k: 'Desktop', v: 230 }] };
+}
+
+function grafico() {
+  if (!dados) return;
+  const s = dados.daily, box = $('plot'), W = box.clientWidth, H = 240, L = 40, B = 22;
+  const max = Math.max(4, Math.ceil(Math.max(...s.map(p => p.v)) / 4) * 4);
+  const x = i => L + i * (W - L - 8) / Math.max(1, s.length - 1);
+  const y = v => 8 + (H - B - 8) * (1 - v / max);
+  let g = '';
+  for (let k = 0; k <= 4; k++) {
+    const v = max * k / 4;
+    g += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v)}</text>`;
+  }
+  const passo = Math.ceil(s.length / Math.max(2, Math.floor(W / 70)));
+  s.forEach((p, i) => { if ((s.length - 1 - i) % passo === 0) g += `<text x="${x(i)}" y="${H - 4}" text-anchor="middle">${dia(p.d)}</text>`; });
+  box.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Visualizações por dia">${g}
+    <polyline fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" points="${s.map((p, i) => x(i) + ',' + y(p.v)).join(' ')}"/>
+    <line id="cx" y1="8" y2="${H - B}" stroke="var(--muted)" visibility="hidden"/>
+    <circle id="pt" r="4" fill="var(--blue)" stroke="var(--card)" stroke-width="2" visibility="hidden"/></svg><div id="tip" hidden></div>`;
+  const svg = box.firstElementChild;
+  svg.onpointermove = svg.onpointerdown = e => {
+    const px = e.clientX - svg.getBoundingClientRect().left;
+    const i = Math.max(0, Math.min(s.length - 1, Math.round((px - L) / (W - L - 8) * (s.length - 1))));
+    for (const [id, a] of [['cx', { x1: x(i), x2: x(i) }], ['pt', { cx: x(i), cy: y(s[i].v) }]])
+      for (const k in { ...a, visibility: 1 }) $(id).setAttribute(k, k === 'visibility' ? 'visible' : a[k]);
+    const t = $('tip');
+    t.hidden = false;
+    t.innerHTML = `<b>${nf(s[i].v)}</b> · ${dia(s[i].d)}`;
+    t.style.left = Math.min(x(i) + 8, W - t.offsetWidth) + 'px';
+  };
+  svg.onpointerleave = () => { $('tip').hidden = true; $('cx').setAttribute('visibility', 'hidden'); $('pt').setAttribute('visibility', 'hidden'); };
+}
+
+function barras(el, lista) {
+  const t = lista.reduce((a, b) => a + b.v, 0);
+  el.innerHTML = lista.map(r => `<div class="row"><div><span>${esc(r.k)}</span><span>${nf(r.v)} · ${Math.round(100 * r.v / t)}%</span></div><i style="width:${100 * r.v / t}%"></i></div>`).join('') || '<p class="muted">Sem dados ainda.</p>';
+}
+
+function mostrar() {
+  const d = dados, seg = Math.round((d.avg_ms || 0) / 1000);
+  $('k1').textContent = nf(d.pageviews);
+  $('k2').textContent = nf(d.visitors);
+  $('k3').textContent = d.avg_ms == null ? '–' : `${Math.floor(seg / 60)}m ${seg % 60}s`;
+  $('k4').textContent = d.bounce == null ? '–' : nf(d.bounce) + '%';
+  $('paginas').innerHTML = d.pages.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.v)}</td><td class="n">${nf((100 * p.v / d.pageviews).toFixed(1))}%</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Sem dados ainda.</td></tr>';
+  $('diario').innerHTML = `<table><tr><th>Dia</th><th class="n">Visualizações</th></tr>${d.daily.map(p => `<tr><td>${dia(p.d)}</td><td class="n">${nf(p.v)}</td></tr>`).join('')}</table>`;
+  barras($('origens'), d.sources);
+  barras($('aparelhos'), d.devices);
+  grafico();
+}
+
+function sair(msg) {
+  sessionStorage.removeItem('tk'); token = null; dados = null;
+  $('app').hidden = true; $('login').hidden = false; $('msg').textContent = msg || '';
+}
+
+async function carregar() {
+  const meu = ++pedido;
+  $('login').hidden = true; $('app').hidden = false; $('erro').hidden = true;
+  try {
+    const r = DEMO ? exemplo(dias) : await post('/rest/v1/rpc/stats', { p_days: dias }, token);
+    if (meu !== pedido) return;
+    dados = r; mostrar();
+  } catch (e) {
+    if (meu !== pedido) return;
+    if (e.status === 401) return sair('Sessão expirada. Entre de novo.');
+    if (e.status === 403) return sair('Esse usuário não é lojista.');
+    $('erro').hidden = false; $('erro').textContent = 'Não foi possível carregar: ' + e.message;
+  }
+}
+
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  $('msg').textContent = 'Entrando…';
+  try {
+    token = (await post('/auth/v1/token?grant_type=password', { email: $('email').value, password: $('senha').value })).access_token;
+    sessionStorage.setItem('tk', token);
+    $('senha').value = '';
+    carregar();
+  } catch (err) { $('msg').textContent = err.status === 400 ? 'E-mail ou senha incorretos.' : 'Falha ao entrar: ' + err.message; }
+};
+document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+  dias = +b.dataset.d;
+  document.querySelectorAll('[data-d]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  carregar();
+});
+$('sair').onclick = () => sair();
+addEventListener('resize', grafico);
+if (DEMO) { $('demo').hidden = false; carregar(); } else if (token) carregar();
+</script>
+</body>
+</html>
