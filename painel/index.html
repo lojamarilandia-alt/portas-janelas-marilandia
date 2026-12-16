@@ -84,6 +84,7 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
     <button type="button" data-aba="resumo" aria-current="page"><i aria-hidden="true">▦</i>Resumo dos relatórios</button>
     <button type="button" data-aba="tempo"><i aria-hidden="true">◉</i>Tempo real</button>
     <button type="button" data-aba="aquisicao"><i aria-hidden="true">↘</i>Aquisição</button>
+    <button type="button" data-aba="palavras"><i aria-hidden="true">⌕</i>Palavras-chave (Google)</button>
     <button type="button" data-aba="engajamento"><i aria-hidden="true">☝</i>Engajamento</button>
     <button type="button" data-aba="usuario"><i aria-hidden="true">◍</i>Tecnologia e local</button>
     <button type="button" data-aba="avaliacoes"><i aria-hidden="true">★</i>Avaliações da loja</button>
@@ -135,15 +136,18 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
       <div class="card"><h2>Termos dos anúncios (utm_term)</h2><div id="termos"></div></div>
     </section>
   <section class="card">
+    <h2>Páginas que mais recebem visitas vindas do Google</h2>
+    <div id="gfiltro"><button type="button" data-g="todas" aria-pressed="true">Todas</button> <button type="button" data-g="organico" aria-pressed="false">Orgânico</button> <button type="button" data-g="anuncios" aria-pressed="false">Anúncios</button></div>
+    <div class="scroll"><table><thead><tr><th>Página de entrada</th><th class="n">Visitas</th></tr></thead><tbody id="gpag"></tbody></table></div>
+  </section>
+  </div>
+
+  <div class="aba" data-p="palavras" hidden>
+  <section class="card">
     <h2>Palavras-chave mais buscadas no Google</h2>
     <p class="muted" id="gscInfo">Carregando…</p>
     <div class="scroll"><table class="gsc" id="gscTabela" hidden><thead><tr><th>Termo pesquisado</th><th class="n">Cliques</th><th class="n" title="Quantas vezes o site apareceu no Google">Impressões</th><th class="n">Posição média</th></tr></thead><tbody id="gsc"></tbody></table></div>
     <p><a class="atalho" target="_blank" rel="noopener" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aportasejanelasmarilandia.com.br">Abrir meu Google Search Console ↗</a></p>
-  </section>
-  <section class="card">
-    <h2>Páginas que mais recebem visitas vindas do Google</h2>
-    <div id="gfiltro"><button type="button" data-g="todas" aria-pressed="true">Todas</button> <button type="button" data-g="organico" aria-pressed="false">Orgânico</button> <button type="button" data-g="anuncios" aria-pressed="false">Anúncios</button></div>
-    <div class="scroll"><table><thead><tr><th>Página de entrada</th><th class="n">Visitas</th></tr></thead><tbody id="gpag"></tbody></table></div>
   </section>
   </div>
 

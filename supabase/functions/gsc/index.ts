@@ -67,6 +67,7 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({ startDate: data(n + 2), endDate: data(3), dimensions: ['query'], rowLimit: 50 }),
     });
     const j = await r.json();
+    if (r.status === 403) throw new Error('A conta de serviço ainda não tem acesso ao domínio no Search Console (Configurações > Usuários e permissões), ou a API não foi ativada. Detalhe: ' + (j.error?.message ?? ''));
     if (!r.ok) throw new Error(j.error?.message || 'Erro ' + r.status);
     return responder({
       configurado: true, inicio: data(n + 2), fim: data(3),
