@@ -19,6 +19,24 @@
       return (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16);
     });
   }
+  // origem da visita, guardada só até fechar a aba
+  var origem = null;
+  try { origem = JSON.parse(sessionStorage.getItem('mrl_origem')); } catch (e) {}
+  (function () {
+    var q = new URLSearchParams(location.search), host = '';
+    try { host = new URL(document.referrer).hostname; } catch (e) {}
+    var interno = host === location.hostname;
+    var o = {
+      p_ref: interno ? '' : host, p_utm: q.get('utm_source') || '', p_medium: q.get('utm_medium') || '',
+      p_ads: q.has('gclid') || q.has('gbraid') || q.has('wbraid')
+    };
+    var chegouDeFora = o.p_ref || o.p_utm || o.p_ads;
+    if (chegouDeFora || (!origem && !interno)) {
+      origem = o;
+      try { sessionStorage.setItem('mrl_origem', JSON.stringify(o)); } catch (e) {}
+    }
+  })();
+
   function enviar(fn, body) {
     if (ignorado()) return Promise.resolve();
     return fetch(api + '/rest/v1/rpc/' + fn, {
@@ -45,7 +63,9 @@
     if (tipo === 'whatsapp') ultimoZap = agora;
     if (agora - (ultimo[tipo] || 0) < 1500) return;   // clique duplo
     ultimo[tipo] = agora;
-    enviar('track_event', { p_kind: tipo, p_path: location.pathname, p_title: document.title });
+    var dados = { p_kind: tipo, p_path: location.pathname, p_title: document.title, p_known: !!origem };
+    for (var k in origem || {}) dados[k] = origem[k];
+    enviar('track_event', dados);
   }
   function clique(e) {
     var el = e.target.closest && e.target.closest('a, button, [role="button"], input[type="submit"]');

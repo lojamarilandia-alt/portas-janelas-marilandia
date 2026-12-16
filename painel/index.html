@@ -94,8 +94,10 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
     <details><summary>Ver em tabela</summary><div class="scroll" id="diario"></div></details>
   </section>
   <section class="card">
-    <h2>Cliques no WhatsApp e orçamento por página</h2>
-    <div class="scroll"><table><thead><tr><th>Página</th><th class="n">WhatsApp</th><th class="n">Orçamento</th></tr></thead><tbody id="zap"></tbody></table></div>
+    <h2>Cliques no WhatsApp e orçamento por página e origem</h2>
+    <div id="zapOrigem"></div>
+    <div class="scroll"><table><thead><tr><th>Página / origem</th><th class="n">WhatsApp</th><th class="n">Orçamento</th></tr></thead><tbody id="zap"></tbody></table></div>
+    <details><summary>Ver os últimos cliques, com horário</summary><div class="scroll"><table><thead><tr><th>Quando</th><th>Página / origem</th><th>Botão</th></tr></thead><tbody id="ultimos"></tbody></table></div></details>
   </section>
   <section class="card">
     <h2>Horários de pico (visualizações por hora, horário de Brasília)</h2>
@@ -150,7 +152,8 @@ function exemplo(n) {
   const t = daily.reduce((a, b) => a + b.v, 0), p = x => Math.round(t * x);
   return { online: 3, clicks: 57, prev: { pageviews: Math.round(t / 1.15), visitors: p(.55), avg_ms: 70000, bounce: 51, clicks: 49 },
     hours: Array.from({ length: 24 }, (_, h) => Math.max(1, Math.round(40 - 3 * Math.abs(h - 14)))),
-    zap: [{ path: '/produtos/janela-aluminio-4-folhas/', title: 'Janela Alumínio 4 Folhas', w: 21, o: 2 }, { path: '/', title: 'Início', w: 18, o: 5 }],
+    zap: [{ path: '/produtos/janela-aluminio-4-folhas/', title: 'Janela Alumínio 4 Folhas', source: 'Google', w: 21, o: 2 }, { path: '/', title: 'Início', source: 'Instagram', w: 18, o: 5 }],
+    zap_origem: [{ k: 'Google', v: 23 }, { k: 'Instagram', v: 23 }], ultimos: [{ quando: '16/12 14:32', path: '/', title: 'Início', kind: 'whatsapp', source: 'Google Ads' }],
     pageviews: t, visitors: p(.52), avg_ms: 74000, bounce: 48.3, daily,
     pages: [{ path: '/', title: 'Início', v: p(.41), w: 18 }, { path: '/produtos', title: 'Produtos', v: p(.27), w: 21 }, { path: '/contato', title: 'Contato', v: p(.12), w: 4 }],
     searches: [{ k: 'porta pivotante', v: 14 }, { k: 'janela com grade', v: 9 }], campaigns: [{ source: 'instagram', medium: 'bio', campaign: 'natal', v: 32 }],
@@ -220,6 +223,8 @@ $('ignorar').onclick = () => {
 botaoIgnorar();
 setInterval(() => { if (token && !document.hidden && !$('app').hidden) carregar(); }, 60000);
 
+const rotulo = k => k === 'Google' ? 'Google Orgânico' : k;
+
 function resumir() {
   const d = dados, itens = [], nome = p => esc(p.title || p.path);
   if (d.pageviews) {
@@ -227,7 +232,9 @@ function resumir() {
     const m = Math.max(...d.hours), h = d.hours.indexOf(m);
     itens.push(`Maior movimento: <b>entre ${h}h e ${h + 1}h</b>.`);
     if (d.sources[0]) itens.push(`Principal origem: <b>${esc(d.sources[0].k)}</b>.`);
-    const z = d.zap.filter(p => p.w).sort((a, b) => b.w - a.w)[0];
+    const soma = {};
+    d.zap.forEach(p => { soma[p.path] = soma[p.path] || { ...p, w: 0 }; soma[p.path].w += p.w; });
+    const z = Object.values(soma).filter(p => p.w).sort((a, b) => b.w - a.w)[0];
     itens.push(z ? `Mais cliques no WhatsApp: <b>${nome(z)}</b> (${nf(z.w)}).` : 'Nenhum clique no WhatsApp no período.');
     if (d.searches[0]) itens.push(`Busca mais feita: <b>${esc(d.searches[0].k)}</b>.`);
   }
@@ -255,11 +262,13 @@ function mostrar() {
   comparar('c1', d.pageviews, 'pageviews'); comparar('c2', d.visitors, 'visitors'); comparar('c3', d.avg_ms, 'avg_ms');
   comparar('c4', d.bounce, 'bounce'); comparar('c5', d.clicks, 'clicks');
   $('online').textContent = nf(d.online);
-  $('zap').innerHTML = d.zap.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.w)}</td><td class="n">${nf(p.o)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
+  $('zap').innerHTML = d.zap.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small><b>${esc(rotulo(p.source))}</b></td><td class="n">${nf(p.w)}</td><td class="n">${nf(p.o)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
+  barras($('zapOrigem'), d.zap_origem.map(o => ({ k: rotulo(o.k), v: o.v })));
+  $('ultimos').innerHTML = d.ultimos.map(u => `<tr><td>${esc(u.quando)}</td><td>${esc(u.title || u.path)}<small>${esc(u.path)}</small><b>${esc(rotulo(u.source))}</b></td><td>${u.kind === 'whatsapp' ? 'WhatsApp' : 'Orçamento'}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
   const mh = Math.max(...d.hours);
   $('horas').innerHTML = d.hours.map((v, h) => `<div title="${h}h: ${nf(v)}"><i style="height:${mh ? 100 * v / mh : 0}%"></i></div>`).join('');
   $('pico').textContent = mh ? `Pico: ${d.hours.indexOf(mh)}h, com ${nf(mh)} visualizações. Passe o mouse nas barras para ver cada hora.` : 'Sem dados ainda.';
-  barras($('origens'), d.sources);
+  barras($('origens'), d.sources.map(o => ({ k: rotulo(o.k), v: o.v })));
   barras($('aparelhos'), d.devices);
   barras($('buscas'), d.searches);
   barras($('campanhas'), d.campaigns.map(c => ({ k: [c.source, c.medium, c.campaign].filter(Boolean).join(' / '), v: c.v })));
