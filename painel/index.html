@@ -17,7 +17,7 @@ h1{font-size:20px}h2{font-size:14px;margin-bottom:14px}
 button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
 button{cursor:pointer}button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-.kpis{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.kpis{display:grid;gap:16px;grid-template-columns:repeat(5,1fr)}
 .kpis b{display:block;font-size:28px;font-weight:600}.kpis span,.muted{color:var(--muted)}
 .duo{display:grid;gap:16px;grid-template-columns:1fr 1fr}
 svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-size:11px}
@@ -32,6 +32,13 @@ td small{display:block;color:var(--muted);word-break:break-all}
 #login{max-width:320px;margin:15vh auto;display:grid;gap:12px}
 #msg{color:var(--muted)}
 summary{cursor:pointer;color:var(--muted);margin-top:12px}
+.d{display:block;font-size:12px;color:var(--muted)}.d.bom{color:#0a7a36}.d.ruim{color:#b3261e}
+#ignorar{font-size:12px;color:var(--muted)}
+#horas{display:flex;align-items:flex-end;gap:2px;height:140px}
+#horas div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+#horas i{display:block;background:var(--blue);border-radius:4px 4px 0 0}
+.eixo{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:4px}
+@media (prefers-color-scheme:dark){.d.bom{color:#5fd38a}.d.ruim{color:#ff8a80}}
 @media (max-width:720px){body{padding:12px}.kpis{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}}
 </style>
 </head>
@@ -45,6 +52,10 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
 </form>
 
 <main id="app" hidden>
+  <header style="justify-content:flex-end">
+    <span class="muted" style="margin-right:auto">🟢 <b id="online">–</b> online agora (últimos 5 min)</span>
+    <button id="ignorar" type="button"></button>
+  </header>
   <header>
     <h1>Visão geral <span id="demo" class="muted" hidden>· DADOS FICTÍCIOS (demonstração)</span></h1>
     <nav>
@@ -56,15 +67,25 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
   </header>
   <p id="erro" role="alert" hidden></p>
   <section class="kpis">
-    <div class="card"><span>Visualizações</span><b id="k1">–</b></div>
-    <div class="card"><span title="Contados por dia: quem volta em outro dia conta de novo">Visitantes únicos ⓘ</span><b id="k2">–</b></div>
-    <div class="card"><span>Tempo médio na página</span><b id="k3">–</b></div>
-    <div class="card"><span title="Visitas que viram só uma página">Taxa de rejeição ⓘ</span><b id="k4">–</b></div>
+    <div class="card"><span>Visualizações</span><b id="k1">–</b><small class="d" id="c1"></small></div>
+    <div class="card"><span title="Contados por dia: quem volta em outro dia conta de novo">Visitantes únicos ⓘ</span><b id="k2">–</b><small class="d" id="c2"></small></div>
+    <div class="card"><span>Tempo médio na página</span><b id="k3">–</b><small class="d" id="c3"></small></div>
+    <div class="card"><span title="Visitas que viram só uma página">Taxa de rejeição ⓘ</span><b id="k4">–</b><small class="d" id="c4"></small></div>
+    <div class="card"><span>Cliques WhatsApp/orçamento</span><b id="k5">–</b><small class="d" id="c5"></small></div>
   </section>
   <section class="card">
     <h2>Visualizações por dia</h2>
     <div id="plot"></div>
     <details><summary>Ver em tabela</summary><div class="scroll" id="diario"></div></details>
+  </section>
+  <section class="card">
+    <h2>Cliques no WhatsApp e orçamento por página</h2>
+    <div class="scroll"><table><thead><tr><th>Página</th><th class="n">WhatsApp</th><th class="n">Orçamento</th></tr></thead><tbody id="zap"></tbody></table></div>
+  </section>
+  <section class="card">
+    <h2>Horários de pico (visualizações por hora, horário de Brasília)</h2>
+    <div id="horas"></div><div class="eixo"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+    <p class="muted" id="pico"></p>
   </section>
   <section class="card">
     <h2>Páginas mais visitadas</h2>
@@ -105,7 +126,10 @@ function exemplo(n) {
     v: Math.round(120 + 45 * Math.sin(i / 2) + (i % 7) * 9)
   }));
   const t = daily.reduce((a, b) => a + b.v, 0), p = x => Math.round(t * x);
-  return { pageviews: t, visitors: p(.52), avg_ms: 74000, bounce: 48.3, daily,
+  return { online: 3, clicks: 57, prev: { pageviews: Math.round(t / 1.15), visitors: p(.55), avg_ms: 70000, bounce: 51, clicks: 49 },
+    hours: Array.from({ length: 24 }, (_, h) => Math.max(1, Math.round(40 - 3 * Math.abs(h - 14)))),
+    zap: [{ path: '/produtos/janela-aluminio-4-folhas/', title: 'Janela Alumínio 4 Folhas', w: 21, o: 2 }, { path: '/', title: 'Início', w: 18, o: 5 }],
+    pageviews: t, visitors: p(.52), avg_ms: 74000, bounce: 48.3, daily,
     pages: [{ path: '/', title: 'Início', v: p(.41) }, { path: '/produtos', title: 'Produtos', v: p(.27) }, { path: '/contato', title: 'Contato', v: p(.12) }],
     sources: [{ k: 'Google', v: 420 }, { k: 'Direto', v: 260 }, { k: 'Redes Sociais', v: 190 }],
     devices: [{ k: 'Mobile', v: 640 }, { k: 'Desktop', v: 230 }] };
@@ -147,6 +171,32 @@ function barras(el, lista) {
   el.innerHTML = lista.map(r => `<div class="row"><div><span>${esc(r.k)}</span><span>${nf(r.v)} · ${Math.round(100 * r.v / t)}%</span></div><i style="width:${100 * r.v / t}%"></i></div>`).join('') || '<p class="muted">Sem dados ainda.</p>';
 }
 
+function comparar(id, atual, campo) {
+  const el = $(id), p = dados.prev;
+  el.className = 'd';
+  if (!p || !p[campo] || atual == null) { el.textContent = 'sem período anterior para comparar'; return; }
+  // rejeição já é %: compara em pontos percentuais
+  const x = campo === 'bounce' ? atual - p[campo] : 100 * (atual - p[campo]) / p[campo];
+  const v = Math.round(x);
+  el.textContent = `${v > 0 ? '+' : ''}${nf(v)}${campo === 'bounce' ? ' p.p.' : '%'} vs período anterior`;
+  if (v) el.classList.add((campo === 'bounce') === (v < 0) ? 'bom' : 'ruim');
+}
+
+function botaoIgnorar() {
+  let on = false;
+  try { on = localStorage.getItem('mrl_ignorar') === '1'; } catch (e) {}
+  $('ignorar').textContent = on ? '✓ Ignorando minhas visitas neste navegador' : 'Ignorar minhas visitas neste navegador';
+  $('ignorar').setAttribute('aria-pressed', on);
+  return on;
+}
+$('ignorar').onclick = () => {
+  try { botaoIgnorar() ? localStorage.removeItem('mrl_ignorar') : localStorage.setItem('mrl_ignorar', '1'); }
+  catch (e) { alert('Este navegador não permite salvar a opção.'); }
+  botaoIgnorar();
+};
+botaoIgnorar();
+setInterval(() => { if (token && !document.hidden && !$('app').hidden) carregar(); }, 60000);
+
 function mostrar() {
   const d = dados, seg = Math.round((d.avg_ms || 0) / 1000);
   $('k1').textContent = nf(d.pageviews);
@@ -155,6 +205,14 @@ function mostrar() {
   $('k4').textContent = d.bounce == null ? '–' : nf(d.bounce) + '%';
   $('paginas').innerHTML = d.pages.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.v)}</td><td class="n">${nf((100 * p.v / d.pageviews).toFixed(1))}%</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Sem dados ainda.</td></tr>';
   $('diario').innerHTML = `<table><tr><th>Dia</th><th class="n">Visualizações</th></tr>${d.daily.map(p => `<tr><td>${dia(p.d)}</td><td class="n">${nf(p.v)}</td></tr>`).join('')}</table>`;
+  $('k5').textContent = nf(d.clicks);
+  comparar('c1', d.pageviews, 'pageviews'); comparar('c2', d.visitors, 'visitors'); comparar('c3', d.avg_ms, 'avg_ms');
+  comparar('c4', d.bounce, 'bounce'); comparar('c5', d.clicks, 'clicks');
+  $('online').textContent = nf(d.online);
+  $('zap').innerHTML = d.zap.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.w)}</td><td class="n">${nf(p.o)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
+  const mh = Math.max(...d.hours);
+  $('horas').innerHTML = d.hours.map((v, h) => `<div title="${h}h: ${nf(v)}"><i style="height:${mh ? 100 * v / mh : 0}%"></i></div>`).join('');
+  $('pico').textContent = mh ? `Pico: ${d.hours.indexOf(mh)}h, com ${nf(mh)} visualizações. Passe o mouse nas barras para ver cada hora.` : 'Sem dados ainda.';
   barras($('origens'), d.sources);
   barras($('aparelhos'), d.devices);
   grafico();

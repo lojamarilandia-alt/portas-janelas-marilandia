@@ -9,12 +9,18 @@
 
   var id, path, visivel, desde;
 
+  // "Ignorar minhas visitas" (botão do painel)
+  function ignorado() {
+    try { return localStorage.getItem('mrl_ignorar') === '1'; } catch (e) { return false; }
+  }
+
   function uuid() {
     return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, function (c) {
       return (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16);
     });
   }
   function enviar(fn, body) {
+    if (ignorado()) return Promise.resolve();
     return fetch(api + '/rest/v1/rpc/' + fn, {
       method: 'POST', keepalive: true,
       headers: { apikey: key, 'Content-Type': 'application/json' },
@@ -25,6 +31,38 @@
     if (desde !== null) { visivel += Date.now() - desde; desde = null; }
     if (id) enviar('track_time', { p_view: id, p_ms: Math.round(visivel) });
   }
+
+  // sinal a cada minuto com a aba visível, para o "online agora"
+  setInterval(function () {
+    if (id && desde !== null) enviar('track_time', { p_view: id, p_ms: Math.round(visivel + Date.now() - desde) });
+  }, 60000);
+
+  // cliques no WhatsApp e em botões de orçamento
+  var ZAP = /^(https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\/|whatsapp:)/i;
+  var ultimoZap = 0, ultimo = {};
+  function evento(tipo) {
+    var agora = Date.now();
+    if (tipo === 'whatsapp') ultimoZap = agora;
+    if (agora - (ultimo[tipo] || 0) < 1500) return;   // clique duplo
+    ultimo[tipo] = agora;
+    enviar('track_event', { p_kind: tipo, p_path: location.pathname, p_title: document.title });
+  }
+  function clique(e) {
+    var el = e.target.closest && e.target.closest('a, button, [role="button"], input[type="submit"]');
+    if (!el || (e.type === 'auxclick' && e.button !== 1)) return;
+    if (el.href && ZAP.test(el.href)) return evento('whatsapp');
+    if (/or[çc]amento/i.test(el.textContent || el.value || '')) {
+      var antes = Date.now();
+      setTimeout(function () { if (ultimoZap < antes) evento('orcamento'); }, 0);
+    }
+  }
+  window.addEventListener('click', clique, true);
+  window.addEventListener('auxclick', clique, true);
+  var abrir = window.open;
+  window.open = function (url) {
+    if (url && ZAP.test(String(url))) evento('whatsapp');
+    return abrir.apply(this, arguments);
+  };
   function pagina(referrer) {
     if (location.pathname === path) return;
     if (id) tempo();
