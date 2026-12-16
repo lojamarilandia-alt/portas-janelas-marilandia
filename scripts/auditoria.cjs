@@ -1,6 +1,7 @@
 // Varre o site e grava painel/auditoria.json. Uso: node scripts/auditoria.cjs  (precisa do pacote playwright)
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
+const ZAP_OFICIAL = '5531972592933', FIXO_OFICIAL = '553125261508';
 const RAIZ = path.resolve(__dirname, '..'), HOSTS = /^(www\.)?portasejanelasmarilandia\.com\.br$/;
 const FORA = /^(painel|admin-duvidas|cdn-cgi|\.git|node_modules|scripts|supabase|apps-script)\//;
 const listar = d => fs.readdirSync(path.join(RAIZ, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? listar(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -44,6 +45,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
           canonical: document.querySelector('link[rel=canonical]')?.href || '',
           h1: [...document.querySelectorAll('h1')].filter(h => h.textContent.trim()).length,
           zap: !!document.querySelector('#ppZap[href*="wa.me/"]'),   // botão de orçamento do próprio produto
+          contatos: [...document.querySelectorAll('a')].filter(a => /^(tel:|whatsapp:)|wa\.me|whatsapp\.com/i.test(a.getAttribute('href') || '') || a.classList.contains('zap'))
+            .map(a => a.getAttribute('href') || ''),
           rastreador: !!document.querySelector('script[src*="rastreador.js"]'),
           links: [...document.querySelectorAll('a[href]')].map(a => a.href),
           redes: [...document.querySelectorAll('a')].filter(a => /(^|\.)(instagram\.com|facebook\.com|fb\.me|youtube\.com|youtu\.be|tiktok\.com|pinterest\.com)$/.test(a.hostname)
@@ -64,6 +67,22 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
         x.botoes++; if (!r.novaAba && !x.semNovaAba.includes('/' + f)) x.semNovaAba.push('/' + f);
         sociais.set(r.url, x);
       }
+      const numeros = new Set(), ruins = new Set();
+      let contato = false;
+      for (const h of d.contatos) {
+        let u; try { u = new URL(h, url); } catch { ruins.add(h); continue; }
+        if (u.protocol === 'tel:') {
+          let n = u.pathname.replace(/\D/g, ''); if (n.length <= 11) n = '55' + n.replace(/^0/, '');
+          if (n === ZAP_OFICIAL || n === FIXO_OFICIAL) contato = true; else numeros.add(h);
+        } else if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(u.hostname)) {
+          const n = u.hostname === 'wa.me' ? u.pathname.slice(1) : u.searchParams.get('phone') || '';
+          if (!n && u.searchParams.has('text')) continue;   // botão de compartilhar, sem destinatário
+          if (n === ZAP_OFICIAL) contato = true; else numeros.add(h.split('?text=')[0]);
+        } else ruins.add(h || '(botão sem endereço)');
+      }
+      numeros.forEach(x => add('numero', f, x));
+      ruins.forEach(x => add('contatoRuim', f, x));
+      if (!contato && f !== '404.html') add('semContato', f);
       quebrados.forEach(x => add('link', f, x));
       if (erros.length) add('js', f, erros[0].slice(0, 160));
       const produto = /^produtos\/(?!index\.html)/.test(f);

@@ -90,6 +90,7 @@ input[type=file]{max-width:100%}
 .utm{display:flex;flex-wrap:wrap;gap:12px}.utm label{display:grid;gap:4px;flex:1 1 220px}.utm select,.utm input{padding:8px;font:inherit;width:100%;box-sizing:border-box}
 #utmLink,#rsLinks{overflow-wrap:anywhere}#rsGrafico svg{width:100%;height:auto}#rsGrafico text{fill:currentColor;font-size:11px}
 #rsCards ol{padding-left:18px;margin:6px 0;font-size:.85rem;overflow-wrap:anywhere}
+.fn{margin:8px 0;text-align:center}.fn i{display:block;margin:0 auto 2px;height:26px;border-radius:6px;background:#1a73e8;min-width:4px}
 </style>
 </head>
 <body>
@@ -108,6 +109,7 @@ input[type=file]{max-width:100%}
     <button type="button" data-aba="tempo"><i aria-hidden="true">◉</i>Tempo real</button>
     <button type="button" data-aba="aquisicao"><i aria-hidden="true">↘</i>Aquisição</button>
     <button type="button" data-aba="redes"><i aria-hidden="true">📱</i>Redes Sociais</button>
+    <button type="button" data-aba="funil"><i aria-hidden="true">▽</i>Orçamentos e Funil</button>
     <button type="button" data-aba="palavras"><i aria-hidden="true">⌕</i>Palavras-chave (Google)</button>
     <button type="button" data-aba="engajamento"><i aria-hidden="true">☝</i>Engajamento</button>
     <button type="button" data-aba="usuario"><i aria-hidden="true">◍</i>Tecnologia e local</button>
@@ -203,6 +205,19 @@ input[type=file]{max-width:100%}
     </section>
   </div>
 
+  <div class="aba" data-p="funil" hidden>
+    <section class="card">
+      <h2>Funil de vendas</h2>
+      <p class="muted" id="fnAviso"></p>
+      <div id="fnGrafico"></div>
+      <p class="muted">Cada etapa é parte da anterior, contando uma vez por pessoa por dia. "Rolaram" e "Clicaram" se referem a quem viu página de produto.</p>
+    </section>
+    <section class="card">
+      <h2>Cliques no WhatsApp</h2>
+      <div class="scroll"><table><thead><tr><th>Data</th><th>Hora</th><th>Cidade</th><th>Produto ou página</th><th>Origem</th></tr></thead><tbody id="fnCliques"></tbody></table></div>
+    </section>
+  </div>
+
   <div class="aba" data-p="palavras" hidden>
     <section class="card" id="autoCartao" hidden>
       <h2>Palavras-chave mais buscadas no Google</h2>
@@ -256,6 +271,7 @@ input[type=file]{max-width:100%}
       </div>
       <p class="muted">A nota começa em 100 e perde até 60 pontos pela parte das páginas com erro crítico e até 40 pela parte com melhorias. Os cliques do bloco azul não entram na nota.</p>
     </section>
+    <section class="card aud v"><h2>Segurança de vendas</h2><p class="muted">WhatsApp oficial conferido: (31) 97259-2933. Telefone: (31) 2526-1508.</p><div id="audS"></div></section>
     <section class="card aud v"><h2>Erros que precisam de correção urgente</h2><div id="audV"></div></section>
     <section class="card aud a"><h2>O que deve e pode melhorar: SEO e velocidade</h2><div id="audA"></div></section>
     <section class="card aud z"><h2>Oportunidades de venda (últimos 30 dias)</h2><p class="muted">Páginas com mais de 10 visitas e nenhum clique no WhatsApp, entre as 25 mais visitadas.</p><div id="audZ"></div></section>
@@ -441,6 +457,7 @@ document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
   tempoReal();
   if (aba === 'auditoria') auditoria();
   if (aba === 'redes') redesSociais();
+  if (aba === 'funil') funilVendas();
   if (aba === 'avaliacoes' && !DEMO && !$('moderacao').src) $('moderacao').src = '/admin-duvidas/';
 });
 // o menu do painel antigo de avaliações fica escondido dentro da aba
@@ -448,6 +465,9 @@ $('moderacao').onload = () => { const n = $('moderacao').contentDocument?.queryS
 
 // auditoria: o arquivo é gerado por scripts/auditoria.cjs; as oportunidades vêm do banco
 const AUD = {
+  numero: ['s', 'Botão com número diferente do oficial', 'O cliente pode falar com a pessoa errada.', 'Troque pelo número oficial: WhatsApp 5531972592933, telefone 553125261508.'],
+  contatoRuim: ['s', 'Botão de contato com link quebrado', 'O botão não abre o WhatsApp nem o telefone.', 'Use https://wa.me/5531972592933 no link do botão.'],
+  semContato: ['s', 'Página sem botão de contato', 'O cliente não tem como chamar a loja por esta página.', 'Inclua um botão de WhatsApp com https://wa.me/5531972592933.'],
   link: ['v', 'Links ou imagens quebrados', 'Um link ou imagem aponta para algo que não existe.', 'Troque o endereço pelo correto ou remova o link.'],
   js: ['v', 'Erro de JavaScript na página', 'Um script para no meio e parte da página pode não funcionar.', 'Em assets/js/loja.js, confira se o elemento existe antes de escrever nele, ou inclua o elemento que falta no HTML.'],
   zap: ['v', 'Produto sem botão de orçamento', 'A página não tem o botão de WhatsApp do produto, então o cliente não consegue pedir orçamento dele.', 'Refaça a página no mesmo modelo das outras páginas de produto, com foto, preço, medidas e o botão de WhatsApp (ppZap).'],
@@ -473,14 +493,15 @@ async function auditoria() {
   try { audDados = audDados || await (await fetch('auditoria.json', { cache: 'no-cache' })).json(); }
   catch (e) { $('audData').textContent = 'Não foi possível carregar a auditoria.'; return; }
   const { itens, paginas, data } = audDados, total = paginas.length;
-  const com = cor => new Set(itens.filter(i => AUD[i.tipo][0] === cor).map(i => i.pagina));
-  const v = com('v'), a = com('a'), qtd = cor => itens.filter(i => AUD[i.tipo][0] === cor).length;
+  const com = cor => new Set(itens.filter(i => (AUD[i.tipo][0] === 's' ? 'v' : AUD[i.tipo][0]) === cor).map(i => i.pagina));
+  const v = com('v'), a = com('a'), qtd = cor => itens.filter(i => (AUD[i.tipo][0] === 's' ? 'v' : AUD[i.tipo][0]) === cor).length;
   $('audNota').textContent = Math.floor(100 - 60 * v.size / total - 40 * a.size / total);
   $('audCrit').textContent = nf(qtd('v'));
   $('audMelh').textContent = nf(qtd('a'));
   $('audSaud').textContent = `${nf(total - new Set([...v, ...a]).size)} de ${nf(total)}`;
   $('audData').textContent = `Varredura das páginas feita em ${data.split('-').reverse().join('/')}. Depois de mudar o site, peça uma nova varredura.`;
   audPrompts = [];
+  $('audS').innerHTML = audGrupos('s', itens);
   $('audV').innerHTML = audGrupos('v', itens);
   $('audA').innerHTML = audGrupos('a', itens);
   $('audZ').innerHTML = '<p class="muted">Carregando…</p>';
@@ -578,6 +599,31 @@ async function redesSociais() {
     $('rsCampanhas').innerHTML = r.campanhas.map(c => `<tr><td>${esc(c.campanha)}<small>${esc(c.rede)}</small></td><td class="n">${nf(c.visitas)}</td><td class="n">${nf(c.pedidos)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum link de post usado ainda.</td></tr>';
   }
 }
+
+// funil e lista de cliques
+async function funilVendas() {
+  const t = ler()?.token || token, meu = dias;
+  let r, completo = true;
+  try {
+    try {
+      r = DEMO ? { visitantes: 800, produto: 420, rolou: 260, zap: 44, zap_total: 61, rolagem_desde: '2026-12-01',
+        cliques: [{ data: '16/12/2026', hora: '14:05', cidade: 'Contagem', title: 'Porta pivotante', path: '/produtos/porta-pivotante/', source: 'Instagram' }] }
+        : await post('/rest/v1/rpc/funil', { p_days: meu }, t);
+    } catch (e) {
+      if (e.status !== 404) throw e;
+      completo = false;   // banco ainda sem analytics-8.sql
+      const s = await post('/rest/v1/rpc/stats', { p_days: meu }, t);
+      r = { cliques: s.ultimos.filter(u => u.kind === 'whatsapp').map(u => ({ data: u.quando.split(' ')[0], hora: u.quando.split(' ')[1], title: u.title, path: u.path, source: u.source })) };
+    }
+  } catch (e) { $('fnAviso').textContent = 'Não foi possível ler os dados do Supabase. Entre de novo.'; return; }
+  if (meu !== dias) return;
+  $('fnAviso').textContent = !completo ? 'O funil, a cidade e a lista completa aparecem depois de rodar o analytics-8.sql no Supabase. Abaixo, só os cliques entre os 30 últimos contatos.'
+    : `${r.rolagem_desde ? 'Rolagem medida desde ' + r.rolagem_desde.split('-').reverse().join('/') + '.' : 'A rolagem ainda não tem registros.'} Total que clicou no WhatsApp, em qualquer página: ${nf(r.zap_total)}.`;
+  $('fnGrafico').innerHTML = !completo ? '' : [['Visitantes', r.visitantes], ['Visitaram página de produto', r.produto], ['Rolaram mais de 50% da página', r.rolou], ['Clicaram no WhatsApp', r.zap]]
+    .map(([k, v]) => { const pc = r.visitantes ? 100 * v / r.visitantes : 0; return `<div class="fn"><i style="width:${pc}%"></i>${k}: <b>${nf(v)}</b> (${nf(pc.toFixed(1))}%)</div>`; }).join('');
+  $('fnCliques').innerHTML = r.cliques.map(c => `<tr><td>${esc(c.data)}</td><td>${esc(c.hora)}</td><td>${esc(c.cidade || '–')}</td><td>${esc(c.title || c.path)}<small>${esc(c.path)}</small></td><td>${esc(rotulo(c.source))}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nenhum clique no período.</td></tr>';
+}
+document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (aba === 'funil') funilVendas(); })));
 
 const cartao = (id, ver) => $(id).closest('[data-extra]').hidden = !ver;
 

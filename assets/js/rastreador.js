@@ -100,6 +100,25 @@
     if (url && ZAP.test(String(url))) evento('whatsapp');
     return abrir.apply(this, arguments);
   };
+  // rolagem de metade da página e cidade aproximada (a que o geo.js já descobriu)
+  var rolou = null;
+  function rolagem() {
+    if (!id || rolou === id || document.visibilityState !== 'visible') return;
+    if ((window.scrollY + window.innerHeight) / document.documentElement.scrollHeight < 0.5) return;
+    rolou = id;
+    enviar('track_funil', { p_view: id, p_scrolled: true });
+  }
+  window.addEventListener('scroll', rolagem, { passive: true });
+  function depois(visita) {
+    setTimeout(function () {
+      if (visita !== id) return;
+      var cidade = '';
+      try { cidade = (JSON.parse(sessionStorage.getItem('geo_local_v1')) || {}).p || ''; } catch (e) {}
+      enviar('track_funil', { p_view: visita, p_city: String(cidade).slice(0, 40) });
+      rolagem();
+    }, 4000);
+  }
+
   function pagina(referrer) {
     if (location.pathname === path) return;
     if (id) tempo();
@@ -117,6 +136,7 @@
       p_ads: q.has('gclid') || q.has('gbraid') || q.has('wbraid'),
       p_device: matchMedia('(max-width: 768px)').matches ? 'Mobile' : 'Desktop'
     }).then(function () {
+      depois(visita);
       if (termoAnuncio) enviar('track_term', { p_view: visita, p_term: termoAnuncio.slice(0, 100) });
     });
   }
