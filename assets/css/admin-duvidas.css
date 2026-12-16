@@ -30,3 +30,4 @@ input,textarea,select{border:1px solid #a1a1aa;border-radius:.5rem;padding:.55re
 #lista textarea{width:100%}
 .acoes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
 .vazio{text-align:center;color:#52525b}
+.paineis{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.paineis a{padding:8px 14px;border:1px solid #ccc;border-radius:8px;color:inherit;text-decoration:none}.paineis a[aria-current]{background:#2a78d6;border-color:#2a78d6;color:#fff}

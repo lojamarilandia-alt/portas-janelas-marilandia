@@ -58,6 +58,14 @@
   }
   window.addEventListener('click', clique, true);
   window.addEventListener('auxclick', clique, true);
+  // o que os clientes pesquisam (campo de busca do site), só quando enviam a busca
+  window.addEventListener('submit', function (e) {
+    if (!e.target || e.target.id !== 'busca') return;
+    var campo = e.target.querySelector('input[type="search"]');
+    var termo = campo && campo.value.trim();
+    if (termo) enviar('track_event', { p_kind: 'busca', p_path: location.pathname, p_title: document.title, p_term: termo.slice(0, 100) });
+  }, true);
+
   var abrir = window.open;
   window.open = function (url) {
     if (url && ZAP.test(String(url))) evento('whatsapp');
@@ -74,6 +82,8 @@
     enviar('track', {
       p_view: id, p_path: path, p_title: document.title, p_referrer: host,
       p_utm: q.get('utm_source') || '',
+      p_medium: q.get('utm_medium') || '',
+      p_campaign: q.get('utm_campaign') || '',
       p_ads: q.has('gclid') || q.has('gbraid') || q.has('wbraid'),
       p_device: matchMedia('(max-width: 768px)').matches ? 'Mobile' : 'Desktop'
     });

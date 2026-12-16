@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Painel de Analytics</title>
+<title>Painel Marilândia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Marilândia">
+<meta name="theme-color" content="#2a78d6">
+<script>
+let tema; try { tema = localStorage.getItem('mrl_tema'); } catch (e) {}
+document.documentElement.dataset.theme = tema || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+</script>
 <style>
 :root{--bg:#f4f5f7;--card:#fcfcfb;--ink:#0b0b0b;--muted:#5f5e5a;--line:#e4e3df;--blue:#2a78d6}
-@media (prefers-color-scheme:dark){:root{--bg:#111110;--card:#1a1a19;--ink:#fff;--muted:#c3c2b7;--line:#333331;--blue:#3987e5}}
+:root[data-theme=dark]{--bg:#111110;--card:#1a1a19;--ink:#fff;--muted:#c3c2b7;--line:#333331;--blue:#3987e5;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 body{font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:20px}
 main{max-width:1080px;margin:auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -38,8 +47,11 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
 #horas div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
 #horas i{display:block;background:var(--blue);border-radius:4px 4px 0 0}
 .eixo{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:4px}
-@media (prefers-color-scheme:dark){.d.bom{color:#5fd38a}.d.ruim{color:#ff8a80}}
-@media (max-width:720px){body{padding:12px}.kpis{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}}
+:root[data-theme=dark] .d.bom{color:#5fd38a}:root[data-theme=dark] .d.ruim{color:#ff8a80}
+#abas{display:flex;gap:8px;flex-wrap:wrap}#abas a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;background:var(--card)}
+#abas a[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+#resumo{border-left:4px solid var(--blue)}#resumo ul{padding-left:18px}
+@media (max-width:720px){.pg th:nth-child(3),.pg td:nth-child(3){display:none}.pg th,.pg td{padding:8px 3px;font-size:13px}body{padding:12px}.kpis{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -52,9 +64,11 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
 </form>
 
 <main id="app" hidden>
+  <nav id="abas" aria-label="Painéis"><a href="./" aria-current="page">Analytics</a><a href="/admin-duvidas/">Avaliações dos clientes</a></nav>
   <header style="justify-content:flex-end">
     <span class="muted" style="margin-right:auto">🟢 <b id="online">–</b> online agora (últimos 5 min)</span>
     <button id="ignorar" type="button"></button>
+    <button id="tema" type="button"></button>
   </header>
   <header>
     <h1>Visão geral <span id="demo" class="muted" hidden>· DADOS FICTÍCIOS (demonstração)</span></h1>
@@ -66,6 +80,7 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
     </nav>
   </header>
   <p id="erro" role="alert" hidden></p>
+  <section class="card" id="resumo"><h2>Resumo rápido</h2><ul></ul></section>
   <section class="kpis">
     <div class="card"><span>Visualizações</span><b id="k1">–</b><small class="d" id="c1"></small></div>
     <div class="card"><span title="Contados por dia: quem volta em outro dia conta de novo">Visitantes únicos ⓘ</span><b id="k2">–</b><small class="d" id="c2"></small></div>
@@ -89,7 +104,11 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
   </section>
   <section class="card">
     <h2>Páginas mais visitadas</h2>
-    <div class="scroll"><table><thead><tr><th>Página</th><th class="n">Acessos</th><th class="n">% do total</th></tr></thead><tbody id="paginas"></tbody></table></div>
+    <div class="scroll"><table class="pg"><thead><tr><th>Página</th><th class="n">Visitas</th><th class="n">% do total</th><th class="n">WhatsApp</th><th class="n" title="Cliques no WhatsApp ÷ visitas da página">Conversão ⓘ</th></tr></thead><tbody id="paginas"></tbody></table></div>
+  </section>
+  <section class="duo">
+    <div class="card"><h2>O que os clientes pesquisam</h2><div id="buscas"></div></div>
+    <div class="card"><h2>Campanhas (links com UTM)</h2><div id="campanhas"></div></div>
   </section>
   <section class="duo">
     <div class="card"><h2>Origem das visitas</h2><div id="origens"></div></div>
@@ -107,7 +126,10 @@ const DEMO = location.hash === '#demo';
 const nf = n => Number(n || 0).toLocaleString('pt-BR');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const dia = d => d.slice(8, 10) + '/' + d.slice(5, 7);
-let token = sessionStorage.getItem('tk'), dias = 7, dados, pedido = 0;
+const CHAVE_SESSAO = 'mrl_painel';   // mesmo formato do painel de avaliações
+function ler() { try { return JSON.parse(sessionStorage.getItem(CHAVE_SESSAO)); } catch (e) { return null; } }
+const guardar = d => { try { sessionStorage.setItem(CHAVE_SESSAO, JSON.stringify({ token: d.access_token, renovar: d.refresh_token, ate: Date.now() + (d.expires_in - 60) * 1000 })); } catch (e) {} };
+let token = ler()?.token, dias = 7, dados, pedido = 0;
 
 async function post(path, body, auth) {
   const r = await fetch(URL_SUPABASE + path, {
@@ -130,8 +152,9 @@ function exemplo(n) {
     hours: Array.from({ length: 24 }, (_, h) => Math.max(1, Math.round(40 - 3 * Math.abs(h - 14)))),
     zap: [{ path: '/produtos/janela-aluminio-4-folhas/', title: 'Janela Alumínio 4 Folhas', w: 21, o: 2 }, { path: '/', title: 'Início', w: 18, o: 5 }],
     pageviews: t, visitors: p(.52), avg_ms: 74000, bounce: 48.3, daily,
-    pages: [{ path: '/', title: 'Início', v: p(.41) }, { path: '/produtos', title: 'Produtos', v: p(.27) }, { path: '/contato', title: 'Contato', v: p(.12) }],
-    sources: [{ k: 'Google', v: 420 }, { k: 'Direto', v: 260 }, { k: 'Redes Sociais', v: 190 }],
+    pages: [{ path: '/', title: 'Início', v: p(.41), w: 18 }, { path: '/produtos', title: 'Produtos', v: p(.27), w: 21 }, { path: '/contato', title: 'Contato', v: p(.12), w: 4 }],
+    searches: [{ k: 'porta pivotante', v: 14 }, { k: 'janela com grade', v: 9 }], campaigns: [{ source: 'instagram', medium: 'bio', campaign: 'natal', v: 32 }],
+    sources: [{ k: 'Google', v: 420 }, { k: 'Direto', v: 260 }, { k: 'Instagram', v: 130 }, { k: 'Facebook', v: 60 }],
     devices: [{ k: 'Mobile', v: 640 }, { k: 'Desktop', v: 230 }] };
 }
 
@@ -197,13 +220,36 @@ $('ignorar').onclick = () => {
 botaoIgnorar();
 setInterval(() => { if (token && !document.hidden && !$('app').hidden) carregar(); }, 60000);
 
+function resumir() {
+  const d = dados, itens = [], nome = p => esc(p.title || p.path);
+  if (d.pageviews) {
+    itens.push(`Página mais visitada: <b>${nome(d.pages[0])}</b> (${nf(d.pages[0].v)} visitas).`);
+    const m = Math.max(...d.hours), h = d.hours.indexOf(m);
+    itens.push(`Maior movimento: <b>entre ${h}h e ${h + 1}h</b>.`);
+    if (d.sources[0]) itens.push(`Principal origem: <b>${esc(d.sources[0].k)}</b>.`);
+    const z = d.zap.filter(p => p.w).sort((a, b) => b.w - a.w)[0];
+    itens.push(z ? `Mais cliques no WhatsApp: <b>${nome(z)}</b> (${nf(z.w)}).` : 'Nenhum clique no WhatsApp no período.');
+    if (d.searches[0]) itens.push(`Busca mais feita: <b>${esc(d.searches[0].k)}</b>.`);
+  }
+  document.querySelector('#resumo ul').innerHTML = itens.map(i => `<li>${i}</li>`).join('') || '<li>Sem dados neste período.</li>';
+}
+
+function temaBotao() { $('tema').textContent = document.documentElement.dataset.theme === 'dark' ? '☀️ Modo claro' : '🌙 Modo escuro'; }
+$('tema').onclick = () => {
+  const r = document.documentElement.dataset;
+  r.theme = r.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('mrl_tema', r.theme); } catch (e) {}
+  temaBotao();
+};
+temaBotao();
+
 function mostrar() {
   const d = dados, seg = Math.round((d.avg_ms || 0) / 1000);
   $('k1').textContent = nf(d.pageviews);
   $('k2').textContent = nf(d.visitors);
   $('k3').textContent = d.avg_ms == null ? '–' : `${Math.floor(seg / 60)}m ${seg % 60}s`;
   $('k4').textContent = d.bounce == null ? '–' : nf(d.bounce) + '%';
-  $('paginas').innerHTML = d.pages.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.v)}</td><td class="n">${nf((100 * p.v / d.pageviews).toFixed(1))}%</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Sem dados ainda.</td></tr>';
+  $('paginas').innerHTML = d.pages.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.v)}</td><td class="n">${nf((100 * p.v / d.pageviews).toFixed(1))}%</td><td class="n">${nf(p.w)}</td><td class="n">${nf((100 * p.w / p.v).toFixed(1))}%</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Sem dados ainda.</td></tr>';
   $('diario').innerHTML = `<table><tr><th>Dia</th><th class="n">Visualizações</th></tr>${d.daily.map(p => `<tr><td>${dia(p.d)}</td><td class="n">${nf(p.v)}</td></tr>`).join('')}</table>`;
   $('k5').textContent = nf(d.clicks);
   comparar('c1', d.pageviews, 'pageviews'); comparar('c2', d.visitors, 'visitors'); comparar('c3', d.avg_ms, 'avg_ms');
@@ -215,11 +261,14 @@ function mostrar() {
   $('pico').textContent = mh ? `Pico: ${d.hours.indexOf(mh)}h, com ${nf(mh)} visualizações. Passe o mouse nas barras para ver cada hora.` : 'Sem dados ainda.';
   barras($('origens'), d.sources);
   barras($('aparelhos'), d.devices);
+  barras($('buscas'), d.searches);
+  barras($('campanhas'), d.campaigns.map(c => ({ k: [c.source, c.medium, c.campaign].filter(Boolean).join(' / '), v: c.v })));
+  resumir();
   grafico();
 }
 
 function sair(msg) {
-  sessionStorage.removeItem('tk'); token = null; dados = null;
+  sessionStorage.removeItem(CHAVE_SESSAO); token = null; dados = null;
   $('app').hidden = true; $('login').hidden = false; $('msg').textContent = msg || '';
 }
 
@@ -227,6 +276,11 @@ async function carregar() {
   const meu = ++pedido;
   $('login').hidden = true; $('app').hidden = false; $('erro').hidden = true;
   try {
+    const s = !DEMO && ler();
+    if (s && Date.now() >= s.ate) {
+      try { const n = await post('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.renovar }); guardar(n); token = n.access_token; }
+      catch (e) { return sair('Sessão expirada. Entre de novo.'); }
+    }
     const r = DEMO ? exemplo(dias) : await post('/rest/v1/rpc/stats', { p_days: dias }, token);
     if (meu !== pedido) return;
     dados = r; mostrar();
@@ -242,8 +296,9 @@ $('login').onsubmit = async e => {
   e.preventDefault();
   $('msg').textContent = 'Entrando…';
   try {
-    token = (await post('/auth/v1/token?grant_type=password', { email: $('email').value, password: $('senha').value })).access_token;
-    sessionStorage.setItem('tk', token);
+    const s = await post('/auth/v1/token?grant_type=password', { email: $('email').value, password: $('senha').value });
+    token = s.access_token;
+    guardar(s);
     $('senha').value = '';
     carregar();
   } catch (err) { $('msg').textContent = err.status === 400 ? 'E-mail ou senha incorretos.' : 'Falha ao entrar: ' + err.message; }
