@@ -30,6 +30,16 @@ main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;max-width:1
 #abas button[aria-current]{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue);font-weight:600;box-shadow:inset 4px 0 var(--blue)}
 #menu{display:none}
 .duo:has(>[data-extra][hidden]){grid-template-columns:minmax(0,1fr)}
+.aovivo{display:flex;align-items:center;gap:14px}
+.ponto{width:14px;height:14px;border-radius:50%;background:#1e9e4a;animation:pulso 1.6s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 #1e9e4a99}100%{box-shadow:0 0 0 14px #1e9e4a00}}
+@media(prefers-reduced-motion:reduce){.ponto{animation:none}}
+.barrinhas{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--line)}
+.barrinhas div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.barrinhas i{display:block;background:var(--blue);border-radius:4px 4px 0 0}
+.trio{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.trio{grid-template-columns:minmax(0,1fr)}}
+#feed{list-style:none;padding:0}#feed li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .vivo{display:block;font-size:64px;line-height:1.1;color:var(--blue)}
 #moderacao{width:100%;height:75vh;border:0;background:#fff;border-radius:8px}
 [hidden]{display:none!important}
@@ -125,8 +135,13 @@ input[type=file]{max-width:100%}
   </div>
 
   <div class="aba" data-p="tempo" hidden>
-    <section class="card"><span class="muted">Visitantes nos últimos 5 minutos</span><b id="online" class="vivo">–</b><small class="muted" id="vivoHora"></small></section>
-    <section class="card" data-extra hidden><h2>O que está sendo visto agora</h2><div class="scroll"><table><thead><tr><th>Página / produto</th><th class="n">Pessoas</th></tr></thead><tbody id="aovivo"></tbody></table></div></section>
+    <section class="card"><span class="muted">Visitantes nos últimos 5 minutos</span><div class="aovivo"><i class="ponto" aria-hidden="true"></i><b id="online" class="vivo">–</b><span class="muted">ao vivo</span></div><small class="muted" id="vivoHora" role="status"></small></section>
+    <section class="card" data-extra hidden><h2>Acessos por minuto (últimos 30 minutos)</h2><div id="minutos" class="barrinhas"></div><div class="eixo"><span>há 30 min</span><span>há 15 min</span><span>agora</span></div></section>
+    <div class="trio" data-extra hidden>
+      <section class="card"><h2>Páginas sendo vistas agora</h2><div class="scroll"><table><thead><tr><th>Página / produto</th><th class="n">Pessoas</th></tr></thead><tbody id="aovivo"></tbody></table></div></section>
+      <section class="card"><h2>Origem de quem está online</h2><div id="vivoOrigens"></div><h2 style="margin-top:18px">Aparelho</h2><div id="vivoAparelhos"></div></section>
+      <section class="card"><h2>Atividade recente</h2><ul id="feed"></ul></section>
+    </div>
   </div>
 
   <div class="aba" data-p="aquisicao" hidden>
@@ -366,20 +381,37 @@ $('moderacao').onload = () => { const n = $('moderacao').contentDocument?.queryS
 
 const cartao = (id, ver) => $(id).closest('[data-extra]').hidden = !ver;
 
+const ha = seg => seg < 60 ? `Há ${seg}s` : `Há ${Math.floor(seg / 60)}m`;
+const acao = f => f.kind === 'whatsapp' ? 'Clicou no WhatsApp em ' + f.path : f.kind === 'orcamento' ? 'Pediu orçamento em ' + f.path
+  : f.kind === 'busca' ? `Buscou “${f.term}”` : 'Visitou ' + f.path;
+const demoVivo = { online: 3, paginas: [{ path: '/', title: 'Início', n: 2 }, { path: '/produtos', title: 'Produtos', n: 1 }],
+  minutos: Array.from({ length: 30 }, (_, i) => Math.round(2 + 2 * Math.sin(i / 3) + i % 3)),
+  origens: [{ k: 'Google', v: 2 }, { k: 'Instagram', v: 1 }], aparelhos: [{ k: 'Mobile', v: 2 }, { k: 'Desktop', v: 1 }],
+  feed: [{ seg: 20, kind: 'visita', path: '/produtos' }, { seg: 70, kind: 'whatsapp', path: '/' }, { seg: 200, kind: 'busca', term: 'porta pivotante' }] };
+
 async function tempoReal() {
   if (aba !== 'tempo' || (!DEMO && !token) || document.hidden) return;
-  const linha = t => `<tr><td colspan="2" class="muted">${t}</td></tr>`;
+  const extras = ver => document.querySelectorAll('[data-p=tempo] [data-extra]').forEach(e => e.hidden = !ver);
+  const hora = () => new Date().toLocaleTimeString('pt-BR');
   try {
-    const r = DEMO ? { online: 3, paginas: [{ path: '/', title: 'Início', n: 2 }, { path: '/produtos', title: 'Produtos', n: 1 }] } : await post('/rest/v1/rpc/tempo_real', {}, ler()?.token || token);
-    vivoOk = true; cartao('aovivo', true);
+    const r = DEMO ? demoVivo : await post('/rest/v1/rpc/tempo_real', {}, ler()?.token || token);
+    vivoOk = true;
     $('online').textContent = nf(r.online);
-    $('aovivo').innerHTML = r.paginas.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.n)}</td></tr>`).join('') || linha('Ninguém no site agora.');
-    $('vivoHora').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR');
+    if (!r.minutos) throw Object.assign(new Error(), { status: 404 });   // banco com a versão antiga
+    extras(true);
+    const max = Math.max(1, ...r.minutos);
+    $('minutos').innerHTML = r.minutos.map((v, i) => `<div title="${i === 29 ? 'agora' : 'há ' + (29 - i) + ' min'}: ${nf(v)}"><i style="height:${100 * v / max}%"></i></div>`).join('');
+    $('aovivo').innerHTML = r.paginas.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.n)}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">Ninguém no site agora.</td></tr>';
+    barras($('vivoOrigens'), r.origens.map(o => ({ k: rotulo(o.k), v: o.v })));
+    barras($('vivoAparelhos'), r.aparelhos.map(o => ({ k: o.k === 'Mobile' ? 'Celular' : 'Computador', v: o.v })));
+    $('feed').innerHTML = r.feed.map(f => `<li><span class="muted">${ha(f.seg)} •</span> ${esc(acao(f))}</li>`).join('') || '<li class="muted">Nada nos últimos 30 minutos.</li>';
+    $('vivoHora').textContent = `Atualizado às ${hora()} (a cada 15 segundos)`;
   } catch (e) {
-    cartao('aovivo', e.status !== 404);
-    $('aovivo').innerHTML = linha('Não foi possível carregar.');
+    if (e.status === 404) extras(false);
+    $('vivoHora').textContent = e.status === 404 ? 'O gráfico e as listas aparecem depois de rodar supabase/analytics-5.sql no banco.' : `Falha ao atualizar às ${hora()}. Nova tentativa em 15 segundos.`;
   }
 }
+document.addEventListener('visibilitychange', tempoReal);
 setInterval(tempoReal, 15000);
 
 async function detalhes(n, meu) {

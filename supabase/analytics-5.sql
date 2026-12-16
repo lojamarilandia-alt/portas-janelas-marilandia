@@ -60,15 +60,34 @@ returns json language plpgsql security definer set search_path = public as $$
 begin
   if not public.eh_lojista() then raise exception 'acesso negado' using errcode = '42501'; end if;
   return (
-    with agora as (   -- só a página mais recente de cada visitante
-      select distinct on (visitor) visitor, path, title from pageviews
+    with recentes as (
+      select * from pageviews where coalesce(last_seen, created_at) > now() - interval '30 minutes'
+    ), agora as (   -- uma linha por visitante online: a página mais recente
+      select distinct on (visitor) visitor, path, title, device from recentes
       where coalesce(last_seen, created_at) > now() - interval '5 minutes'
       order by visitor, coalesce(last_seen, created_at) desc, created_at desc
+    ), origem as (  -- navegação interna é gravada como Direto, então vale a primeira origem de fora
+      select a.visitor, coalesce((select r.source from recentes r where r.visitor = a.visitor and r.source <> 'Direto'
+                                  order by r.created_at limit 1), 'Direto') as source
+      from agora a
     )
     select json_build_object(
       'online', (select count(*) from agora),
       'paginas', (select coalesce(json_agg(p), '[]') from (
-        select path, max(title) as title, count(*) as n from agora group by path order by n desc, path limit 30) p)));
+        select path, max(title) as title, count(*) as n from agora group by path order by n desc, path limit 30) p),
+      'minutos', (select json_agg(coalesce(c, 0) order by m desc) from generate_series(0, 29) m left join (
+        select floor(extract(epoch from now() - created_at) / 60)::int as m, count(*) as c
+        from pageviews where created_at > now() - interval '30 minutes' group by 1) t using (m)),
+      'origens', (select coalesce(json_agg(x), '[]') from (select source as k, count(*) as v from origem group by 1 order by v desc) x),
+      'aparelhos', (select coalesce(json_agg(x), '[]') from (select device as k, count(*) as v from agora group by 1 order by v desc) x),
+      'feed', (select coalesce(json_agg(f), '[]') from (
+        select greatest(0, extract(epoch from now() - created_at))::int as seg, kind, path, term from (
+          (select created_at, 'visita' as kind, path, null::text as term from pageviews
+            where created_at > now() - interval '30 minutes' order by created_at desc limit 10)
+          union all
+          (select created_at, kind, path, term from events
+            where created_at > now() - interval '30 minutes' order by created_at desc limit 10)
+        ) u order by created_at desc limit 10) f)));
 end $$;
 
 create or replace function public.detalhes(p_days integer)
