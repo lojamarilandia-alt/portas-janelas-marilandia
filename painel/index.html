@@ -79,6 +79,14 @@ input[type=file]{max-width:100%}
 #abas{position:fixed;z-index:3;top:0;left:0;height:100%;width:260px;padding:16px 8px 16px 0;background:var(--card);border-right:1px solid var(--line);transform:translateX(-100%);visibility:hidden;transition:.2s;overflow:auto}
 #app.aberto #abas{transform:none;visibility:visible}#veu{position:fixed;inset:0;z-index:2;background:#0007}
 .kpis{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}}
+.audKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.audKpis div{border:1px solid #8884;border-top:4px solid #1a73e8;border-radius:10px;padding:12px}
+.audKpis b{display:block;font-size:2rem}
+.audKpis .v{border-top-color:#d93025}.audKpis .a{border-top-color:#f9ab00}.audKpis .g{border-top-color:#188038}
+.aud{border-left:5px solid #1a73e8}.aud.v{border-left-color:#d93025}.aud.a{border-left-color:#f9ab00}
+.aud details{margin:8px 0}.aud summary{cursor:pointer;font-weight:600}
+.aud li{margin:10px 0;overflow-wrap:anywhere}.aud li p{margin:2px 0}
+.aud li button{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -100,6 +108,7 @@ input[type=file]{max-width:100%}
     <button type="button" data-aba="engajamento"><i aria-hidden="true">☝</i>Engajamento</button>
     <button type="button" data-aba="usuario"><i aria-hidden="true">◍</i>Tecnologia e local</button>
     <button type="button" data-aba="avaliacoes"><i aria-hidden="true">★</i>Avaliações da loja</button>
+    <button type="button" data-aba="auditoria"><i aria-hidden="true">☑</i>Auditoria e Saúde do Site</button>
     <a href="https://search.google.com/search-console?resource_id=sc-domain%3Aportasejanelasmarilandia.com.br" target="_blank" rel="noopener"><i aria-hidden="true">↗</i>Abrir Search Console</a>
   </nav>
   <div id="veu" hidden></div>
@@ -199,6 +208,23 @@ input[type=file]{max-width:100%}
       <div class="card" data-extra hidden><h2>Navegadores</h2><div id="navegadores"></div></div>
     </section>
     <section class="card" data-extra hidden><h2>País dos visitantes</h2><div id="paises"></div><p class="muted">Cidade e estado não são coletados: o servidor não informa isso, e descobrir exigiria enviar o IP dos visitantes a outra empresa.</p></section>
+  </div>
+
+  <div class="aba" data-p="auditoria" hidden>
+    <section class="card">
+      <h2>Resumo geral</h2>
+      <p class="muted" id="audData">Carregando…</p>
+      <div class="audKpis">
+        <div><b id="audNota">–</b>Nota do site (0 a 100)</div>
+        <div class="v"><b id="audCrit">–</b>Erros críticos</div>
+        <div class="a"><b id="audMelh">–</b>Melhorias recomendadas</div>
+        <div class="g"><b id="audSaud">–</b>Páginas saudáveis</div>
+      </div>
+      <p class="muted">A nota começa em 100 e perde até 60 pontos pela parte das páginas com erro crítico e até 40 pela parte com melhorias. Os cliques do bloco azul não entram na nota.</p>
+    </section>
+    <section class="card aud v"><h2>Erros que precisam de correção urgente</h2><div id="audV"></div></section>
+    <section class="card aud a"><h2>O que deve e pode melhorar: SEO e velocidade</h2><div id="audA"></div></section>
+    <section class="card aud z"><h2>Oportunidades de venda (últimos 30 dias)</h2><p class="muted">Páginas com mais de 10 visitas e nenhum clique no WhatsApp, entre as 25 mais visitadas.</p><div id="audZ"></div></section>
   </div>
 
   <div class="aba" data-p="avaliacoes" hidden>
@@ -374,15 +400,67 @@ document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
   document.querySelectorAll('[data-aba]').forEach(o => o === b ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current'));
   document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== aba);
   $('titulo').textContent = b.lastChild.textContent;
-  $('periodo').hidden = ['tempo', 'avaliacoes'].includes(aba);
+  $('periodo').hidden = ['tempo', 'avaliacoes', 'auditoria'].includes(aba);
   menu(false);
   scrollTo(0, 0);
   grafico();
   tempoReal();
+  if (aba === 'auditoria') auditoria();
   if (aba === 'avaliacoes' && !DEMO && !$('moderacao').src) $('moderacao').src = '/admin-duvidas/';
 });
 // o menu do painel antigo de avaliações fica escondido dentro da aba
 $('moderacao').onload = () => { const n = $('moderacao').contentDocument?.querySelector('.paineis'); if (n) n.hidden = true; };
+
+// auditoria: o arquivo é gerado por scripts/auditoria.cjs; as oportunidades vêm do banco
+const AUD = {
+  link: ['v', 'Links ou imagens quebrados', 'Um link ou imagem aponta para algo que não existe.', 'Troque o endereço pelo correto ou remova o link.'],
+  js: ['v', 'Erro de JavaScript na página', 'Um script para no meio e parte da página pode não funcionar.', 'Em assets/js/loja.js, confira se o elemento existe antes de escrever nele, ou inclua o elemento que falta no HTML.'],
+  zap: ['v', 'Produto sem botão de orçamento', 'A página não tem o botão de WhatsApp do produto, então o cliente não consegue pedir orçamento dele.', 'Refaça a página no mesmo modelo das outras páginas de produto, com foto, preço, medidas e o botão de WhatsApp (ppZap).'],
+  rastreador: ['v', 'Página sem o rastreador.js', 'As visitas desta página não aparecem no painel.', 'Inclua a tag do /assets/js/rastreador.js com data-url e data-key, como na página inicial.'],
+  title: ['v', 'Página sem título', 'O Google não tem um título para mostrar.', 'Adicione uma tag <title> própria no <head>.'],
+  description: ['v', 'Página sem descrição', 'O Google escolhe sozinho o texto do resultado.', 'Adicione <meta name="description"> no <head>.'],
+  pesada: ['a', 'Imagens acima de 300 KB', 'A página demora a abrir no celular.', 'Comprima a imagem ou converta para WebP, sem mudar o nome usado na página (ou atualize o endereço).'],
+  alt: ['a', 'Imagens sem descrição (alt)', 'O Google Imagens não sabe o que a foto mostra.', 'Adicione o atributo alt descrevendo a imagem.'],
+  h1: ['a', 'Página sem título principal (h1)', 'O Google e o cliente não veem o assunto principal.', 'Adicione um <h1> com o assunto da página.'],
+  duplicado: ['a', 'Títulos repetidos', 'Páginas com o mesmo título competem entre si no Google.', 'Escreva um <title> diferente para cada página.'],
+  viewport: ['a', 'Página sem ajuste para celular', 'A página aparece minúscula no celular.', 'Adicione <meta name="viewport" content="width=device-width, initial-scale=1">.'],
+  venda: ['z', 'Visitadas e sem clique no WhatsApp', 'Muita gente vê a página e ninguém chama no WhatsApp.', 'Melhore a oferta e as fotos e destaque o botão de orçamento no topo.']
+};
+let audDados, audPrompts = [];
+function audGrupos(cor, itens) {
+  const grupos = Object.keys(AUD).filter(t => AUD[t][0] === cor).map(t => [t, itens.filter(i => i.tipo === t)]).filter(g => g[1].length);
+  return grupos.map(([t, l]) => `<details${l.length <= 10 ? ' open' : ''}><summary>${esc(AUD[t][1])} (${l.length})</summary><ul>${l.map(i => {
+    const n = audPrompts.push(`Corrija no site portasejanelasmarilandia.com.br (repositório portas-janelas-marilandia): página ${i.pagina}. Problema: ${AUD[t][1]}. ${i.detalhe ? 'Detalhe: ' + i.detalhe + '. ' : ''}Como ajustar: ${AUD[t][3]} Depois de corrigir, rode scripts/auditoria.cjs de novo e publique no GitHub.`) - 1;
+    return `<li><b>${esc(i.pagina)}</b><p>${esc(AUD[t][2])}${i.detalhe ? ' <small>' + esc(i.detalhe) + '</small>' : ''}</p><p class="muted">Como ajustar: ${esc(AUD[t][3])}</p><button type="button" data-copiar="${n}">Copiar prompt de correção</button></li>`;
+  }).join('')}</ul></details>`).join('') || '<p class="muted">Nada encontrado. 🎉</p>';
+}
+async function auditoria() {
+  try { audDados = audDados || await (await fetch('auditoria.json', { cache: 'no-cache' })).json(); }
+  catch (e) { $('audData').textContent = 'Não foi possível carregar a auditoria.'; return; }
+  const { itens, paginas, data } = audDados, total = paginas.length;
+  const com = cor => new Set(itens.filter(i => AUD[i.tipo][0] === cor).map(i => i.pagina));
+  const v = com('v'), a = com('a'), qtd = cor => itens.filter(i => AUD[i.tipo][0] === cor).length;
+  $('audNota').textContent = Math.floor(100 - 60 * v.size / total - 40 * a.size / total);
+  $('audCrit').textContent = nf(qtd('v'));
+  $('audMelh').textContent = nf(qtd('a'));
+  $('audSaud').textContent = `${nf(total - new Set([...v, ...a]).size)} de ${nf(total)}`;
+  $('audData').textContent = `Varredura das páginas feita em ${data.split('-').reverse().join('/')}. Depois de mudar o site, peça uma nova varredura.`;
+  audPrompts = [];
+  $('audV').innerHTML = audGrupos('v', itens);
+  $('audA').innerHTML = audGrupos('a', itens);
+  $('audZ').innerHTML = '<p class="muted">Carregando…</p>';
+  try {
+    const r = DEMO ? exemplo(30) : await post('/rest/v1/rpc/stats', { p_days: 30 }, ler()?.token || token);
+    $('audZ').innerHTML = audGrupos('z', r.pages.filter(p => p.v > 10 && !p.w && !/^\/(painel|admin)/.test(p.path))
+      .map(p => ({ tipo: 'venda', pagina: p.path, detalhe: `${p.v} visitas em 30 dias` })));
+  } catch (e) { $('audZ').innerHTML = '<p class="muted">Não foi possível ler os dados do Supabase. Abra a aba de novo ou entre outra vez.</p>'; }
+}
+document.querySelector('[data-p=auditoria]').onclick = async e => {
+  const b = e.target.closest('[data-copiar]');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(audPrompts[b.dataset.copiar]); b.textContent = 'Copiado ✓'; }
+  catch (err) { prompt('Copie o texto:', audPrompts[b.dataset.copiar]); }
+};
 
 const cartao = (id, ver) => $(id).closest('[data-extra]').hidden = !ver;
 
