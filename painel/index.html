@@ -19,14 +19,25 @@ document.documentElement.dataset.theme = tema || (matchMedia('(prefers-color-sch
 :root[data-theme=dark]{--bg:#111110;--card:#1a1a19;--ink:#fff;--muted:#c3c2b7;--line:#333331;--blue:#3987e5;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 body{font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:20px}
-main{max-width:1080px;margin:auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;max-width:1320px;margin:auto}
+#conteudo,.aba{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-content:start}
+#abas{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:2px}
+#abas strong{padding:6px 16px 14px;font-size:15px}
+#abas button{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;border-radius:0 24px 24px 0;padding:11px 16px}
+#abas i{font-style:normal;width:18px;text-align:center}
+#abas button:hover{background:var(--line)}
+#abas button[aria-current]{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue);font-weight:600;box-shadow:inset 4px 0 var(--blue)}
+#menu{display:none}
+.vivo{display:block;font-size:64px;line-height:1.1;color:var(--blue)}
+#moderacao{width:100%;height:75vh;border:0;background:#fff;border-radius:8px}
 [hidden]{display:none!important}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 h1{font-size:20px}h2{font-size:14px;margin-bottom:14px}
 button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
 button{cursor:pointer}button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-.kpis{display:grid;gap:16px;grid-template-columns:repeat(5,1fr)}
+.kpis{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.kpis.um{grid-template-columns:1fr}
 .kpis b{display:block;font-size:28px;font-weight:600}.kpis span,.muted{color:var(--muted)}
 .duo{display:grid;gap:16px;grid-template-columns:1fr 1fr}
 svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-size:11px}
@@ -48,10 +59,14 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
 #horas i{display:block;background:var(--blue);border-radius:4px 4px 0 0}
 .eixo{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:4px}
 :root[data-theme=dark] .d.bom{color:#5fd38a}:root[data-theme=dark] .d.ruim{color:#ff8a80}
-#abas{display:flex;gap:8px;flex-wrap:wrap}#abas a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;background:var(--card)}
-#abas a[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+#gfiltro{margin-bottom:8px}.atalho{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none}
+.gsc th,.gsc td{padding:8px 4px}
+@media(max-width:720px){.gsc{font-size:12px}}
 #resumo{border-left:4px solid var(--blue)}#resumo ul{padding-left:18px}
-@media (max-width:720px){.pg th:nth-child(3),.pg td:nth-child(3){display:none}.pg th,.pg td{padding:8px 3px;font-size:13px}body{padding:12px}.kpis{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}}
+@media (max-width:720px){.pg th:nth-child(3),.pg td:nth-child(3){display:none}.pg th,.pg td{padding:8px 3px;font-size:13px}body{padding:12px}main{grid-template-columns:minmax(0,1fr)}#menu{display:block}
+#abas{position:fixed;z-index:3;top:0;left:0;height:100%;width:260px;padding:16px 8px 16px 0;background:var(--card);border-right:1px solid var(--line);transform:translateX(-100%);visibility:hidden;transition:.2s;overflow:auto}
+#app.aberto #abas{transform:none;visibility:visible}#veu{position:fixed;inset:0;z-index:2;background:#0007}
+.kpis{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -64,34 +79,79 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
 </form>
 
 <main id="app" hidden>
-  <nav id="abas" aria-label="Painéis"><a href="./" aria-current="page">Analytics</a><a href="/admin-duvidas/">Avaliações dos clientes</a></nav>
-  <header style="justify-content:flex-end">
-    <span class="muted" style="margin-right:auto">🟢 <b id="online">–</b> online agora (últimos 5 min)</span>
+  <nav id="abas" aria-label="Relatórios">
+    <strong>Painel Marilândia</strong>
+    <button type="button" data-aba="resumo" aria-current="page"><i aria-hidden="true">▦</i>Resumo dos relatórios</button>
+    <button type="button" data-aba="tempo"><i aria-hidden="true">◉</i>Tempo real</button>
+    <button type="button" data-aba="aquisicao"><i aria-hidden="true">↘</i>Aquisição</button>
+    <button type="button" data-aba="engajamento"><i aria-hidden="true">☝</i>Engajamento</button>
+    <button type="button" data-aba="usuario"><i aria-hidden="true">◍</i>Tecnologia e local</button>
+    <button type="button" data-aba="avaliacoes"><i aria-hidden="true">★</i>Avaliações da loja</button>
+  </nav>
+  <div id="veu" hidden></div>
+  <div id="conteudo">
+  <header>
+    <button id="menu" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <h1 style="margin-right:auto"><span id="titulo">Resumo dos relatórios</span> <span id="demo" class="muted" hidden>· DADOS FICTÍCIOS</span></h1>
     <button id="ignorar" type="button"></button>
     <button id="tema" type="button"></button>
+    <button id="sair" type="button">Sair</button>
   </header>
-  <header>
-    <h1>Visão geral <span id="demo" class="muted" hidden>· DADOS FICTÍCIOS (demonstração)</span></h1>
-    <nav>
-      <button data-d="7" aria-pressed="true">7 dias</button>
-      <button data-d="30" aria-pressed="false">30 dias</button>
-      <button data-d="90" aria-pressed="false">90 dias</button>
-      <button id="sair">Sair</button>
-    </nav>
-  </header>
+  <div id="periodo"><button data-d="7" aria-pressed="true">7 dias</button> <button data-d="30" aria-pressed="false">30 dias</button> <button data-d="90" aria-pressed="false">90 dias</button></div>
   <p id="erro" role="alert" hidden></p>
-  <section class="card" id="resumo"><h2>Resumo rápido</h2><ul></ul></section>
-  <section class="kpis">
-    <div class="card"><span>Visualizações</span><b id="k1">–</b><small class="d" id="c1"></small></div>
-    <div class="card"><span title="Contados por dia: quem volta em outro dia conta de novo">Visitantes únicos ⓘ</span><b id="k2">–</b><small class="d" id="c2"></small></div>
-    <div class="card"><span>Tempo médio na página</span><b id="k3">–</b><small class="d" id="c3"></small></div>
-    <div class="card"><span title="Visitas que viram só uma página">Taxa de rejeição ⓘ</span><b id="k4">–</b><small class="d" id="c4"></small></div>
-    <div class="card"><span>Cliques WhatsApp/orçamento</span><b id="k5">–</b><small class="d" id="c5"></small></div>
-  </section>
+
+  <div class="aba" data-p="resumo">
+    <section class="kpis">
+      <div class="card"><span title="Páginas visualizadas">Visitas</span><b id="k1">–</b><small class="d" id="c1"></small></div>
+      <div class="card"><span title="Contados por dia: quem volta em outro dia conta de novo">Visitantes únicos ⓘ</span><b id="k2">–</b><small class="d" id="c2"></small></div>
+      <div class="card"><span>Tempo médio na página</span><b id="k3">–</b><small class="d" id="c3"></small></div>
+      <div class="card"><span>Cliques WhatsApp/orçamento</span><b id="k5">–</b><small class="d" id="c5"></small></div>
+    </section>
   <section class="card">
     <h2>Visualizações por dia</h2>
     <div id="plot"></div>
     <details><summary>Ver em tabela</summary><div class="scroll" id="diario"></div></details>
+  </section>
+  <section class="card">
+    <h2>Horários de pico (visualizações por hora, horário de Brasília)</h2>
+    <div id="horas"></div><div class="eixo"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+    <p class="muted" id="pico"></p>
+  </section>
+  <section class="card" id="resumo"><h2>Resumo rápido</h2><ul></ul></section>
+  </div>
+
+  <div class="aba" data-p="tempo" hidden>
+    <section class="card"><span class="muted">Visitantes nos últimos 5 minutos</span><b id="online" class="vivo">–</b><small class="muted" id="vivoHora"></small></section>
+    <section class="card"><h2>O que está sendo visto agora</h2><div class="scroll"><table><thead><tr><th>Página / produto</th><th class="n">Pessoas</th></tr></thead><tbody id="aovivo"></tbody></table></div></section>
+  </div>
+
+  <div class="aba" data-p="aquisicao" hidden>
+    <section class="duo">
+      <div class="card"><h2>Origem das visitas</h2><div id="origens"></div></div>
+      <div class="card"><h2>Campanhas e anúncios (UTM)</h2><div id="campanhas"></div></div>
+    </section>
+    <section class="duo">
+      <div class="card"><h2>Buscas feitas dentro do site</h2><div id="buscas"></div></div>
+      <div class="card"><h2>Termos dos anúncios (utm_term)</h2><div id="termos"></div></div>
+    </section>
+  <section class="card">
+    <h2>Palavras-chave mais buscadas no Google</h2>
+    <p class="muted" id="gscInfo">Carregando…</p>
+    <div class="scroll"><table class="gsc" id="gscTabela" hidden><thead><tr><th>Termo pesquisado</th><th class="n">Cliques</th><th class="n" title="Quantas vezes o site apareceu no Google">Impressões</th><th class="n">Posição média</th></tr></thead><tbody id="gsc"></tbody></table></div>
+    <p><a class="atalho" target="_blank" rel="noopener" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aportasejanelasmarilandia.com.br">Abrir meu Google Search Console ↗</a></p>
+  </section>
+  <section class="card">
+    <h2>Páginas que mais recebem visitas vindas do Google</h2>
+    <div id="gfiltro"><button type="button" data-g="todas" aria-pressed="true">Todas</button> <button type="button" data-g="organico" aria-pressed="false">Orgânico</button> <button type="button" data-g="anuncios" aria-pressed="false">Anúncios</button></div>
+    <div class="scroll"><table><thead><tr><th>Página de entrada</th><th class="n">Visitas</th></tr></thead><tbody id="gpag"></tbody></table></div>
+  </section>
+  </div>
+
+  <div class="aba" data-p="engajamento" hidden>
+    <section class="kpis um"><div class="card"><span title="Visitas que viram só uma página">Taxa de rejeição ⓘ</span><b id="k4">–</b><small class="d" id="c4"></small></div></section>
+  <section class="card">
+    <h2>Páginas mais visitadas</h2>
+    <div class="scroll"><table class="pg"><thead><tr><th>Página</th><th class="n">Visitas</th><th class="n">% do total</th><th class="n">WhatsApp</th><th class="n" title="Cliques no WhatsApp ÷ visitas da página">Conversão ⓘ</th></tr></thead><tbody id="paginas"></tbody></table></div>
   </section>
   <section class="card">
     <h2>Cliques no WhatsApp e orçamento por página e origem</h2>
@@ -99,23 +159,20 @@ summary{cursor:pointer;color:var(--muted);margin-top:12px}
     <div class="scroll"><table><thead><tr><th>Página / origem</th><th class="n">WhatsApp</th><th class="n">Orçamento</th></tr></thead><tbody id="zap"></tbody></table></div>
     <details><summary>Ver os últimos cliques, com horário</summary><div class="scroll"><table><thead><tr><th>Quando</th><th>Página / origem</th><th>Botão</th></tr></thead><tbody id="ultimos"></tbody></table></div></details>
   </section>
-  <section class="card">
-    <h2>Horários de pico (visualizações por hora, horário de Brasília)</h2>
-    <div id="horas"></div><div class="eixo"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
-    <p class="muted" id="pico"></p>
-  </section>
-  <section class="card">
-    <h2>Páginas mais visitadas</h2>
-    <div class="scroll"><table class="pg"><thead><tr><th>Página</th><th class="n">Visitas</th><th class="n">% do total</th><th class="n">WhatsApp</th><th class="n" title="Cliques no WhatsApp ÷ visitas da página">Conversão ⓘ</th></tr></thead><tbody id="paginas"></tbody></table></div>
-  </section>
-  <section class="duo">
-    <div class="card"><h2>O que os clientes pesquisam</h2><div id="buscas"></div></div>
-    <div class="card"><h2>Campanhas (links com UTM)</h2><div id="campanhas"></div></div>
-  </section>
-  <section class="duo">
-    <div class="card"><h2>Origem das visitas</h2><div id="origens"></div></div>
-    <div class="card"><h2>Dispositivos</h2><div id="aparelhos"></div></div>
-  </section>
+  </div>
+
+  <div class="aba" data-p="usuario" hidden>
+    <section class="duo">
+      <div class="card"><h2>Celular x computador</h2><div id="aparelhos"></div></div>
+      <div class="card"><h2>Navegadores</h2><div id="navegadores"></div></div>
+    </section>
+    <section class="card"><h2>País dos visitantes</h2><div id="paises"></div><p class="muted">Cidade e estado não são coletados: o servidor não informa isso, e descobrir exigiria enviar o IP dos visitantes a outra empresa.</p></section>
+  </div>
+
+  <div class="aba" data-p="avaliacoes" hidden>
+    <section class="card"><p><a href="/admin-duvidas/" target="_blank">Abrir em tela cheia ↗</a></p><iframe id="moderacao" title="Moderação das avaliações dos clientes"></iframe></section>
+  </div>
+  </div>
 </main>
 
 <script src="/assets/js/avaliacoes-config.js"></script>
@@ -140,7 +197,7 @@ async function post(path, body, auth) {
     body: JSON.stringify(body)
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(j.message || j.error_description || j.msg || 'Erro ' + r.status), { status: r.status });
+  if (!r.ok) throw Object.assign(new Error(j.message || j.error_description || j.msg || j.erro || 'Erro ' + r.status), { status: r.status });
   return j;
 }
 
@@ -162,7 +219,7 @@ function exemplo(n) {
 }
 
 function grafico() {
-  if (!dados) return;
+  if (!dados || !$('plot').clientWidth) return;
   const s = dados.daily, box = $('plot'), W = box.clientWidth, H = 240, L = 40, B = 22;
   const max = Math.max(4, Math.ceil(Math.max(...s.map(p => p.v)) / 4) * 4);
   const x = i => L + i * (W - L - 8) / Math.max(1, s.length - 1);
@@ -250,6 +307,99 @@ $('tema').onclick = () => {
 };
 temaBotao();
 
+let gPaginas = [], gFiltro = 'todas';
+function desenharGoogle() {
+  const v = p => gFiltro === 'todas' ? p.organico + p.anuncios : p[gFiltro];
+  $('gpag').innerHTML = gPaginas.filter(v).sort((a, b) => v(b) - v(a)).slice(0, 15)
+    .map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(v(p))}</td></tr>`).join('')
+    || '<tr><td colspan="2" class="muted">Nenhuma visita do Google no período.</td></tr>';
+}
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+  gFiltro = b.dataset.g;
+  document.querySelectorAll('[data-g]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  desenharGoogle();
+});
+
+let gscEm = '';   // evita consultar o Google a cada atualização de 1 minuto
+async function google(n, pedidoAtual) {
+  try {
+    const r = DEMO ? [{ path: '/', title: 'Início', organico: 120, anuncios: 40 }] : await post('/rest/v1/rpc/google_paginas', { p_days: n }, token);
+    if (pedidoAtual !== pedido) return;
+    gPaginas = r; desenharGoogle();
+  } catch (e) { $('gpag').innerHTML = '<tr><td colspan="2" class="muted">Não foi possível carregar.</td></tr>'; }
+
+  const chave = n + ':' + Math.floor(Date.now() / 36e5);
+  if (gscEm === chave) return;
+  gscEm = chave;
+  $('gscTabela').hidden = true; $('gscInfo').textContent = 'Carregando…';
+  try {
+    const r = DEMO ? { configurado: true, inicio: '2026-11-14', fim: '2026-12-13', termos: [{ q: 'porta de aluminio bh', cliques: 42, impressoes: 610, posicao: 4.3 }] }
+      : await post('/functions/v1/gsc', { dias: n }, token);
+    if (gscEm !== chave) return;
+    if (!r.configurado) { $('gscInfo').textContent = 'Falta cadastrar a chave do Google. Siga o guia GUIA-SEARCH-CONSOLE.md.'; return; }
+    $('gscInfo').textContent = `Dados do Google de ${dia(r.inicio)} a ${dia(r.fim)} (ele leva 2 a 3 dias para liberar e oculta buscas muito raras).`;
+    $('gsc').innerHTML = r.termos.map(t => `<tr><td>${esc(t.q)}</td><td class="n">${nf(t.cliques)}</td><td class="n">${nf(t.impressoes)}</td><td class="n">${nf(t.posicao.toFixed(1))}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Sem buscas no período.</td></tr>';
+    $('gscTabela').hidden = false;
+  } catch (e) {
+    gscEm = '';
+    $('gscInfo').textContent = e.status === 404 || e instanceof TypeError
+      ? 'Ainda não configurado: falta publicar a função e cadastrar a chave (GUIA-SEARCH-CONSOLE.md).'
+      : 'Não foi possível consultar o Google: ' + e.message;
+  }
+}
+
+let aba = 'resumo', vivoOk = false;
+function menu(abrir) {
+  $('app').classList.toggle('aberto', abrir);
+  $('veu').hidden = !abrir;
+  $('menu').setAttribute('aria-expanded', abrir);
+}
+$('menu').onclick = () => menu(true);
+$('veu').onclick = () => menu(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
+  aba = b.dataset.aba;
+  document.querySelectorAll('[data-aba]').forEach(o => o === b ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== aba);
+  $('titulo').textContent = b.lastChild.textContent;
+  $('periodo').hidden = aba === 'tempo' || aba === 'avaliacoes';
+  menu(false);
+  scrollTo(0, 0);
+  grafico();
+  tempoReal();
+  if (aba === 'avaliacoes' && !DEMO && !$('moderacao').src) $('moderacao').src = '/admin-duvidas/';
+});
+// o menu do painel antigo de avaliações fica escondido dentro da aba
+$('moderacao').onload = () => { const n = $('moderacao').contentDocument?.querySelector('.paineis'); if (n) n.hidden = true; };
+
+async function tempoReal() {
+  if (aba !== 'tempo' || (!DEMO && !token) || document.hidden) return;
+  const linha = t => `<tr><td colspan="2" class="muted">${t}</td></tr>`;
+  try {
+    const r = DEMO ? { online: 3, paginas: [{ path: '/', title: 'Início', n: 2 }, { path: '/produtos', title: 'Produtos', n: 1 }] } : await post('/rest/v1/rpc/tempo_real', {}, ler()?.token || token);
+    vivoOk = true;
+    $('online').textContent = nf(r.online);
+    $('aovivo').innerHTML = r.paginas.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small></td><td class="n">${nf(p.n)}</td></tr>`).join('') || linha('Ninguém no site agora.');
+    $('vivoHora').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR');
+  } catch (e) {
+    $('aovivo').innerHTML = linha(e.status === 404 ? 'Disponível depois da atualização do banco (analytics-5.sql).' : 'Não foi possível carregar.');
+  }
+}
+setInterval(tempoReal, 15000);
+
+async function detalhes(n, meu) {
+  try {
+    const r = DEMO ? { navegadores: [{ k: 'Chrome', v: 520 }, { k: 'Safari', v: 210 }], paises: [{ k: 'BR', v: 730 }], termos: [{ k: 'janela de aluminio', v: 12 }] } : await post('/rest/v1/rpc/detalhes', { p_days: n }, token);
+    if (meu !== pedido) return;
+    const nomes = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
+    barras($('navegadores'), r.navegadores);
+    barras($('paises'), r.paises.map(p => ({ k: nomes.of(p.k) || p.k, v: p.v })));
+    barras($('termos'), r.termos);
+  } catch (e) {
+    for (const id of ['navegadores', 'paises', 'termos']) $(id).innerHTML = `<p class="muted">${e.status === 404 ? 'Disponível depois da atualização do banco.' : 'Não foi possível carregar.'}</p>`;
+  }
+}
+
 function mostrar() {
   const d = dados, seg = Math.round((d.avg_ms || 0) / 1000);
   $('k1').textContent = nf(d.pageviews);
@@ -261,7 +411,7 @@ function mostrar() {
   $('k5').textContent = nf(d.clicks);
   comparar('c1', d.pageviews, 'pageviews'); comparar('c2', d.visitors, 'visitors'); comparar('c3', d.avg_ms, 'avg_ms');
   comparar('c4', d.bounce, 'bounce'); comparar('c5', d.clicks, 'clicks');
-  $('online').textContent = nf(d.online);
+  if (!vivoOk) $('online').textContent = nf(d.online);
   $('zap').innerHTML = d.zap.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}</small><b>${esc(rotulo(p.source))}</b></td><td class="n">${nf(p.w)}</td><td class="n">${nf(p.o)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
   barras($('zapOrigem'), d.zap_origem.map(o => ({ k: rotulo(o.k), v: o.v })));
   $('ultimos').innerHTML = d.ultimos.map(u => `<tr><td>${esc(u.quando)}</td><td>${esc(u.title || u.path)}<small>${esc(u.path)}</small><b>${esc(rotulo(u.source))}</b></td><td>${u.kind === 'whatsapp' ? 'WhatsApp' : 'Orçamento'}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
@@ -277,6 +427,7 @@ function mostrar() {
 }
 
 function sair(msg) {
+  $('moderacao').removeAttribute('src'); menu(false);
   sessionStorage.removeItem(CHAVE_SESSAO); token = null; dados = null;
   $('app').hidden = true; $('login').hidden = false; $('msg').textContent = msg || '';
 }
@@ -286,6 +437,7 @@ async function carregar() {
   $('login').hidden = true; $('app').hidden = false; $('erro').hidden = true;
   try {
     const s = !DEMO && ler();
+    if (s) token = s.token;   // a aba de avaliações pode ter renovado a sessão
     if (s && Date.now() >= s.ate) {
       try { const n = await post('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.renovar }); guardar(n); token = n.access_token; }
       catch (e) { return sair('Sessão expirada. Entre de novo.'); }
@@ -293,6 +445,9 @@ async function carregar() {
     const r = DEMO ? exemplo(dias) : await post('/rest/v1/rpc/stats', { p_days: dias }, token);
     if (meu !== pedido) return;
     dados = r; mostrar();
+    google(dias, meu);
+    detalhes(dias, meu);
+    tempoReal();
   } catch (e) {
     if (meu !== pedido) return;
     if (e.status === 401) return sair('Sessão expirada. Entre de novo.');

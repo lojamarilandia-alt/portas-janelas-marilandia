@@ -99,6 +99,7 @@
     var q = new URLSearchParams(location.search), host = '';
     try { host = new URL(referrer).hostname; } catch (e) {}
     if (host === location.hostname) host = '';
+    var termoAnuncio = q.get('utm_term'), visita = id;
     enviar('track', {
       p_view: id, p_path: path, p_title: document.title, p_referrer: host,
       p_utm: q.get('utm_source') || '',
@@ -106,6 +107,8 @@
       p_campaign: q.get('utm_campaign') || '',
       p_ads: q.has('gclid') || q.has('gbraid') || q.has('wbraid'),
       p_device: matchMedia('(max-width: 768px)').matches ? 'Mobile' : 'Desktop'
+    }).then(function () {
+      if (termoAnuncio) enviar('track_term', { p_view: visita, p_term: termoAnuncio.slice(0, 100) });
     });
   }
 
