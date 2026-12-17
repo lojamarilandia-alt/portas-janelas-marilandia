@@ -20,6 +20,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
     const f = arquivo(q.url.split(/[?#]/)[0]);
     if (!f) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' });
+    // o 404 redireciona por script; sem desligar isso, a auditoria mede a tela de erro do navegador, não a página
+    if (f === '404.html') return r.end(fs.readFileSync(path.join(RAIZ, f), 'utf8').replace('window.location.replace(', 'void('));
     fs.createReadStream(path.join(RAIZ, f)).pipe(r);
   });
   await new Promise(ok => srv.listen(8765, ok));
