@@ -39,75 +39,187 @@
 ## Categorias e produtos (preço a partir de, em R$)
 
 ### Janelas de alumínio
-- [Janela com 2 Folhas Vidro Liso Branco Slim](https://portasejanelasmarilandia.com.br/produtos/janela-e-aluminio-c-vidro-duas-folhas/): a partir de R$ 199
-- [Janela Alumínio 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-aluminio-4-folhas/): a partir de R$ 259
-- [Janela Alumínio 2 Folhas sem Grade](https://portasejanelasmarilandia.com.br/produtos/janela-aluminio-2-folhas-sem-grade/): a partir de R$ 189
-- [Vitrô 2 Folhas c/Grade Total - Brilhante](https://portasejanelasmarilandia.com.br/produtos/vitro-2-folhas-c-grade-total-brilhante/): a partir de R$ 289
-- [Janela de Alumínio Central 4 Folhas com Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aluminio-de-correr-central-4-folhas-com-grade/): a partir de R$ 399
-- (+17 itens desta categoria no [catálogo](https://portasejanelasmarilandia.com.br/produtos/))
+- [Janela com 2 Folhas Vidro Liso Branco Slim](https://portasejanelasmarilandia.com.br/produtos/janela-e-aluminio-c-vidro-duas-folhas/): a partir de R$ 199 (9 opções). Procurando janela de alumínio para quarto ou cozinha? Modelo de correr que não enferruja e é fácil de limpar.
+- [Janela Alumínio 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-aluminio-4-folhas/): a partir de R$ 259 (9 opções). Janela grande para sala ou quarto, de correr, com boa entrada de luz e ventilação.
+- [Janela Alumínio 2 Folhas sem Grade](https://portasejanelasmarilandia.com.br/produtos/janela-aluminio-2-folhas-sem-grade/): a partir de R$ 189 (11 opções). Janela de correr sem grade para quarto, banheiro ou cozinha, fácil de instalar e limpar.
+- [Vitrô 2 Folhas c/Grade Total - Brilhante](https://portasejanelasmarilandia.com.br/produtos/vitro-2-folhas-c-grade-total-brilhante/): a partir de R$ 289 (5 opções). Janela com grade para cozinha ou área de serviço: segurança e ventilação sem obra extra.
+- [Janela de Alumínio Central 4 Folhas com Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aluminio-de-correr-central-4-folhas-com-grade/): a partir de R$ 399 (8 opções). Janela com grade para quarto ou sala, com abertura pelo centro e mais segurança.
+- [Vitrô Maxi-Ar - Alumínio - Vários Tamanhos](https://portasejanelasmarilandia.com.br/produtos/vitro-maxi-ar-aluminio-varios-tamanhos/): a partir de R$ 149 (6 opções). Janela basculante para banheiro ou cozinha, que abre para fora e ventila mesmo em pouco espaço.
+- [Janela Vitrô 4 Folhas Alumínio Branco Modular com Grade](https://portasejanelasmarilandia.com.br/produtos/janela-vitro-4-folhas-aluminio-branco-modular-com-grade/): a partir de R$ 439 (4 opções). Janela branca com grade para sala ou quarto, clara, segura e fácil de limpar.
+- [Janela de Alumínio 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-de-aluminio-varios-tamanhos/): a partir de R$ 279 (7 opções). Janela de correr 4 folhas para sala ou quarto, em vários tamanhos.
+- [Janela de Alumínio Branca com Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aluminio-branca/): a partir de R$ 429 (5 opções). Janela branca com grade para quarto ou cozinha, que protege e não enferruja.
+- [Janela Alumínio Branca](https://portasejanelasmarilandia.com.br/produtos/janela-aluminio-branca/): a partir de R$ 529 (2 opções). Janela branca de correr para deixar o ambiente mais claro, com pouca manutenção.
+- [Janela de Alumínio Branco 2 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-de-correr-2-folhas-aluminio-pintado-branco/): a partir de R$ 249 (3 opções). Janela pequena de correr para quarto, cozinha ou escritório, branca e fácil de limpar.
+- [Janela de Alumínio com Vidro e Grade 2 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-de-correr-com-bandeira-e-grade-2-folhas-1-fixa-1-movel/): a partir de R$ 329 (5 opções). Janela com vidro e grade para quarto ou cozinha, já preparada para dar mais segurança.
+- [Janela de Alumínio 4 Folhas Branca s/Grade 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-de-aluminio-4-folhas-branca-s-grade-4-folhas/): a partir de R$ 349 (4 opções). Janela de correr branca sem grade para sala ou quarto, com visão livre.
+- [Janela Branca Elo 4 Folhas-Vitralfer](https://portasejanelasmarilandia.com.br/produtos/janela-branca-elo-4-folhas-vitralfer/): a partir de R$ 599 (4 opções). Janela branca com grade decorada para sala ou quarto, proteção com charme.
+- [Janela Vitrô de Alumínio 4 Folhas Preto 100 x 120cm Modular Preto - Esquadrias Bergamo](https://portasejanelasmarilandia.com.br/produtos/janela-vitro-de-aluminio-4-folhas-preto-100-x-120cm-modular-preto-esquadrias-bergamo/): a partir de R$ 379 (3 opções). Janela preta moderna para sala, quarto ou área gourmet, no tamanho 100x120.
+- [Janela Alumínio 6 Folhas Veneziana](https://portasejanelasmarilandia.com.br/produtos/janela-aluminio-6-folhas-veneziana/): a partir de R$ 720 (2 opções). Janela com veneziana para quarto: controla a luz, ventila e não enferruja.
+- [Janela Alumínio 6 Folhas Veneziana c/Grade](https://portasejanelasmarilandia.com.br/produtos/janela-aluminio-6-folhas-veneziana-c-grade/): a partir de R$ 739 (2 opções). Janela veneziana com grade para quarto térreo: escuro, ventilação e segurança.
+- [Janela de Alumínio com Grade e Persiana](https://portasejanelasmarilandia.com.br/produtos/janela-de-aluminio-com-grade-e-persiana-nqc0x/): a partir de R$ 599 (2 opções). Janela com persiana integrada e grade para quarto: escurece sem precisar de cortina.
+- [Vitrô Maxi-Ar Preto](https://portasejanelasmarilandia.com.br/produtos/maxim-ar-aluminio-preto-linha-25-premium/): a partir de R$ 149 (6 opções). Janela maxim-ar preta para banheiro ou cozinha com visual moderno.
+- [Janela Lambril Branca sem Vidro](https://portasejanelasmarilandia.com.br/produtos/janela-lambril-branca-sem-vidro/): a partir de R$ 949 (2 opções). Janela fechada sem vidro para depósito, garagem ou quarto de ferramentas.
+- [Vitrô Maxi-Ar Branco](https://portasejanelasmarilandia.com.br/produtos/maximo-ar-de-aluminio-branco/): a partir de R$ 229 (2 opções). Janela maxim-ar para banheiro ou cozinha, que ventila mesmo em dia de chuva fina.
+- [Vitrô Maxi-Ar Branco Espelhado](https://portasejanelasmarilandia.com.br/produtos/vitro-maxi-ar-branco-espelhado.html): a partir de R$ 259. Janela para banheiro com vidro espelhado, que dá mais privacidade durante o dia.
 
 ### Portas de madeira
-- [Kit Porta Ecomadeira Lisa Semioca Mogno](https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-c-marco-de-aluminio/): a partir de R$ 289
-- [Porta Prancheta](https://portasejanelasmarilandia.com.br/produtos/porta-prancheta/): a partir de R$ 189
-- [Porta de Madeira Maciça Angelim Diagonal](https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-macica-angelim/): a partir de R$ 1.190
-- [Folha de Porta Madeira Lisa Frisada Mogno - Vários Tamanhos](https://portasejanelasmarilandia.com.br/produtos/folha-de-porta-madeira-lisa-frisada-mogno-varios-tamanhos/): a partir de R$ 319
-- [Porta Frisada G008 Angelim 90 cm](https://portasejanelasmarilandia.com.br/produtos/porta-frisada-g008-angelin-90-cm/): a partir de R$ 319
-- [Porta Lambril com Puxador e Vidro Amadeirado](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-com-puxador-e-vidro-amadeirado-1pxyi/): a partir de R$ 2.990
-- (+14 itens desta categoria no [catálogo](https://portasejanelasmarilandia.com.br/produtos/))
+- [Kit Porta Ecomadeira Lisa Semioca Mogno](https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-c-marco-de-aluminio/): a partir de R$ 289 (6 opções). Kit de porta pronta para quarto ou sala: chega com batente e ferragens, para instalar com menos trabalho.
+- [Porta Prancheta](https://portasejanelasmarilandia.com.br/produtos/porta-prancheta/): a partir de R$ 189 (9 opções). Folha de porta de madeira lisa para quarto e sala, pronta para pintar ou envernizar.
+- [Porta de Madeira Maciça Angelim Diagonal](https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-macica-angelim/): a partir de R$ 1.190 (3 opções). Porta de madeira maciça para quarto e sala, resistente e com visual rústico elegante.
+- [Folha de Porta Madeira Lisa Frisada Mogno - Vários Tamanhos](https://portasejanelasmarilandia.com.br/produtos/folha-de-porta-madeira-lisa-frisada-mogno-varios-tamanhos/): a partir de R$ 319. Folha de porta barata e bonita para quarto, em cor mogno, só a troca da folha.
+- [Porta Frisada G008 Angelim 90 cm](https://portasejanelasmarilandia.com.br/produtos/porta-frisada-g008-angelin-90-cm/): a partir de R$ 319 (9 opções). Porta de madeira com frisos para renovar quarto ou sala sem trocar o batente.
+- [Porta Lambril com Puxador e Vidro Amadeirado](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-com-puxador-e-vidro-amadeirado-1pxyi/): a partir de R$ 2.990 (2 opções). Porta de entrada amadeirada com vidro e puxador, visual moderno para a fachada.
+- [Folha de Porta Couro](https://portasejanelasmarilandia.com.br/produtos/folha-de-porta-couro/): a partir de R$ 2.090 (3 opções). Folha de porta decorada para quarto ou sala, para quem quer sair do liso.
+- [Porta Frisada em Arco Tauari Mapaf](https://portasejanelasmarilandia.com.br/produtos/porta-frisada-em-arco-tauari-mapaf/): a partir de R$ 1.240 (6 opções). Porta de madeira em arco para quem quer um estilo colonial dentro de casa.
+- [Porta de Madeira Angelim 1404 Pivotante Marco de 18cm Alisar de 7cm](https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-angelim-1404-pivotante-marco-de-18cm-alisar-de-7cm/): a partir de R$ 3.990. Porta pivotante de madeira para entrada principal de alto padrão, já com marco e alisar.
+- [Porta de Angelim](https://portasejanelasmarilandia.com.br/produtos/porta-de-angelim/): a partir de R$ 3.990. Porta de madeira de lei para quarto ou sala, só a folha, para envernizar.
+- [Porta Tauari PSM 1400](https://portasejanelasmarilandia.com.br/produtos/porta-tauari-psm-1400.html): a partir de R$ 990 (3 opções). Porta de madeira com desenho elegante para quarto ou sala, para envernizar.
+- [Porta Pivotante Tauari PSM 1400](https://portasejanelasmarilandia.com.br/produtos/porta-pivotante-tauari-psm-1400.html): a partir de R$ 2.190. Entrada de casa imponente: porta grande de madeira que gira no eixo.
+- [Porta Maciça Tauari Big Brother 82 cm](https://portasejanelasmarilandia.com.br/produtos/porta-macica-tauari-big-brother/): a partir de R$ 990. Porta de madeira maciça para quarto ou escritório, encorpada e durável.
+- [Porta Maciça Tauari Diagonal 82 cm](https://portasejanelasmarilandia.com.br/produtos/porta-macica-tauari-diagonal/): a partir de R$ 749. Porta maciça com desenho diagonal para dar destaque à sala.
+- [Porta Maciça Eucalipto](https://portasejanelasmarilandia.com.br/produtos/porta-macica-eucalipto.html): a partir de R$ 399 (3 opções). Porta de madeira maciça com bom preço para quarto ou sala.
+- [Porta Calha](https://portasejanelasmarilandia.com.br/produtos/porta-calha.html): a partir de R$ 399. Porta rústica de tábuas para sítio, depósito, fundos ou casa de campo.
+- [Porta de Angelim PSM 1404](https://portasejanelasmarilandia.com.br/produtos/porta-de-angelim-psm-1404.html): a partir de R$ 1.390 (3 opções). Porta de madeira com visor de vidro para entrada com mais claridade.
+- [Porta de Angelim PSM 1431](https://portasejanelasmarilandia.com.br/produtos/porta-de-angelim-psm-1431.html): a partir de R$ 1.290 (3 opções). Porta de madeira de lei com desenho moderno para a entrada principal.
+- [Porta Pivotante Tóquio Arco Cedro Arana](https://portasejanelasmarilandia.com.br/produtos/porta-pivotante-toquio-arco-p-vidro-montada-em-madeira-macica-cedro-arana-casmavi/): a partir de R$ 3.290 (3 opções). Porta de entrada em arco para fachada sofisticada em madeira nobre.
+- [Porta Lisa com Primer e Batente 16 cm](https://portasejanelasmarilandia.com.br/produtos/porta-lisa-com-primer-montada-com-batente-16-cm-e-fechadura/): a partir de R$ 259 (2 opções). Porta pronta para pintar na cor que quiser, já montada no batente e com fechadura.
 
 ### Portas de aço
-- [Porta Veneziana Pop](https://portasejanelasmarilandia.com.br/produtos/porta-de-aco-veneziana/): a partir de R$ 299
-- [Porta de Aço Quadriculada](https://portasejanelasmarilandia.com.br/produtos/porta-aco-quadriculada/): a partir de R$ 449
-- [Porta de Aço de Correr com Postigo e Grade Mosaico 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-grade-elo-com-postigo/): a partir de R$ 1.990
-- [Porta de Correr de Aço com Postigo Branca 4 Folhas com Grade Mosaico](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-de-aco-com-postigo-branca-4-folhas-com-grade-mosaico/): a partir de R$ 2.990
-- [Porta de Correr em Aço Preto 3 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-em-aco-branco-3-folhas-14vym/): a partir de R$ 2.590
-- [Porta de Correr em Aço Branco 3 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-em-aco-branco-3-folhas-nb8z3/): a partir de R$ 2.490
-- (+7 itens desta categoria no [catálogo](https://portasejanelasmarilandia.com.br/produtos/))
+- [Porta Veneziana Pop](https://portasejanelasmarilandia.com.br/produtos/porta-de-aco-veneziana/): a partir de R$ 299 (6 opções). Porta de ferro ventilada para área de serviço, fundos ou quintal, com preço acessível.
+- [Porta de Aço Quadriculada](https://portasejanelasmarilandia.com.br/produtos/porta-aco-quadriculada/): a partir de R$ 449 (2 opções). Porta de ferro com grade para entrada, fundos ou comércio, com mais segurança.
+- [Porta de Aço de Correr com Postigo e Grade Mosaico 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-grade-elo-com-postigo/): a partir de R$ 1.990. Porta de correr de ferro com postigo para garagem, comércio ou área externa.
+- [Porta de Correr de Aço com Postigo Branca 4 Folhas com Grade Mosaico](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-de-aco-com-postigo-branca-4-folhas-com-grade-mosaico/): a partir de R$ 2.990 (2 opções). Porta de ferro de correr para garagem ou comércio, com vão amplo e postigo.
+- [Porta de Correr em Aço Preto 3 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-em-aco-branco-3-folhas-14vym/): a partir de R$ 2.590 (2 opções). Porta de correr de ferro preta para loja, garagem ou área de lazer.
+- [Porta de Correr em Aço Branco 3 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-em-aco-branco-3-folhas-nb8z3/): a partir de R$ 2.490 (2 opções). Porta de correr de ferro branca para área externa, cozinha ou comércio.
+- [Porta de Correr 2 Folhas em Aço com Grade e Vidro](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-2-folhas-em-aco-com-grade-e-vidro-g4a8h/): a partir de R$ 2.990. Porta de ferro com vidro e grade para varanda ou fundos, com luz e proteção.
+- [Porta de Correr 2 Folhas (1 Fixa) em Aço com Grade Corrente sem Vidro](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-2-folhas-1-fixa-em-aco-com-grade-corrente-sem-vidro-1q13u/): a partir de R$ 1.590. Porta de correr com grade, sem vidro, para ventilar área de serviço com segurança.
+- [Porta de Aço Quadriculada 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-de-aco-quadriculada-4-folhas-1visc/): a partir de R$ 1.790. Porta larga de ferro para vão grande, muito usada em comércio e área gourmet.
+- [Porta Aço Correr 3 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-aco-correr-3-folhas-8lmp7/): a partir de R$ 1.590. Porta de correr 3 folhas para quem precisa de passagem ampla e reforçada.
+- [Porta de Aço Quadriculada 2 Folhas](https://portasejanelasmarilandia.com.br/produtos/porta-de-aco-quadriculada-2-folhas-tu4hk/): a partir de R$ 1.490. Porta de ferro de correr para vão médio, que economiza espaço na cozinha ou fundos.
+- [Porta de Aço com Grade 2 Metros](https://portasejanelasmarilandia.com.br/produtos/porta-de-aco-com-grade-2-metros-1v340/): a partir de R$ 1.590. Porta larga com laterais em grade para entrada ou salão, com segurança e ventilação.
+- [Porta de Aço Postigo 215x85cm com Grade Elo Minas Sul MGM Branco](https://portasejanelasmarilandia.com.br/produtos/porta-de-aco-postigo-215x85cm-com-grade-elo-minas-sul-mgm-branco/): a partir de R$ 890. Porta de ferro branca com grade e postigo, pronta para a entrada de casa.
 
 ### Acessórios e componentes
-- [Alisar Madeira Angelim](https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/): a partir de R$ 89
-- [Porta Pronta de Madeira com Marco de PVC Branca](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-pvc-branca/): a partir de R$ 439
-- [Porta Pronta Marco PVC Amadeirado](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-marco-pvc-amadeirado/): a partir de R$ 439
-- [Alisar Sucupira](https://portasejanelasmarilandia.com.br/produtos/alisar-sucupira/): a partir de R$ 119
-- [Seteira Alumínio Natural](https://portasejanelasmarilandia.com.br/produtos/seteira-aluminio-natural/): a partir de R$ 129
-- [Marco Angelim](https://portasejanelasmarilandia.com.br/produtos/marco-angelim/): a partir de R$ 219
-- (+16 itens desta categoria no [catálogo](https://portasejanelasmarilandia.com.br/produtos/))
+- [Alisar Madeira Angelim](https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/): a partir de R$ 89 (2 opções). Guarnição de madeira para dar acabamento entre o batente da porta e a parede.
+- [Porta Pronta de Madeira com Marco de PVC Branca](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-pvc-branca/): a partir de R$ 439 (8 opções). Porta pronta para banheiro com marco de PVC, que não apodrece com a umidade.
+- [Porta Pronta Marco PVC Amadeirado](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-marco-pvc-amadeirado/): a partir de R$ 439 (8 opções). Porta pronta amadeirada para quarto ou banheiro, com marco que resiste à umidade.
+- [Alisar Sucupira](https://portasejanelasmarilandia.com.br/produtos/alisar-sucupira/): a partir de R$ 119 (2 opções). Acabamento de madeira de lei para esconder a emenda entre o batente e a parede.
+- [Seteira Alumínio Natural](https://portasejanelasmarilandia.com.br/produtos/seteira-aluminio-natural/): a partir de R$ 129 (3 opções). Janela estreita e horizontal para banheiro, escada ou parede alta, com luz e privacidade.
+- [Marco Angelim](https://portasejanelasmarilandia.com.br/produtos/marco-angelim/): a partir de R$ 219 (5 opções). Batente de madeira (portal) para assentar porta, em várias larguras de parede.
+- [Marco Sucupira](https://portasejanelasmarilandia.com.br/produtos/marco-sucupira/): a partir de R$ 269 (3 opções). Portal de madeira resistente para assentar porta interna ou externa.
+- [Fechadura de Sobrepor](https://portasejanelasmarilandia.com.br/produtos/fechadura-de-sobrepor/): a partir de R$ 89. Fechadura externa para reforçar a segurança de porta ou portão, fácil de instalar.
+- [Marco Eucalipto 14cm](https://portasejanelasmarilandia.com.br/produtos/batente-de-madeira-para-porta-caxilho-forra-marco-210x13x3-cm-eucalipto/): a partir de R$ 179. Portal de eucalipto para instalar porta interna com economia.
+- [Filete Sucupira ou Angelim Par](https://portasejanelasmarilandia.com.br/produtos/filete-sucupira-ou-angelin-par/): a partir de R$ 10. Acabamento de madeira para cobrir frestas entre o portal e a parede.
+- [Cola de Contato](https://portasejanelasmarilandia.com.br/produtos/cola-contato-standard-sem-tolueno-75g/): a partir de R$ 15 (2 opções). Adesivo para colar laminado, fórmica, couro e borracha em obras e reparos.
+- [Cola de Sapateiro 750g](https://portasejanelasmarilandia.com.br/produtos/cola-sapateiro-adesivo-de-contato/): a partir de R$ 49. Cola forte para sapato, couro, borracha e pequenos consertos em casa.
+- [Dobradiça Solufer](https://portasejanelasmarilandia.com.br/produtos/dobradica-solufer-c-anel/): a partir de R$ 25 (3 opções). Dobradiça para porta de madeira, para trocar a antiga ou instalar porta nova.
+- [Espuma Expansiva 500ml](https://portasejanelasmarilandia.com.br/produtos/espuma-expansiva-500ml/): a partir de R$ 25. Para vedar e preencher vãos ao instalar porta e janela, com secagem prática.
+- [Prego 1kg](https://portasejanelasmarilandia.com.br/produtos/prego-1kg.html): a partir de R$ 27 (4 opções). Prego para obra, telhado, forma e marcenaria, em várias bitolas.
+- [Puxador Cromado](https://portasejanelasmarilandia.com.br/produtos/puxador-cromado.html): a partir de R$ 149 (3 opções). Puxador moderno para porta de madeira ou pivotante de entrada.
+- [Kit para Porta de Correr](https://portasejanelasmarilandia.com.br/produtos/kit-135-rodinato-para-porta-de-correr-madeira-80k-inteiro-2m/): a partir de R$ 579 (4 opções). Ferragem para fazer porta de correr e ganhar espaço em quarto, closet ou banheiro.
+- [Verniz Copal Incolor](https://portasejanelasmarilandia.com.br/produtos/verniz-copal-incolor.html): a partir de R$ 39.9 (2 opções). Para proteger e dar brilho em madeira sem mudar a cor natural.
+- [Verniz Imbuia](https://portasejanelasmarilandia.com.br/produtos/verniz-imbuia.html): a partir de R$ 37.9 (2 opções). Para escurecer e proteger porta, janela e móvel de madeira com tom nobre.
+- [Seladora para Madeira](https://portasejanelasmarilandia.com.br/produtos/seladora-para-madeira.html): a partir de R$ 39 (2 opções). Para preparar a madeira antes do verniz e economizar no acabamento.
+- [Trincha](https://portasejanelasmarilandia.com.br/produtos/trincha.html): a partir de R$ 2 (7 opções). 🖌 Trincha: de 1/2" a 3" para verniz, seladora e tinta.
+- [Rolo de Espuma](https://portasejanelasmarilandia.com.br/produtos/rolo-de-espuma.html): a partir de R$ 3.9 (2 opções). Para pintar porta e móvel com acabamento liso, sem marcas de pincel.
 
 ### Portas de alumínio / outras
-- [Porta Laminada Preta](https://portasejanelasmarilandia.com.br/produtos/porta-laminada-preta/): a partir de R$ 269
-- [Porta de Madeira Mogno com Batente de Alumínio Silver](https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-mogno-com-batente-de-aluminio-silver/): a partir de R$ 285
-- [Porta Veneza com Estampa Elo e com Postigo](https://portasejanelasmarilandia.com.br/produtos/porta-veneza-com-estampa-elo-e-com-postigo/): a partir de R$ 449
-- [Porta Batente em Alumínio](https://portasejanelasmarilandia.com.br/produtos/porta-batente-em-aluminio/): a partir de R$ 285
-- [Porta de Alumínio para Sauna](https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-para-sauna/): a partir de R$ 699
-- [Porta de Alumínio 4 Folhas de Correr](https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-4-folhas-de-correr/): a partir de R$ 1.790
-- (+26 itens desta categoria no [catálogo](https://portasejanelasmarilandia.com.br/produtos/))
+- [Porta Laminada Preta](https://portasejanelasmarilandia.com.br/produtos/porta-laminada-preta/): a partir de R$ 269 (6 opções). Porta preta ventilada para área de serviço ou entrada lateral, resistente à umidade.
+- [Porta de Madeira Mogno com Batente de Alumínio Silver](https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-mogno-com-batente-de-aluminio-silver/): a partir de R$ 285 (6 opções). Porta para quarto com cor de madeira e batente de alumínio, que não sofre com cupim no batente.
+- [Porta Veneza com Estampa Elo e com Postigo](https://portasejanelasmarilandia.com.br/produtos/porta-veneza-com-estampa-elo-e-com-postigo/): a partir de R$ 449 (2 opções). Porta de entrada com postigo: veja quem chegou e ventile a casa sem abrir a porta.
+- [Porta Batente em Alumínio](https://portasejanelasmarilandia.com.br/produtos/porta-batente-em-aluminio/): a partir de R$ 285 (3 opções). Porta de alumínio amadeirada para quem quer visual de madeira com pouca manutenção.
+- [Porta de Alumínio para Sauna](https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-para-sauna/): a partir de R$ 699 (3 opções). Porta para sauna em alumínio, material que resiste bem ao vapor e à umidade.
+- [Porta de Alumínio 4 Folhas de Correr](https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-4-folhas-de-correr/): a partir de R$ 1.790 (2 opções). Porta de correr grande para varanda ou área gourmet, que integra os ambientes e não ocupa espaço ao abrir.
+- [Porta Alumínio Palheta](https://portasejanelasmarilandia.com.br/produtos/porta-aluminio-palheta1/): a partir de R$ 469 (4 opções). Porta ventilada para área de serviço, cozinha ou fundos, que não enferruja.
+- [Porta Social com Vidro e Grade](https://portasejanelasmarilandia.com.br/produtos/porta-social-com-postigo-vmbor-aluminio-brilhante/): a partir de R$ 569. Porta de entrada com vidro e grade: luz natural dentro de casa sem abrir mão da segurança.
+- [Porta Alumínio Social Brilhante - Completa](https://portasejanelasmarilandia.com.br/produtos/porta-aluminio-social-brilhante-completa/): a partir de R$ 619 (4 opções). Porta de entrada completa para casa, com postigo para ventilar e atender com segurança.
+- [Porta de Alumínio de Correr 160x210cm 2 Folhas 1 Fixa c/ Vidro 3mm](https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-de-correr-160x210cm-2-folhas-1-fixa-c-vidro-3mm/): a partir de R$ 1.290. Porta de vidro de correr para varanda ou cozinha, ideal para quem tem pouco espaço.
+- [Porta Alumínio Branca de Lambril. c/ Vid. Fumê - Pintura Eletrostática](https://portasejanelasmarilandia.com.br/produtos/porta-aluminio-branca-de-lambril-c-vid-fume-pintura-eletrostatica/): a partir de R$ 1.490 (4 opções). Porta de entrada branca com vidro fumê: privacidade, claridade e proteção contra ferrugem.
+- [Porta Alumínio Palheta Branca e Preta](https://portasejanelasmarilandia.com.br/produtos/porta-aluminio-palheta-branca-e-preta/): a partir de R$ 549 (4 opções). Porta barata e resistente para área de serviço, banheiro externo ou fundos.
+- [Porta de Correr Alumínio Branco com Vidro](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-aluminio-branco-com-vidro/): a partir de R$ 1.340 (3 opções). Porta de correr com vidro para cozinha, varanda ou área de serviço, com mais luz.
+- [Porta para Vestiário de Alumínio](https://portasejanelasmarilandia.com.br/produtos/porta-para-vestiario-de-aluminio/): a partir de R$ 499. Porta para vestiário de academia, empresa ou clube, resistente à umidade e ao uso diário.
+- [Porta Alumínio Preto Giro Postigo Vidro Liso](https://portasejanelasmarilandia.com.br/produtos/porta-aluminio-preto-giro-postigo-vibro-liso/): a partir de R$ 949. Porta preta moderna de entrada com postigo de vidro, que ventila sem abrir a porta.
+- [Porta Realiza 3/4 com Postigo Vitralfer](https://portasejanelasmarilandia.com.br/produtos/porta-realiza-3-4-com-postigo-vitralfer/): a partir de R$ 899 (2 opções). Porta de entrada ou de cozinha com postigo, para ventilar com a porta trancada.
+- [Porta Pivotante Lambril Alumínio Branco com Puxador de 80 cm com Vidro Lateral](https://portasejanelasmarilandia.com.br/produtos/porta-pivotante-lambril-aluminio-branco-com-puxador-de-80-cm-com-vidro-lateral/): a partir de R$ 2.990 (2 opções). Porta pivotante branca de alumínio para entrada principal, moderna e com vidro lateral.
+- [Porta Pivotante Lambril Alumínio Preto com Puxador de 80 cm com Vidro Lateral](https://portasejanelasmarilandia.com.br/produtos/porta-pivotante-lambril-aluminio-preto-com-puxador-de-80-cm-com-vidro-lateral/): a partir de R$ 2.990 (2 opções). Porta pivotante preta para fachada moderna, com puxador grande e vidro lateral.
+- [Porta de Alumínio Lambril Preto com Puxador e Vidro Linha 25 - DC](https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-lambril-preto-com-puxador-e-vidro-linha-25-dc/): a partir de R$ 1.590. Porta de entrada preta com vidro e puxador, elegante e sem ferrugem.
+- [Porta Camarão de Alumínio Palheta Branco](https://portasejanelasmarilandia.com.br/produtos/porta-camarao-de-aluminio-palheta-branco/): a partir de R$ 719 (6 opções). Porta sanfonada de abrir dobrando, ótima para banheiro e lavanderia com pouco espaço.
+- [Porta de Correr de Alumínio com Vidro](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-de-aluminio-com-vidro.html): a partir de R$ 649 (3 opções). Porta de correr com vidro para banheiro, cozinha ou quarto pequeno.
+- [Porta de Correr de Alumínio Veneziana](https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-de-aluminio-veneziana.html): a partir de R$ 699 (3 opções). Porta de correr ventilada para banheiro ou lavanderia sem espaço para abrir.
+- [Porta de Alumínio com Vidro Fixo](https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-com-vidro-fixo.html): a partir de R$ 719. Porta de alumínio com vidro para cozinha ou área de serviço mais iluminada.
+- [Porta Branca Social de Alumínio 210x80](https://portasejanelasmarilandia.com.br/produtos/porta-branca-social-de-aluminio-210x80.html): a partir de R$ 890. Porta de entrada branca com postigo, grade e fechadura, pronta para instalar.
+- [Porta e Marco de Alumínio](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-aluminio-branco-linha-25-premium/): a partir de R$ 399 (6 opções). Porta com marco e fechadura para banheiro ou área de serviço, sem problema com umidade.
+- [Porta Lambril 60 e 70](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-60-e-70.html): a partir de R$ 990 (2 opções). Porta estreita para banheiro, lavanderia ou corredor, que não apodrece.
+- [Porta Lambril Black Fechada sem Vidro](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-black-fechada-sem-vidro/): a partir de R$ 1.490. Porta preta sem vidro para quem quer privacidade total na entrada ou nos fundos.
+- [Porta Lambril Branca com Postigo](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-branca-com-postigo.html): a partir de R$ 890. Porta branca com janelinha para cozinha ou fundos, que ventila com segurança.
+- [Porta Lambril Branca MHD com Puxador](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-branca-mhd-com-puxador.html): a partir de R$ 1.040 (2 opções). Porta branca com puxador para entrada moderna gastando menos.
+- [Porta Pivotante Lambril Branca com Puxador](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-branca-c-macaneta/): a partir de R$ 2.590 (2 opções). Porta grande de entrada que gira no eixo, branca e com fechadura com chave.
+- [Porta Lambril com Vidro Fumê](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-com-vidro-fume/): a partir de R$ 1.290 (2 opções). Porta de entrada com visor fumê: claridade sem expor o interior da casa.
+- [Porta Mista com Postigo e Grade](https://portasejanelasmarilandia.com.br/produtos/porta-de-abrir-mista-com-postigo-grade-linha-universal-brasil/): a partir de R$ 890. Porta de entrada com postigo e grade para atender com mais segurança.
 
 ### Janelas de aço
-- [Janela de Aço Veneziana com Grade Central](https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-preto-com-grade-central/): a partir de R$ 279
-- [Janela de Aço Quadricular com Grade Central](https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-quadricular-com-grade-central/): a partir de R$ 329
-- [Janela de Aço Quadriculada com Grade Central](https://portasejanelasmarilandia.com.br/produtos/janela-de-correr-com-4-folhas-horizontais-e-grade/): a partir de R$ 329
-- [Janela de Aço Preta com Vidro sem Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-preta-com-vidro-sem-grade-raiz3/): a partir de R$ 599
-- [Janela de Aço Branca 4 Folhas sem Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-branca-4-folhas-sem-grade-163kv/): a partir de R$ 549
-- [Janela Aço Pintura Eletrostática Branca 4 Folhas Grade Elo](https://portasejanelasmarilandia.com.br/produtos/janela-aco-pintura-eletrostatica-branca-4-folhas-grade-elo/): a partir de R$ 459
-- (+3 itens desta categoria no [catálogo](https://portasejanelasmarilandia.com.br/produtos/))
+- [Janela de Aço Veneziana com Grade Central](https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-preto-com-grade-central/): a partir de R$ 279 (4 opções). Janela veneziana de ferro para quarto: escurece o ambiente, ventila e tem grade.
+- [Janela de Aço Quadricular com Grade Central](https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-quadricular-com-grade-central/): a partir de R$ 329 (4 opções). Janela de ferro com grade para quem busca segurança com bom preço.
+- [Janela de Aço Quadriculada com Grade Central](https://portasejanelasmarilandia.com.br/produtos/janela-de-correr-com-4-folhas-horizontais-e-grade/): a partir de R$ 329 (4 opções). Janela de ferro quadriculada com grade, visual clássico e mais proteção.
+- [Janela de Aço Preta com Vidro sem Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-preta-com-vidro-sem-grade-raiz3/): a partir de R$ 599 (4 opções). Janela de ferro preta com vidro, visual industrial e vista livre.
+- [Janela de Aço Branca 4 Folhas sem Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-branca-4-folhas-sem-grade-163kv/): a partir de R$ 549 (4 opções). Janela de ferro branca de correr para quarto ou sala, com ótimo custo-benefício.
+- [Janela Aço Pintura Eletrostática Branca 4 Folhas Grade Elo](https://portasejanelasmarilandia.com.br/produtos/janela-aco-pintura-eletrostatica-branca-4-folhas-grade-elo/): a partir de R$ 459 (4 opções). Janela de ferro branca com grade decorada, proteção para quarto e sala.
+- [Janela Branca Veneziana 6 Folhas com Vidro e Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-veneziana-6-folhas-com-grade/): a partir de R$ 719 (2 opções). Janela com veneziana, vidro e grade para quarto: conforto e segurança juntos.
+- [Janela Preta Vão Total com Grade](https://portasejanelasmarilandia.com.br/produtos/janela-preta-vao-total-com-grade.html): a partir de R$ 315 (3 opções). Janela preta com grade no vão todo, mais proteção para casa térrea.
+- [Janela de Aço Veneziana 6 Folhas com Grade](https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-veneziana-6-folhas-com-grade.html): a partir de R$ 649 (2 opções). Janela de ferro com veneziana e grade para quarto escuro, ventilado e protegido.
 
 ### Basculantes
-- [Basculante 1 Seção 2 Vidros: 1 Fixo 1 Móvel](https://portasejanelasmarilandia.com.br/produtos/basculante-1-secao-2-vidros-1-fixo-1-movel/): a partir de R$ 69
-- [Basculante 2 Seções c/ Vidros: 1 Fixo 1 Móvel](https://portasejanelasmarilandia.com.br/produtos/basculante-2-secoes-c-vidros-1-fixo-1-moveis/): a partir de R$ 249
+- [Basculante 1 Seção 2 Vidros: 1 Fixo 1 Móvel](https://portasejanelasmarilandia.com.br/produtos/basculante-1-secao-2-vidros-1-fixo-1-movel/): a partir de R$ 69 (15 opções). Janela pequena para banheiro ou lavabo, com ventilação e privacidade na parede alta.
+- [Basculante 2 Seções c/ Vidros: 1 Fixo 1 Móvel](https://portasejanelasmarilandia.com.br/produtos/basculante-2-secoes-c-vidros-1-fixo-1-moveis/): a partir de R$ 249 (4 opções). Janela basculante maior para banheiro, cozinha ou corredor que precisa ventilar mais.
 
 ### Janelas de madeira
-- [Janela Madeira Eucalipto Veneziana. Quadriculada. 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-madeira-eucalipto-veneziana-quadriculada-4-folhas/): a partir de R$ 799
-- [Janela de Correr Vidrinho Reta - Madeira Maciça - Angelim](https://portasejanelasmarilandia.com.br/produtos/janela-de-correr-vidrinho-reta-madeira-macica-angelim/): a partir de R$ 920
-- [Janela Madeira Angelim 2 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-madeira-angelim-2-folhas/): a partir de R$ 849
-- [Janela de Madeira Veneziana Eucalipto](https://portasejanelasmarilandia.com.br/produtos/janela-de-madeira-veneziana-eucalipto/): a partir de R$ 549
-- [Vitrô Maxi-Ar Angelim](https://portasejanelasmarilandia.com.br/produtos/vitro-maxi-ar-angelim.html): a partir de R$ 279
-- [Vitrô Maxi-Ar Eucalipto](https://portasejanelasmarilandia.com.br/produtos/vitro-maxi-ar-eucalipto.html): a partir de R$ 199
+- [Janela Madeira Eucalipto Veneziana, Quadriculada, 4 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-madeira-eucalipto-veneziana-quadriculada-4-folhas/): a partir de R$ 799 (2 opções). Janela de madeira rústica para quarto ou sítio, com veneziana para ventilar.
+- [Janela de Correr Vidrinho Reta - Madeira Maciça - Angelim](https://portasejanelasmarilandia.com.br/produtos/janela-de-correr-vidrinho-reta-madeira-macica-angelim/): a partir de R$ 920 (2 opções). Janela de madeira maciça estilo colonial para casa de campo ou fachada rústica.
+- [Janela Madeira Angelim 2 Folhas](https://portasejanelasmarilandia.com.br/produtos/janela-madeira-angelim-2-folhas/): a partir de R$ 849 (2 opções). Janela de madeira de abrir para quarto, com aconchego e estilo rústico.
+- [Janela de Madeira Veneziana Eucalipto](https://portasejanelasmarilandia.com.br/produtos/janela-de-madeira-veneziana-eucalipto/): a partir de R$ 549 (2 opções). Janela veneziana de madeira para dormir no escuro com o quarto ventilado.
+- [Vitrô Maxi-Ar Angelim](https://portasejanelasmarilandia.com.br/produtos/vitro-maxi-ar-angelim.html): a partir de R$ 279 (2 opções). Janela basculante de madeira para banheiro ou cozinha, com toque rústico.
+- [Vitrô Maxi-Ar Eucalipto](https://portasejanelasmarilandia.com.br/produtos/vitro-maxi-ar-eucalipto.html): a partir de R$ 199 (3 opções). Janela pequena de madeira com ótimo preço para banheiro, despensa ou lavabo.
 
 ### Outros
-- [Conjunto Mesa 3m e 2 Bancos sem Encosto Madeira Maciça Angelim](https://portasejanelasmarilandia.com.br/produtos/conjunto-mesa-3m-e-2-bancos-sem-encosto-madeira-macica-angelim-7iqfu/): a partir de R$ 4.990
-- [Escada Doméstica](https://portasejanelasmarilandia.com.br/produtos/escada-domestica-de-aluminio/): a partir de R$ 159
-- [Escada Extensiva](https://portasejanelasmarilandia.com.br/produtos/escada-extensiva.html): a partir de R$ 599
-- [Alçapão Metalon](https://portasejanelasmarilandia.com.br/produtos/alcapao-metalon/): a partir de R$ 149
+- [Conjunto Mesa 3m e 2 Bancos sem Encosto Madeira Maciça Angelim](https://portasejanelasmarilandia.com.br/produtos/conjunto-mesa-3m-e-2-bancos-sem-encosto-madeira-macica-angelim-7iqfu/): a partir de R$ 4.990. Mesa grande de madeira maciça para área gourmet, churrasqueira ou sítio.
+- [Escada Doméstica](https://portasejanelasmarilandia.com.br/produtos/escada-domestica-de-aluminio/): a partir de R$ 159 (7 opções). Escada de alumínio leve para uso em casa, fácil de guardar.
+- [Escada Extensiva](https://portasejanelasmarilandia.com.br/produtos/escada-extensiva.html): a partir de R$ 599 (3 opções). Escada que aumenta de tamanho, para telhado, pintura e manutenção em altura.
+- [Alçapão Metalon](https://portasejanelasmarilandia.com.br/produtos/alcapao-metalon/): a partir de R$ 149 (2 opções). Tampa de acesso ao forro ou à caixa d'água, em metal resistente.
+
+## Perguntas frequentes
+
+### Onde fica a loja e como chegar?
+A loja fica na R. Júlio Mesquita, 193 – Tirol, em Barreiro, Belo Horizonte (MG), CEP 30692-460. Funcionamos de segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 13h.
+
+### Quais cidades vocês atendem?
+Atendemos Barreiro, Belo Horizonte, Contagem, Betim, Ibirité, Sarzedo, Igarapé e região metropolitana. A lista de cidades de Minas Gerais está na página de cidades atendidas.
+
+### Vocês entregam em Ibirité e Sarzedo?
+Sim. Entregamos com frete grátis em compras acima de R$ 600 para Barreiro, Belo Horizonte, Ibirité e Sarzedo. Abaixo desse valor, o frete fixo na Grande BH é de R$ 45.
+
+### Vocês enviam para outras cidades ou estados?
+Sim. Enviamos para todo o Brasil por transportadora, em 3 a 7 dias úteis, com frete calculado por faixa de peso. Para outras cidades de Minas Gerais, o frete é combinado pelo WhatsApp.
+
+### Posso retirar o pedido na loja?
+Sim. A retirada na loja do Tirol, em Barreiro, é gratuita.
+
+### Como sei a medida certa da porta ou da janela?
+Use a calculadora de medidas de portas no site. Antes de fechar o pedido, a equipe confirma a medida do vão pelo WhatsApp, para evitar erro na obra.
+
+### Quanto pesa cada porta ou janela?
+O peso aproximado aparece em cada página de produto, em faixa de valores, porque muda conforme a medida escolhida.
+
+### Qual o prazo para trocar um produto?
+Para arrependimento, o prazo é de 7 dias corridos, conforme o Código de Defesa do Consumidor. Para defeito de fabricação, são 30 dias corridos. A política completa está na página de retirada, entrega e trocas.
+
+### Vocês fazem a instalação?
+Sim. A loja tem funcionário próprio para instalar portas e janelas. Se preferir contratar outro profissional, também pode.
+
+### Qual é o prazo de entrega e de instalação?
+O prazo de entrega é de 2 a 3 dias. O prazo de instalação varia e pode chegar a 7 dias. A equipe confirma os dias pelo WhatsApp antes de agendar.
+
+### Como faço um orçamento?
+Escolha o produto no catálogo e envie a medida pelo WhatsApp (31) 97259-2933. Para obras e construtoras, há uma página específica de orçamento.
 
 ## Páginas úteis
 
