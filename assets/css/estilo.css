@@ -283,3 +283,4 @@ details.cm-reg .cm-lista li{display:flex;align-items:center;justify-content:spac
 details.cm-reg .cm-lista li[hidden]{display:none}
 details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;font-size:.72rem;line-height:1.25;text-align:center}
 .rg-topo{min-width:0}
+.rg-topo h1{margin:0 0 .75rem}
