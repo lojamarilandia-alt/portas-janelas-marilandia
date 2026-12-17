@@ -200,3 +200,7 @@ table.w-full th[scope=row]{font-weight:400;text-align:left}
 .at-num{margin-top:auto;padding-top:.5rem;font-size:1.65rem;line-height:1.2;font-weight:800;color:#15803d}
 .at-num:hover{text-decoration:underline}
 .at-card small{font-size:.8rem;color:#52525b}
+
+.dq-entrega{display:inline-flex;align-items:center;align-self:flex-start;gap:.3rem;width:max-content;max-width:100%;margin:.6rem 0 0;padding:.2rem .55rem;border-radius:999px;background:#0f5c4a;color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.dq-entrega svg{flex:none;width:.85rem;height:.85rem}
+@media(max-width:420px){.dq-entrega{font-size:.56rem;letter-spacing:0;padding:.2rem .45rem}}
