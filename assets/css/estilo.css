@@ -404,3 +404,17 @@ article:has(>.bn) .btn{min-height:3.6rem}
 .pp-blocos{display:flex;flex-direction:column;gap:18px;max-width:70ch}
 .texto .pp-blocos p{margin:0;line-height:1.75}
 .pp-blocos strong{display:block;margin-bottom:4px;font-weight:800;color:#18181b}
+
+/* PageSpeed: reserva o espaço do banner e da vitrine antes do script carregar */
+#carrossel{min-height:886px}
+#dq-grade:empty{min-height:2740px}
+@media (min-width:380px){#carrossel{min-height:824px}#dq-grade:empty{min-height:2655px}}
+@media (min-width:640px){#carrossel{min-height:750px}#dq-grade:empty{min-height:2940px}}
+@media (min-width:768px){#carrossel{min-height:533px}#dq-grade:empty{min-height:2190px}}
+@media (min-width:900px){#carrossel{min-height:500px}}
+@media (min-width:1024px){#dq-grade:empty{min-height:1081px}}
+/* rótulos de Favoritos e Carrinho: no celular ficam só para leitor de tela */
+@media (max-width:639px){.rot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* contraste mínimo dos textos cinza em fundo claro */
+.text-zinc-500:not(footer *){color:#5f5f68}
+s.text-zinc-400:not(footer *){color:#6b6b75}

@@ -572,7 +572,7 @@ async function psiPaginas() {
 try { $('psiChave').value = localStorage.getItem('psi-chave') || ''; } catch (e) {}
 $('psiChave').onchange = () => { try { localStorage.setItem('psi-chave', $('psiChave').value.trim()); } catch (e) {} };
 async function psiConsultar(pagina, strategy) {
-  const q = new URLSearchParams({ url: 'https://portasejanelasmarilandia.com.br' + pagina, strategy, locale: 'pt-BR' });
+  const q = new URLSearchParams({ url: 'https://portasejanelasmarilandia.com.br' + pagina.replace(/index\.html$/, ''), strategy, locale: 'pt-BR' });
   Object.keys(PSI_CATS).forEach(c => q.append('category', c));
   const chave = $('psiChave').value.trim();
   if (chave) q.set('key', chave);
