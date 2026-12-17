@@ -19,7 +19,7 @@
 
   var CONFIG = {
     params: ['local', 'bairro', 'cidade'],   // ordem de prioridade na URL
-    storageKey: 'geo_local_v2',
+    storageKey: 'geo_local_v3',
     timeoutMs: 2000,                          // orçamento total das consultas por IP
     maxLen: 40,
     fadeMs: 180
@@ -54,11 +54,11 @@
    'nova uniao','rio manso','sao joaquim de bicas','taquaracu de minas'
   ].forEach(function (k) { SERVED[k] = 1; });
 
-  // Cidades reconhecidas que recebem por transportadora (sem a promessa de entrega rápida)
+  // Interior de MG: a loja leva com transporte próprio, então também é entrega rápida
   var ENVIO = {};
   ['uberlandia','uberaba','juiz de fora','montes claros','governador valadares','ipatinga','divinopolis',
    'itauna','para de minas'
-  ].forEach(function (k) { ENVIO[k] = 1; SERVED[k] = 1; });
+  ].forEach(function (k) { SERVED[k] = 1; });
 
   var SMALL = { 'de': 1, 'da': 1, 'do': 1, 'das': 1, 'dos': 1, 'e': 1 };
 
@@ -200,9 +200,6 @@
     // 1) URL
     var fromUrl = readUrlPlace(root.location && root.location.search);
     if (fromUrl) { store(fromUrl, 'url'); apply(fromUrl); return; }
-    // 1b) cidade escolhida pelo próprio visitante (vale mais que o IP)
-    var escolha = lerEscolha();
-    if (escolha) { store(escolha, 'escolha'); apply(escolha); return; }
     // 2) Sessão
     var saved = load();
     if (saved) { if (saved.p) apply(saved.p); else if (saved.b) applyBrazil(); return; }   // p vazio = já tentamos e não era cidade atendida
@@ -217,62 +214,11 @@
   // Reaplica o lugar salvo sem animação (para conteúdo redesenhado por outros scripts, ex.: carrossel)
   function reapply() {
     var saved = load();
-    if (lerEscolha()) apply(lerEscolha(), document, true);
-    else if (saved && saved.p) apply(saved.p, document, true);
+    if (saved && saved.p) apply(saved.p, document, true);
     else if (saved && saved.b) applyBrazil(document, true);
   }
 
-  /* ---------- Escolha manual da cidade ---------- */
-  var ESCOLHA = 'geo_escolha';
-  function lerEscolha() {
-    try { return formatPlace(localStorage.getItem(ESCOLHA)); } catch (e) { return ''; }
-  }
-  var LISTA = ('Belo Horizonte|Baldim|Betim|Brumadinho|Caeté|Capim Branco|Confins|Contagem|Divinópolis|Esmeraldas|Florestal|Governador Valadares|Ibirité|Igarapé|Ipatinga|Itaguara|Itatiaiuçu|Itaúna|Jaboticatubas|Juatuba|Juiz de Fora|Lagoa Santa|Mário Campos|Mateus Leme|Matozinhos|Montes Claros|Nova Lima|Nova União|Pará de Minas|Pedro Leopoldo|Raposos|Ribeirão das Neves|Rio Acima|Rio Manso|Sabará|Santa Luzia|São Joaquim de Bicas|São José da Lapa|Sarzedo|Sete Lagoas|Taquaraçu de Minas|Uberaba|Uberlândia|Vespasiano').split('|');
-  var ALVOS = '.pp-entrega, .dq-entrega';
-
-  function escolher(place) {
-    try { localStorage.setItem(ESCOLHA, place); } catch (e) {}
-    store(place, 'escolha');
-    apply(place);
-  }
-  function abrirSeletor() {
-    var d = document.getElementById('geoSeletor');
-    if (!d) {
-      d = document.createElement('dialog');
-      d.id = 'geoSeletor';
-      d.setAttribute('aria-labelledby', 'geoTitulo');
-      d.innerHTML = '<form method="dialog"><label id="geoTitulo" for="geoCidade">Em qual cidade você está?</label>' +
-        '<select id="geoCidade">' + LISTA.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select>' +
-        '<div><button value="cancelar">Cancelar</button><button value="ok">Confirmar</button></div></form>';
-      d.addEventListener('close', function () { if (d.returnValue === 'ok') escolher(d.querySelector('select').value); });
-      document.body.appendChild(d);
-    }
-    var atual = document.documentElement.getAttribute('data-geo-local');
-    if (LISTA.indexOf(atual) >= 0) d.querySelector('select').value = atual;
-    d.returnValue = '';
-    d.showModal();
-  }
-  function ligarSeletor() {
-    function acionar(e) {
-      if (!e.target.closest || !e.target.closest(ALVOS)) return;
-      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-      e.preventDefault(); e.stopPropagation();
-      abrirSeletor();
-    }
-    document.addEventListener('click', acionar, true);
-    document.addEventListener('keydown', acionar, true);
-    function marcar() {
-      var n = document.querySelectorAll(ALVOS);
-      for (var i = 0; i < n.length; i++) if (!n[i].hasAttribute('tabindex')) {
-        n[i].setAttribute('tabindex', '0'); n[i].setAttribute('role', 'button'); n[i].setAttribute('title', 'Trocar cidade');
-      }
-    }
-    new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
-    marcar();
-  }
-
   var api = {
-    escolher: escolher,
     formatPlace: formatPlace, getPreposition: getPreposition, withPreposition: withPreposition,
     readUrlPlace: readUrlPlace, entregaFrase: entregaFrase, placeFromIpData: placeFromIpData, apply: apply, reapply: reapply, run: run
   };
@@ -280,8 +226,6 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 
   if (root.document) {
-    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', ligarSeletor);
-    else ligarSeletor();
     if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', run);
     else run();
   }
