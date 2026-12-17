@@ -372,3 +372,27 @@ article:has(>.bn) .btn{min-height:3.6rem}
 .hub-c .df{margin:0 10px .5rem}
 .hub-c .bn{margin:0 10px .2rem}
 .hub-c>span{margin-top:auto}
+
+/* Janela do produto: blocos separados */
+.md-det{display:flex;flex-direction:column;gap:32px;margin-top:32px}
+.md-det>*{margin:0;min-width:0}
+.md-det .md-card h2,.md-det .md-inclui h2,.md-det .md-faq h2{margin:0 0 14px}
+.md-card{border:1px solid #e2e8f0;border-radius:14px;background:#fff;padding:24px}
+.md-sobre{max-width:800px}
+.md-sobre p{margin:0;line-height:1.7}
+.md-grade{display:grid;gap:32px;align-items:start}
+@media (min-width:768px){.md-grade{grid-template-columns:minmax(0,65fr) minmax(0,35fr)}.md-grade.md-so{grid-template-columns:1fr}}
+.md-tab{width:100%;border-collapse:collapse}
+.md-tab th,.md-tab td{padding:.7rem .8rem;text-align:left;vertical-align:top;line-height:1.45}
+.md-tab th{width:40%;font-weight:800}
+.md-tab tr:nth-child(even){background:#f8fafc}
+.md-inclui{border:1px solid #bbf7d0;border-radius:14px;background:#f0fdf4;padding:24px}
+.md-det .md-inclui ul{list-style:none;margin:0;padding:0}
+.md-det .md-inclui li{position:relative;padding-left:1.6rem;margin:0;line-height:1.6}
+.md-inclui li::before{content:"✓";position:absolute;left:0;color:#15803d;font-weight:900}
+.md-faq details{border:1px solid #e2e8f0;border-radius:12px;background:#fff;margin:0 0 .65rem}
+.md-faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:.95rem 1.1rem;font-weight:700}
+.md-faq summary::-webkit-details-marker{display:none}
+.md-faq summary::after{content:"›";flex:none;color:#15803d;font-size:1.5rem;line-height:1;transition:transform .2s}
+.md-faq details[open] summary::after{transform:rotate(90deg)}
+.md-det .md-faq p{margin:0;padding:0 1.1rem 1rem;line-height:1.6}
