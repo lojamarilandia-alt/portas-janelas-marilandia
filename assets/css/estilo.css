@@ -171,3 +171,19 @@ table.w-full th[scope=row]{font-weight:400;text-align:left}
 .pp-play{position:relative;flex:none}
 .pp-play span{position:absolute;inset:0;margin:auto;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:.8rem}
 .pp-gal>div:last-child>button{flex:none}
+
+/* faixa de atendimento do rodapé */
+.rd-faixa{background:#f5f5f5;color:#3f3f46;padding:2.5rem 0}
+.rd-grade{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:640px){.rd-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.rd-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rd-grade>div{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;min-width:0}
+.rd-faixa h2{margin:0;font-size:1rem;font-weight:800;color:#18181b}
+.rd-faixa p{font-size:.85rem;line-height:1.6}
+.rd-link{display:flex;gap:.6rem;align-items:flex-start;margin-top:auto;font-size:.85rem;font-weight:600;line-height:1.45;color:#18181b}
+.rd-link svg{flex:none;width:1.4rem;height:1.4rem;color:#15803d}
+.rd-link b{display:block;font-size:1.15rem;color:#15803d}
+.rd-link small{display:block;font-weight:500;color:#52525b}
+.rd-link:hover{text-decoration:underline}
+.rd-social{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin-top:auto;border-radius:999px;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.rd-social svg{width:1.4rem;height:1.4rem}
