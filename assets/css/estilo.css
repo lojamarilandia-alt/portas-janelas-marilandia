@@ -161,3 +161,13 @@ table.w-full th[scope=row]{font-weight:400;text-align:left}
 .pp-info{margin-top:1rem;border:1px solid #e2e8f0;border-radius:.75rem;background:#f8fafc;padding:.85rem;font-size:.75rem;line-height:1.55}
 .pp-info p{margin-bottom:.25rem}
 .pp-info .aviso-obra{display:block;margin-top:.6rem;border-top:1px solid #e2e8f0;padding-top:.6rem}
+
+/* vídeo dentro do quadro das fotos */
+.pp-video{position:absolute;inset:0;z-index:2;margin:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e4e4e7;border-radius:.75rem;background:#f4f4f5}
+.pp-video[hidden]{display:none}
+.pp-video video{flex:1;min-height:0;width:100%;object-fit:contain}
+.pp-video figcaption{padding:.3rem .6rem;font-size:.7rem;color:#52525b;text-align:center}
+.pp-video~button[data-fav]{z-index:3}
+.pp-play{position:relative;flex:none}
+.pp-play span{position:absolute;inset:0;margin:auto;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:.8rem}
+.pp-gal>div:last-child>button{flex:none}
