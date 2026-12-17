@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 RAIZ = __file__.rsplit('/scripts/', 1)[0]
 FEED = RAIZ + '/feed-google.xml'
 DESTAQUES = RAIZ + '/assets/js/destaques.js'
-TOP = 8
+TOP = 10
 MINIMO = 6
 
 def normaliza(t):
