@@ -44,6 +44,7 @@
       <div class="dq-foto"><a href="${p.url}" data-modal="${p.f}" tabindex="-1"><img src="${p.k}" srcset="${p.k.replace(/-card\.webp$/, "-card-400.webp")} 400w, ${p.k} 720w" sizes="(min-width:1024px) 18vw, (min-width:768px) 30vw, 46vw" alt="${esc(p.t)}" width="720" height="720" loading="lazy" decoding="async"></a></div>
       <span class="dq-entrega"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg><b class="dq-cidade">${destino()}</b></span>
       <h3><a href="${p.url}" data-modal="${p.f}">${esc(p.t)}</a></h3>
+      <p class="bn">${esc((window.BENEFICIOS||{})[p.f]||"")}</p>
       <p class="dq-med"><b>${rotulo}:</b> ${esc(lista)}</p>
       <div class="dq-base"><p class="dq-apartir">${varia ? "A partir de" : "Preço"}</p><p class="dq-preco">${reais(preco)}</p>
       <a class="btn mt-3 w-full bg-acao text-white hover:bg-grafite" href="#produto-${p.f}">Escolher Medida e Comprar</a></div></article>`;

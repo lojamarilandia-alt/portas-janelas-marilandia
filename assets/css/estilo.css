@@ -357,3 +357,7 @@ details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;fon
 .gv-links li a::before{content:"";flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#ecfdf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6'/%3E%3C/svg%3E") center/1.2rem no-repeat}
 .gv-links li a::after{content:"→";margin-left:auto;padding-left:.25rem;color:#15803d;font-size:1.15rem}
 .gv-links li a:hover{border-color:#15803d;background:#fff;box-shadow:0 6px 16px rgb(15 92 74/.12);transform:translateY(-2px)}
+
+/* Frase de benefício dos cards */
+.bn{margin:.35rem 0 .3rem;color:#475569;font-size:.78rem;font-weight:500;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.bn-med{margin:0;font-size:.72rem;line-height:1.4;color:#64748b}
