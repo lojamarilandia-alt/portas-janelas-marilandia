@@ -189,3 +189,14 @@ table.w-full th[scope=row]{font-weight:400;text-align:left}
 .rd-social svg{width:1.4rem;height:1.4rem}
 
 #ppLegenda:empty{display:none}
+
+/* cards de atendimento da home */
+.at-sec{background:#f5f5f5;padding:2.5rem 0}
+.at-grade{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:900px){.at-grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.at-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.75rem;min-width:0;padding:2rem 1.5rem;background:#fff;border:1px solid #e4e4e7;border-radius:1rem}
+.at-card h2{margin:0;font-size:1.1rem;font-weight:800;color:#18181b}
+.at-card p{margin:0;font-size:.9rem;line-height:1.6;color:#52525b}
+.at-num{margin-top:auto;padding-top:.5rem;font-size:1.65rem;line-height:1.2;font-weight:800;color:#15803d}
+.at-num:hover{text-decoration:underline}
+.at-card small{font-size:.8rem;color:#52525b}
