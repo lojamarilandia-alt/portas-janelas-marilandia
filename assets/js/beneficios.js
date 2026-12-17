@@ -107,8 +107,8 @@ window.BENEFICIOS = {
   p103: "Boa escolha para banheiro e cozinha · Acabamento preto · Ventilação moderna", // Vitrô Maxi-Ar Preto
   p104: "Ótima opção para quarto e sala · Madeira tauari maciça · Visual nobre", // Porta Tauari PSM 1400
   p105: "Pensando em entrada principal · Madeira tauari · Passagem ampla", // Porta Pivotante Tauari PSM 1400
-  p106: "Uma solução para sala e entrada · Madeira maciça resistente · Presença na fachada", // Porta Maciça Tauari Big Brother 82 cm
-  p107: "Opção certeira para sala e entrada · Tauari maciço diagonal · Visual marcante", // Porta Maciça Tauari Diagonal 82 cm
+  p106: "Uma solução para sala e quarto · Madeira maciça resistente · Presença no ambiente", // Porta Maciça Tauari Big Brother 82 cm
+  p107: "Opção certeira para sala e quarto · Tauari maciço diagonal · Visual marcante", // Porta Maciça Tauari Diagonal 82 cm
   p108: "Para quarto e sala · Eucalipto maciço · Bom custo-benefício", // Porta Maciça Eucalipto
   p109: "Boa escolha para área de serviço e obra · Tábuas encaixadas · Uso simples", // Porta Calha
   p110: "Ótima opção para cozinha e lavanderia · Não enferruja · Luz e economia de espaço", // Porta de Correr de Alumínio com Vidro

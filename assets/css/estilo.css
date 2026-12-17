@@ -399,3 +399,8 @@ article:has(>.bn) .btn{min-height:3.6rem}
 
 /* atalho para a ficha técnica: não ficar atrás do cabeçalho fixo */
 #ficha-tecnica{scroll-margin-top:150px}
+
+/* Sobre o produto em blocos curtos */
+.pp-blocos{display:flex;flex-direction:column;gap:18px;max-width:70ch}
+.texto .pp-blocos p{margin:0;line-height:1.75}
+.pp-blocos strong{display:block;margin-bottom:4px;font-weight:800;color:#18181b}
