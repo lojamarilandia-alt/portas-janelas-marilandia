@@ -187,3 +187,5 @@ table.w-full th[scope=row]{font-weight:400;text-align:left}
 .rd-link:hover{text-decoration:underline}
 .rd-social{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin-top:auto;border-radius:999px;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
 .rd-social svg{width:1.4rem;height:1.4rem}
+
+#ppLegenda:empty{display:none}
