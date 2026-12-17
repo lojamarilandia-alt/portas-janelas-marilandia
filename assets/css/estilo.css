@@ -112,3 +112,5 @@ table.w-full th[scope=row]{font-weight:400;text-align:left}
 .texto .bm-prod .bm-zap{margin-top:auto;border-radius:.5rem;background:#15803d;color:#fff;text-align:center;padding:.5rem;font-size:.8rem;font-weight:800}
 .bm-leia{max-width:1000px;margin:2.5rem auto 0}
 .bm-leia>h2{font-size:1.3rem;font-weight:800}
+.bm-foto img{object-fit:cover;padding:0}
+.bm-artigo .bm-capa img{object-fit:cover;aspect-ratio:16/9;max-height:none}
