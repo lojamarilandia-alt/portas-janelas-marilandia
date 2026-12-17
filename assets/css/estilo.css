@@ -333,3 +333,27 @@ details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;fon
 #modal .pp-gal>.flex>button img{width:100%;height:100%}
 
 .pp-entrega{display:flex;width:fit-content;margin:.6rem 0 .5rem}
+
+/* Perguntas frequentes (acordeão) e Leia também (cards) */
+.gv-faq{margin-top:.75rem}
+.gv-faq details{border:1px solid #e2e8f0;border-radius:14px;margin:0 0 .65rem;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.gv-faq details:hover{border-color:#86c5a0;box-shadow:0 4px 14px rgb(15 92 74/.1)}
+.gv-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:.95rem 1.1rem;font-weight:700}
+.gv-faq summary::-webkit-details-marker{display:none}
+.gv-faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#ecfdf5;color:#15803d;font-size:1.35rem;font-weight:600;line-height:1;transition:transform .25s,background .2s}
+.gv-faq details[open] summary{background:#fff;border-radius:0}
+.gv-faq details[open] summary::after{transform:rotate(45deg)}
+.gv-faq summary:hover::after{background:#d1fae5}
+.gv-faq summary h2,.gv-faq summary h3,.texto .gv-faq summary h2,.texto .gv-faq summary h3{margin:0;padding:0;border:0;font-size:.98rem;line-height:1.4;font-weight:700}
+.gv-faq details>p,.gv-faq details>ul,.gv-faq details>ol,.texto .gv-faq p{margin:0;padding:0 1.1rem 1rem;color:#475569}
+.gv-faq details>ul,.gv-faq details>ol{padding-left:2.3rem}
+.gv-links.lt{margin-top:1.5rem;border:0;background:none;padding:0}
+.gv-links.lt h2,.gv-links h2{margin:0 0 .6rem}
+.gv-links ul,.texto .gv-links ul{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;list-style:none;margin:0;padding:0}
+@media(min-width:768px){.gv-links ul,.texto .gv-links ul{grid-template-columns:repeat(2,minmax(0,1fr))}aside .gv-links ul{grid-template-columns:minmax(0,1fr)}}
+.gv-links li,.texto .gv-links li{margin:0;padding:0;display:flex}
+.gv-links li::marker{content:""}
+.gv-links li a,.texto .gv-links li a{display:flex;flex:1;align-items:center;gap:.75rem;border:1px solid #e2e8f0;border-radius:14px;background:#fff;padding:.75rem .85rem;font-size:.86rem;font-weight:700;line-height:1.35;color:#18181b;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.gv-links li a::before{content:"";flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#ecfdf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6'/%3E%3C/svg%3E") center/1.2rem no-repeat}
+.gv-links li a::after{content:"→";margin-left:auto;padding-left:.25rem;color:#15803d;font-size:1.15rem}
+.gv-links li a:hover{border-color:#15803d;background:#fff;box-shadow:0 6px 16px rgb(15 92 74/.12);transform:translateY(-2px)}
