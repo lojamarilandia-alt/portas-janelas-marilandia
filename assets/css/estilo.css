@@ -361,3 +361,5 @@ details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;fon
 /* Frase de benefício dos cards */
 .bn{margin:.35rem 0 .3rem;color:#475569;font-size:.78rem;font-weight:500;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .bn-med{margin:0;font-size:.72rem;line-height:1.4;color:#64748b}
+.bn{font-size:.75rem;min-height:4.05em}
+.bn{-webkit-line-clamp:6}
