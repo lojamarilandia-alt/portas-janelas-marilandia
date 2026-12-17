@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const ZAP_OFICIAL = '5531972592933', FIXO_OFICIAL = '553125261508';
+const ZAP_DESENVOLVEDOR = '5531972693879'; // assinatura no rodapé
 const RAIZ = path.resolve(__dirname, '..'), HOSTS = /^(www\.)?portasejanelasmarilandia\.com\.br$/;
 const FORA = /^(painel|admin-duvidas|cdn-cgi|\.git|node_modules|scripts|supabase|apps-script)\//;
 const listar = d => fs.readdirSync(path.join(RAIZ, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? listar(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -79,7 +80,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
         } else if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(u.hostname)) {
           const n = u.hostname === 'wa.me' ? u.pathname.slice(1) : u.searchParams.get('phone') || '';
           if (!n && u.searchParams.has('text')) continue;   // botão de compartilhar, sem destinatário
-          if (n === ZAP_OFICIAL) contato = true; else numeros.add(h.split('?text=')[0]);
+          if (n === ZAP_OFICIAL) contato = true; else if (n !== ZAP_DESENVOLVEDOR) numeros.add(h.split('?text=')[0]);
         } else ruins.add(h || '(botão sem endereço)');
       }
       numeros.forEach(x => add('numero', f, x));
