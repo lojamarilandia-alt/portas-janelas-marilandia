@@ -94,7 +94,7 @@
   var CIDADES_ENTREGA = ['Belo Horizonte', 'Contagem', 'Betim', 'Ibirité', 'Sarzedo'];
   function entregaFrase(place) {
     var key = normalizeKey(place);
-    if (ENVIO[key]) return 'Envio por transportadora para ' + place;
+    if (ENVIO[key]) return 'Entrega da própria loja para ' + place;
     var outras = CIDADES_ENTREGA.filter(function (c) { return normalizeKey(c) !== key; });
     var lista = outras.length > 1 ? outras.slice(0, -1).join(', ') + ' e ' + outras[outras.length - 1] : outras.join('');
     return 'Entrega rápida ' + withPreposition(place) + ' e região (' + lista + ')';

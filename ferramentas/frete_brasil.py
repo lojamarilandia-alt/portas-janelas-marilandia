@@ -70,15 +70,15 @@ tabela = ('<h3 id="frete-brasil">Frete para fora da Grande BH (por peso do produ
           f'<tbody>{linhas}<tr><td>acima de 100 kg</td><td colspan="3">Orçamento pelo WhatsApp</td></tr></tbody></table>'
           '<p>Envio por transportadora para todo o Brasil, com prazo de 3 a 7 dias úteis. O peso aproximado de cada produto aparece na ficha técnica da página dele. '
           'Pedidos com mais de um produto: o frete é calculado pelo peso total.</p>')
-old_li = '<li><b>Demais cidades de Minas Gerais:</b> envio por transportadora, com frete combinado pelo WhatsApp depois que você informa a cidade.</li>'
+old_li = '<li><b>Demais cidades de Minas Gerais:</b> entrega da própria loja, com frete combinado pelo WhatsApp depois que você informa a cidade.</li>'
 assert old_li in s
-s = s.replace(old_li, '<li><b>Demais cidades de Minas Gerais e outros estados:</b> envio por transportadora, com frete pela tabela de peso abaixo.</li>')
+s = s.replace(old_li, '<li><b>Demais cidades de Minas Gerais e outros estados:</b> entrega da própria loja, com frete pela tabela de peso abaixo.</li>')
 old_p = 'Na Grande BH, a entrega é feita no mesmo dia ou no dia útil seguinte; para as demais cidades, o prazo é informado pela loja pelo WhatsApp.</p>'
 assert old_p in s
 s = s.replace(old_p, 'Na Grande BH, a entrega é feita no mesmo dia ou no dia útil seguinte; para as demais cidades, o prazo é de 3 a 7 dias úteis.</p>' + tabela)
 old_faq = 'Para as demais cidades de Minas Gerais, o frete e o prazo são combinados pelo WhatsApp.'
 assert s.count(old_faq) == 2
-s = s.replace(old_faq, 'Para o resto de Minas Gerais e outros estados, o envio é por transportadora, com frete pela tabela de peso desta página e prazo de 3 a 7 dias úteis.')
+s = s.replace(old_faq, 'Para o resto de Minas Gerais a entrega é da própria loja; para outros estados, o envio é por transportadora, com frete pela tabela de peso desta página e prazo de 3 a 7 dias úteis.')
 for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
     json.loads(b)
 open(f, 'w', encoding='utf-8').write(s)
@@ -86,8 +86,8 @@ open(f, 'w', encoding='utf-8').write(s)
 # llms.txt
 f = 'llms.txt'
 s = open(f, encoding='utf-8').read()
-s = s.replace('e envio por transportadora para todo o estado de Minas Gerais, com frete e prazo informados pelo WhatsApp antes do pedido.',
+s = s.replace('e entrega da própria loja para todo o estado de Minas Gerais, com frete e prazo informados pelo WhatsApp antes do pedido.',
               'e envio por transportadora para todo o Brasil em 3 a 7 dias úteis, com frete por faixa de peso (tabela em https://portasejanelasmarilandia.com.br/politica-de-retirada-entrega-e-trocas/#frete-brasil).')
-s = re.sub(r'(- Frete: [^\n]*?)demais cidades de MG com frete combinado\.', r'\1demais cidades de MG e outros estados por transportadora, com frete por faixa de peso.', s)
+s = re.sub(r'(- Frete: [^\n]*?)demais cidades de MG com frete combinado\.', r'\1demais cidades de MG com entrega da própria loja e outros estados por transportadora, com frete por faixa de peso.', s)
 open(f, 'w', encoding='utf-8').write(s)
 print('ok')
