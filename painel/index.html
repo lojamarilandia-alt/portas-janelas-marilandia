@@ -261,6 +261,27 @@ input[type=file]{max-width:100%}
   </div>
 
   <div class="aba" data-p="auditoria" hidden>
+    <section class="card" id="psi">
+      <h2>Desempenho Real no Google (PageSpeed Insights)</h2>
+      <p class="muted">Teste ao vivo feito pelo próprio Google, no celular e no computador. Leva até um minuto.</p>
+      <div class="utm"><label>Página<select id="psiPagina"></select></label></div>
+      <details><summary>Chave da API do Google (gratuita)</summary>
+        <p class="muted">Sem chave, o Google costuma recusar o teste por limite de uso. Crie uma em <a href="https://developers.google.com/speed/docs/insights/v5/get-started?hl=pt-br" target="_blank" rel="noopener">Primeiros passos da API</a>. Ela fica salva só neste navegador.</p>
+        <div class="utm"><label>Chave<input id="psiChave" type="password" autocomplete="off"></label></div></details>
+      <p><button type="button" id="psiBtn">Analisar agora no Google</button></p>
+      <div id="psiRes" aria-live="polite"></div>
+    </section>
+    <section class="card" id="psiLocal">
+      <h2>Visibilidade Local e IA</h2>
+      <p class="muted">Verificações rápidas de portasejanelasmarilandia.com.br. Cada link abre em outra aba.</p>
+      <ul>
+        <li><a href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fportasejanelasmarilandia.com.br%2F" target="_blank" rel="noopener">Teste de resultados avançados (Rich Results) do Google</a></li>
+        <li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fportasejanelasmarilandia.com.br%2F&amp;form_factor=mobile" target="_blank" rel="noopener">Teste no celular (PageSpeed)</a> <small class="muted">o antigo Mobile-Friendly Test foi desativado pelo Google</small></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Portas%20e%20Janelas%20Maril%C3%A2ndia%20Belo%20Horizonte" target="_blank" rel="noopener">A loja no Google Maps</a></li>
+        <li><a href="https://www.google.com/search?q=site%3Aportasejanelasmarilandia.com.br" target="_blank" rel="noopener">Páginas do site que aparecem no Google</a></li>
+        <li><a href="/llms.txt" target="_blank">Resumo do site para assistentes de IA (llms.txt)</a></li>
+      </ul>
+    </section>
     <section class="card">
       <h2>Resumo geral</h2>
       <p class="muted" id="audData">Carregando…</p>
@@ -463,7 +484,7 @@ document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
   scrollTo(0, 0);
   grafico();
   tempoReal();
-  if (aba === 'auditoria') auditoria();
+  if (aba === 'auditoria') { auditoria(); psiPaginas(); }
   if (aba === 'redes') redesSociais();
   if (aba === 'funil') funilVendas();
   if (aba === 'avaliacoes' && !DEMO && !$('moderacao').src) $('moderacao').src = '/admin-duvidas/';
@@ -524,6 +545,70 @@ document.querySelector('[data-p=auditoria]').onclick = async e => {
   if (!b) return;
   try { await navigator.clipboard.writeText(audPrompts[b.dataset.copiar]); b.textContent = 'Copiado ✓'; }
   catch (err) { prompt('Copie o texto:', audPrompts[b.dataset.copiar]); }
+};
+
+// PageSpeed Insights: consulta ao vivo, direto do navegador
+const PSI_CATS = { performance: 'Desempenho', accessibility: 'Acessibilidade', 'best-practices': 'Boas Práticas', seo: 'SEO' };
+const PSI_FIXAS = [['/', 'Home'], ['/categorias/portas-de-madeira.html', 'Catálogo de Portas'], ['/categorias/janelas-de-aluminio.html', 'Catálogo de Janelas']];
+function psiOpcoes(extras) {
+  const atual = $('psiPagina').value, vistas = new Set(PSI_FIXAS.map(f => f[0]));
+  const mais = extras.filter(p => String(p.path).startsWith('/') && !/^\/(painel|admin)/.test(p.path) && !vistas.has(p.path)).slice(0, 5)
+    .map(p => [p.path, `${p.title || p.path} (${nf(p.v)} visitas)`]);
+  $('psiPagina').innerHTML = [...PSI_FIXAS, ...mais].map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  if (atual) $('psiPagina').value = atual;
+}
+async function psiPaginas() {
+  if (!$('psiPagina').options.length) psiOpcoes([]);
+  try {
+    const r = DEMO ? exemplo(30) : await post('/rest/v1/rpc/stats', { p_days: 30 }, ler()?.token || token);
+    psiOpcoes(r.pages);
+  } catch (e) { /* ficam as páginas fixas */ }
+}
+try { $('psiChave').value = localStorage.getItem('psi-chave') || ''; } catch (e) {}
+$('psiChave').onchange = () => { try { localStorage.setItem('psi-chave', $('psiChave').value.trim()); } catch (e) {} };
+async function psiConsultar(pagina, strategy) {
+  const q = new URLSearchParams({ url: 'https://portasejanelasmarilandia.com.br' + pagina, strategy, locale: 'pt-BR' });
+  Object.keys(PSI_CATS).forEach(c => q.append('category', c));
+  const chave = $('psiChave').value.trim();
+  if (chave) q.set('key', chave);
+  const r = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?' + q, { signal: AbortSignal.timeout(120000), referrerPolicy: 'origin' });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 429) throw new Error(chave ? 'O limite de uso da sua chave acabou por agora. Tente mais tarde.' : 'O Google recusou por limite de uso. Cadastre a sua chave gratuita acima e tente de novo.');
+  if (!r.ok || !j.lighthouseResult) throw new Error(j.error?.message || `O Google não respondeu ao teste (erro ${r.status}).`);
+  return j;
+}
+function psiHtml(nome, j) {
+  const l = j.lighthouseResult, au = l.audits || {};
+  const notas = Object.entries(PSI_CATS).map(([k, t]) => {
+    const n = l.categories?.[k]?.score, v = n == null ? null : Math.round(n * 100);
+    return `<div class="${v == null ? '' : v >= 90 ? 'g' : v >= 50 ? 'a' : 'v'}"><b>${v ?? '–'}</b>${t}</div>`;
+  }).join('');
+  const med = [['largest-contentful-paint', 'LCP (maior elemento visível)'], ['cumulative-layout-shift', 'CLS (estabilidade visual)'],
+    ['total-blocking-time', 'TBT (tempo travado)'], ['first-contentful-paint', 'Primeiro conteúdo na tela'], ['speed-index', 'Índice de velocidade']]
+    .map(([k, t]) => `<li>${t}: <b>${esc(au[k]?.displayValue || '–')}</b></li>`).join('');
+  const real = j.loadingExperience?.metrics || {};
+  const campo = [['LARGEST_CONTENTFUL_PAINT_MS', 'LCP', v => (v / 1000).toLocaleString('pt-BR') + ' s'], ['INTERACTION_TO_NEXT_PAINT', 'INP', v => nf(v) + ' ms'],
+    ['CUMULATIVE_LAYOUT_SHIFT_SCORE', 'CLS', v => (v / 100).toLocaleString('pt-BR')]]
+    .filter(([k]) => real[k]).map(([k, t, f]) => `${t} ${f(real[k].percentile)}`).join(' · ');
+  const vistos = new Set(), itens = [];
+  Object.keys(PSI_CATS).forEach(c => (l.categories?.[c]?.auditRefs || []).forEach(({ id }) => {
+    const x = au[id];
+    if (!x || vistos.has(id) || x.score == null || x.score >= 0.9 || ['manual', 'notApplicable', 'informative'].includes(x.scoreDisplayMode)) return;
+    vistos.add(id);
+    itens.push(`<li><b>${esc(x.title)}</b> <small class="muted">${PSI_CATS[c]}${x.displayValue ? ' · ' + esc(x.displayValue) : ''}</small></li>`);
+  }));
+  return `<h3>${nome}</h3><div class="audKpis">${notas}</div><ul>${med}</ul>
+    <p class="muted">${campo ? 'Visitantes reais (últimos 28 dias' + (j.loadingExperience.origin_fallback ? ', site inteiro' : '') + '): ' + esc(campo) : 'O Google ainda não tem dados de visitantes reais para esta página.'}</p>
+    <details><summary>Melhorias apontadas pelo Google (${itens.length})</summary><ul>${itens.join('') || '<li>Nenhuma.</li>'}</ul></details>`;
+}
+$('psiBtn').onclick = async () => {
+  const b = $('psiBtn'), pagina = $('psiPagina').value, tipos = [['mobile', 'Celular'], ['desktop', 'Computador']];
+  b.disabled = true;
+  $('psiRes').innerHTML = '<p class="muted">Analisando no Google… pode levar até um minuto.</p>';
+  const r = await Promise.allSettled(tipos.map(([s]) => psiConsultar(pagina, s)));
+  $('psiRes').innerHTML = `<p class="muted">${esc(pagina)} · ${new Date().toLocaleString('pt-BR')}</p>` + r.map((x, i) => x.status === 'fulfilled'
+    ? psiHtml(tipos[i][1], x.value) : `<h3>${tipos[i][1]}</h3><p>${esc(x.reason.name === 'TimeoutError' ? 'O Google demorou demais. Tente de novo.' : x.reason.message)}</p>`).join('');
+  b.disabled = false;
 };
 
 // redes sociais
