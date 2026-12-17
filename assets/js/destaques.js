@@ -27,12 +27,12 @@
     return ["Opções", curto(unicos(nomes.map(n => n.replace(/(\d)\s*(cm|ml|L)\b/g, "$1 $2"))), " · ")];
   }
 
-  function cartao(id, selo) {
+  function cartao(id) {
     const p = P.find(x => x.f === id);
     if (!p) return "";
     const preco = Math.min(...p.v.map(v => v.p)), varia = p.v.some(v => v.p !== preco), [rotulo, lista] = medidas(p);
     return `<article class="dq-card cursor-pointer" data-abrir="${p.f}">
-      <div class="dq-foto"><span class="dq-selo">★ ${selo}</span><a href="${p.url}" data-modal="${p.f}" tabindex="-1"><img src="${p.k}" srcset="${p.k.replace(/-card\.webp$/, "-card-400.webp")} 400w, ${p.k} 720w" sizes="(min-width:1024px) 18vw, (min-width:768px) 30vw, 46vw" alt="${esc(p.t)}" width="720" height="720" loading="lazy" decoding="async"></a></div>
+      <div class="dq-foto"><a href="${p.url}" data-modal="${p.f}" tabindex="-1"><img src="${p.k}" srcset="${p.k.replace(/-card\.webp$/, "-card-400.webp")} 400w, ${p.k} 720w" sizes="(min-width:1024px) 18vw, (min-width:768px) 30vw, 46vw" alt="${esc(p.t)}" width="720" height="720" loading="lazy" decoding="async"></a></div>
       <span class="dq-entrega"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg>Entrega rápida BH</span>
       <h3><a href="${p.url}" data-modal="${p.f}">${esc(p.t)}</a></h3>
       <p class="dq-med"><b>${rotulo}:</b> ${esc(lista)}</p>
@@ -43,7 +43,7 @@
   const verTodos = document.getElementById("dq-vertodos");
   function mostrar(g) {
     const grupo = GRUPOS[g];
-    grade.innerHTML = (grupo ? grupo.ids : ACESSADOS).map(id => cartao(id, grupo ? "Destaque" : "Mais acessado")).join("");
+    grade.innerHTML = (grupo ? grupo.ids : ACESSADOS).map(id => cartao(id)).join("");
     verTodos.href = grupo ? grupo.link : "#lista-todos";
     verTodos.textContent = (grupo ? grupo.ver : "Ver todos os produtos") + " →";
     document.querySelectorAll("[data-destaque]").forEach(b => b.setAttribute("aria-pressed", b.dataset.destaque === (g || "todos")));
