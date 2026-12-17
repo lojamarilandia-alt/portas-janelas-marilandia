@@ -314,3 +314,11 @@ details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;fon
 .rc-botao{display:inline-block;padding:.85rem 1.4rem;border-radius:.7rem;background:#15803d;color:#fff;font-weight:800;font-size:.92rem;text-align:center}
 .rc-botao:hover{background:#166534}
 @media(max-width:640px){.rc-botao{display:block}}
+
+/* separação entre blog e atendimento */
+.hb-sec{padding-bottom:4.5rem}
+.at-sec{background:#f1f5f9;border-top:1px solid #e2e8f0;padding:3.5rem 0}
+.at-cab{text-align:center;margin-bottom:1.75rem}
+.at-cab h2{margin:0;font-size:1.6rem;font-weight:800;color:#18181b}
+.at-cab p{margin:.5rem 0 0;font-size:.95rem;color:#475569}
+.at-card h3{margin:0;font-size:1.1rem;font-weight:800;color:#18181b}
