@@ -331,3 +331,5 @@ details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;fon
 
 #modal .pp-gal>.flex>button{width:76px;height:76px;flex:none;padding:4px}
 #modal .pp-gal>.flex>button img{width:100%;height:100%}
+
+.pp-entrega{display:flex;width:fit-content;margin:.6rem 0 .5rem}
