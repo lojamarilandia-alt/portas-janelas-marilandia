@@ -184,7 +184,7 @@
     qa = secao('av-perguntas', 'Perguntas e Respostas', 'Tire sua dúvida sobre este produto e veja o que outros já perguntaram.', 'pergunta',
       { campo: 'Sua pergunta', botao: 'Perguntar', recebido: 'Recebemos sua pergunta!' });
     base.append(avs.no, qa.no);
-    var depois = alvo.querySelector(':scope > .texto');
+    var depois = alvo.querySelector(':scope > #fichaTecnica') || alvo.querySelector(':scope > .texto');
     if (depois) depois.insertAdjacentElement('afterend', base); else alvo.append(base);
   } else {
     qa = secao('av-comentarios', 'Dúvidas e Comentários sobre este Guia', 'Ficou com alguma dúvida ou quer comentar? Escreva abaixo.', 'pergunta',
