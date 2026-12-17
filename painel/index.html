@@ -316,6 +316,8 @@ function ver(p) {
   if (u.hostname !== 'portasejanelasmarilandia.com.br') return '';
   return ` <a class="ver" href="${esc(u.href)}" target="_blank" rel="noopener" title="Abrir a página" aria-label="Abrir a página ${esc(p)}">↗</a>`;
 }
+// a home guarda o título da janela de produto aberta nela; o nome certo vem do endereço
+const nomePag = p => /^\/(index\.html)?$/.test(p.path) ? 'Página inicial' : p.title || p.path;
 const dia = d => d.slice(8, 10) + '/' + d.slice(5, 7);
 const CHAVE_SESSAO = 'mrl_painel';   // mesmo formato do painel de avaliações
 function ler() { try { return JSON.parse(sessionStorage.getItem(CHAVE_SESSAO)); } catch (e) { return null; } }
@@ -415,7 +417,7 @@ setInterval(() => { if (token && !document.hidden && !$('app').hidden) carregar(
 const rotulo = k => k === 'Google' ? 'Google Orgânico' : k;
 
 function resumir() {
-  const d = dados, itens = [], nome = p => esc(p.title || p.path) + ver(p.path);
+  const d = dados, itens = [], nome = p => esc(nomePag(p)) + ver(p.path);
   if (d.pageviews) {
     itens.push(`Página mais visitada: <b>${nome(d.pages[0])}</b> (${nf(d.pages[0].v)} visitas).`);
     const m = Math.max(...d.hours), h = d.hours.indexOf(m);
@@ -443,7 +445,7 @@ let gPaginas = [], gFiltro = 'todas';
 function desenharGoogle() {
   const v = p => gFiltro === 'todas' ? p.organico + p.anuncios : p[gFiltro];
   $('gpag').innerHTML = gPaginas.filter(v).sort((a, b) => v(b) - v(a)).slice(0, 15)
-    .map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}${ver(p.path)}</small></td><td class="n">${nf(v(p))}</td></tr>`).join('')
+    .map(p => `<tr><td>${esc(nomePag(p))}<small>${esc(p.path)}${ver(p.path)}</small></td><td class="n">${nf(v(p))}</td></tr>`).join('')
     || '<tr><td colspan="2" class="muted">Nenhuma visita do Google no período.</td></tr>';
 }
 document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
@@ -558,7 +560,7 @@ const PSI_FIXAS = [['/', 'Home'], ['/categorias/portas-de-madeira.html', 'Catál
 function psiOpcoes(extras) {
   const atual = $('psiPagina').value, vistas = new Set(PSI_FIXAS.map(f => f[0]));
   const mais = extras.filter(p => String(p.path).startsWith('/') && !/^\/(painel|admin)/.test(p.path) && !vistas.has(p.path)).slice(0, 5)
-    .map(p => [p.path, `${p.title || p.path} (${nf(p.v)} visitas)`]);
+    .map(p => [p.path, `${nomePag(p)} (${nf(p.v)} visitas)`]);
   $('psiPagina').innerHTML = [...PSI_FIXAS, ...mais].map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
   if (atual) $('psiPagina').value = atual;
 }
@@ -699,7 +701,7 @@ function audPagina(caminho, html) {
   if (!meta('viewport')) add('viewport');
   if (!d.querySelector('link[rel=canonical]')?.getAttribute('href')) add('canonical');
   if (/noindex/i.test(meta('robots'))) add('noindex');
-  if (!d.querySelector('script[src*="rastreador.js"]')) add('rastreador');
+  if (!d.querySelector('script[src*="rastreador.js?v=hm1"]')) add('rastreador');
   if (/^\/produtos\/./.test(caminho) && !d.querySelector('#ppZap[href*="wa.me/"]')) add('zap');
   d.querySelectorAll('img').forEach(i => { if (!i.hasAttribute('alt')) semAlt++; });
   if (semAlt) add('alt', `${semAlt} imagem(ns)`);
@@ -853,7 +855,7 @@ async function funilVendas() {
     : `${r.rolagem_desde ? 'Rolagem medida desde ' + r.rolagem_desde.split('-').reverse().join('/') + '.' : 'A rolagem ainda não tem registros.'} Total que clicou no WhatsApp, em qualquer página: ${nf(r.zap_total)}.`;
   $('fnGrafico').innerHTML = !completo ? '' : [['Visitantes', r.visitantes], ['Visitaram página de produto', r.produto], ['Rolaram mais de 50% da página', r.rolou], ['Clicaram no WhatsApp', r.zap]]
     .map(([k, v]) => { const pc = r.visitantes ? 100 * v / r.visitantes : 0; return `<div class="fn"><i style="width:${pc}%"></i>${k}: <b>${nf(v)}</b> (${nf(pc.toFixed(1))}%)</div>`; }).join('');
-  $('fnCliques').innerHTML = r.cliques.map(c => `<tr><td>${esc(c.data)}</td><td>${esc(c.hora)}</td><td>${esc(c.cidade || '–')}</td><td>${esc(c.title || c.path)}<small>${esc(c.path)}${ver(c.path)}</small></td><td>${esc(rotulo(c.source))}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nenhum clique no período.</td></tr>';
+  $('fnCliques').innerHTML = r.cliques.map(c => `<tr><td>${esc(c.data)}</td><td>${esc(c.hora)}</td><td>${esc(c.cidade || '–')}</td><td>${esc(nomePag(c))}<small>${esc(c.path)}${ver(c.path)}</small></td><td>${esc(rotulo(c.source))}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nenhum clique no período.</td></tr>';
 }
 document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (aba === 'funil') funilVendas(); })));
 
@@ -879,7 +881,7 @@ async function tempoReal() {
     extras(true);
     const max = Math.max(1, ...r.minutos);
     $('minutos').innerHTML = r.minutos.map((v, i) => `<div title="${i === 29 ? 'agora' : 'há ' + (29 - i) + ' min'}: ${nf(v)}"><i style="height:${100 * v / max}%"></i></div>`).join('');
-    $('aovivo').innerHTML = r.paginas.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}${ver(p.path)}</small></td><td class="n">${nf(p.n)}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">Ninguém no site agora.</td></tr>';
+    $('aovivo').innerHTML = r.paginas.map(p => `<tr><td>${esc(nomePag(p))}<small>${esc(p.path)}${ver(p.path)}</small></td><td class="n">${nf(p.n)}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">Ninguém no site agora.</td></tr>';
     barras($('vivoOrigens'), r.origens.map(o => ({ k: rotulo(o.k), v: o.v })));
     barras($('vivoAparelhos'), r.aparelhos.map(o => ({ k: o.k === 'Mobile' ? 'Celular' : 'Computador', v: o.v })));
     $('feed').innerHTML = r.feed.map(f => `<li><span class="muted">${ha(f.seg)} •</span> ${esc(acao(f))}${f.kind === 'busca' ? '' : ver(f.path)}</li>`).join('') || '<li class="muted">Nada nos últimos 30 minutos.</li>';
@@ -983,15 +985,15 @@ function mostrar() {
   $('k2').textContent = nf(d.visitors);
   $('k3').textContent = d.avg_ms == null ? '–' : `${Math.floor(seg / 60)}m ${seg % 60}s`;
   $('k4').textContent = d.bounce == null ? '–' : nf(d.bounce) + '%';
-  $('paginas').innerHTML = d.pages.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}${ver(p.path)}</small></td><td class="n">${nf(p.v)}</td><td class="n">${nf((100 * p.v / d.pageviews).toFixed(1))}%</td><td class="n">${nf(p.w)}</td><td class="n">${nf((100 * p.w / p.v).toFixed(1))}%</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Sem dados ainda.</td></tr>';
+  $('paginas').innerHTML = d.pages.map(p => `<tr><td>${esc(nomePag(p))}<small>${esc(p.path)}${ver(p.path)}</small></td><td class="n">${nf(p.v)}</td><td class="n">${nf((100 * p.v / d.pageviews).toFixed(1))}%</td><td class="n">${nf(p.w)}</td><td class="n">${nf((100 * p.w / p.v).toFixed(1))}%</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Sem dados ainda.</td></tr>';
   $('diario').innerHTML = `<table><tr><th>Dia</th><th class="n">Visualizações</th></tr>${d.daily.map(p => `<tr><td>${dia(p.d)}</td><td class="n">${nf(p.v)}</td></tr>`).join('')}</table>`;
   $('k5').textContent = nf(d.clicks);
   comparar('c1', d.pageviews, 'pageviews'); comparar('c2', d.visitors, 'visitors'); comparar('c3', d.avg_ms, 'avg_ms');
   comparar('c4', d.bounce, 'bounce'); comparar('c5', d.clicks, 'clicks');
   if (!vivoOk) $('online').textContent = nf(d.online);
-  $('zap').innerHTML = d.zap.map(p => `<tr><td>${esc(p.title || p.path)}<small>${esc(p.path)}${ver(p.path)}</small><b>${esc(rotulo(p.source))}</b></td><td class="n">${nf(p.w)}</td><td class="n">${nf(p.o)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
+  $('zap').innerHTML = d.zap.map(p => `<tr><td>${esc(nomePag(p))}<small>${esc(p.path)}${ver(p.path)}</small><b>${esc(rotulo(p.source))}</b></td><td class="n">${nf(p.w)}</td><td class="n">${nf(p.o)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
   barras($('zapOrigem'), d.zap_origem.map(o => ({ k: rotulo(o.k), v: o.v })));
-  $('ultimos').innerHTML = d.ultimos.map(u => `<tr><td>${esc(u.quando)}</td><td>${esc(u.title || u.path)}<small>${esc(u.path)}${ver(u.path)}</small><b>${esc(rotulo(u.source))}</b></td><td>${u.kind === 'whatsapp' ? 'WhatsApp' : 'Orçamento'}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
+  $('ultimos').innerHTML = d.ultimos.map(u => `<tr><td>${esc(u.quando)}</td><td>${esc(nomePag(u))}<small>${esc(u.path)}${ver(u.path)}</small><b>${esc(rotulo(u.source))}</b></td><td>${u.kind === 'whatsapp' ? 'WhatsApp' : 'Orçamento'}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum clique no período.</td></tr>';
   const mh = Math.max(...d.hours);
   $('horas').innerHTML = d.hours.map((v, h) => `<div title="${h}h: ${nf(v)}"><i style="height:${mh ? 100 * v / mh : 0}%"></i></div>`).join('');
   $('pico').textContent = mh ? `Pico: ${d.hours.indexOf(mh)}h, com ${nf(mh)} visualizações. Passe o mouse nas barras para ver cada hora.` : 'Sem dados ainda.';

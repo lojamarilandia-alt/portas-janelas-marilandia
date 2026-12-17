@@ -129,7 +129,7 @@
     if (host === location.hostname) host = '';
     var termoAnuncio = q.get('utm_term'), visita = id;
     enviar('track', {
-      p_view: id, p_path: path, p_title: document.title, p_referrer: host,
+      p_view: id, p_path: path, p_title: /^\/(index\.html)?$/.test(path) ? 'Página inicial' : document.title, p_referrer: host,
       p_utm: q.get('utm_source') || '',
       p_medium: q.get('utm_medium') || '',
       p_campaign: q.get('utm_campaign') || '',
