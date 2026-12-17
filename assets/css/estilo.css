@@ -299,3 +299,18 @@ details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;fon
 .hb-card h3{margin:0;font-size:1.02rem;font-weight:800;line-height:1.35;color:#18181b}
 .hb-card p{margin:0;font-size:.85rem;line-height:1.55;color:#52525b}
 .hb-ler{margin-top:auto}
+
+/* bloco da região na home */
+.rc-card{margin-bottom:1.5rem;padding:2rem 1.25rem;background:#f0fdf4;border:1px solid #dcfce7;border-radius:1.25rem;box-shadow:0 4px 18px rgba(15,23,42,.06)}
+@media(min-width:768px){.rc-card{padding:2.5rem}}
+.rc-selo{display:inline-block;margin:0 0 .9rem;padding:.4rem .9rem;background:#fff;border:1px solid #bbf7d0;border-radius:999px;font-size:.78rem;font-weight:700;color:#166534}
+.rc-intro{margin:.6rem 0 0;max-width:48rem;font-size:.9rem;line-height:1.6;color:#3f3f46}
+.rc-grade{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:900px){.rc-grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rc-bloco{display:flex;gap:.8rem;min-width:0;padding:1.1rem;background:#fff;border-radius:.9rem;border:1px solid #e7f5ec}
+.rc-bloco>span{font-size:1.5rem;line-height:1.2}
+.rc-bloco h3{margin:0 0 .25rem;font-size:.95rem;font-weight:800;color:#18181b}
+.rc-bloco p{margin:0;font-size:.84rem;line-height:1.55;color:#52525b}
+.rc-botao{display:inline-block;padding:.85rem 1.4rem;border-radius:.7rem;background:#15803d;color:#fff;font-weight:800;font-size:.92rem;text-align:center}
+.rc-botao:hover{background:#166534}
+@media(max-width:640px){.rc-botao{display:block}}
