@@ -278,7 +278,8 @@ input[type=file]{max-width:100%}
     </section>
     <section class="card">
       <h2>Resumo geral</h2>
-      <p class="muted" id="audData">Carregando…</p>
+      <p><span class="muted" id="audData">Carregando…</span> <button type="button" id="audRefazer">Refazer varredura agora</button></p>
+      <div id="audProg" hidden><progress id="audBarra" max="1" value="0" style="width:100%"></progress><p class="muted" id="audProgTxt" aria-live="polite"></p></div>
       <div class="audKpis">
         <div><b id="audNota">–</b>Nota do site (0 a 100)</div>
         <div class="v"><b id="audCrit">–</b>Erros críticos</div>
@@ -502,6 +503,9 @@ const AUD = {
   h1: ['a', 'Página sem título principal (h1)', 'O Google e o cliente não veem o assunto principal.', 'Adicione um <h1> com o assunto da página.'],
   duplicado: ['a', 'Títulos repetidos', 'Páginas com o mesmo título competem entre si no Google.', 'Escreva um <title> diferente para cada página.'],
   viewport: ['a', 'Página sem ajuste para celular', 'A página aparece minúscula no celular.', 'Adicione <meta name="viewport" content="width=device-width, initial-scale=1">.'],
+  status: ['v', 'Página do sitemap que não abre', 'O visitante e o Google recebem um erro neste endereço.', 'Recrie a página ou tire o endereço do sitemap.xml.'],
+  noindex: ['v', 'Página do sitemap bloqueada com noindex', 'O Google é instruído a não mostrar esta página.', 'Remova o noindex da meta robots, ou tire a página do sitemap.xml.'],
+  canonical: ['a', 'Página sem endereço canônico', 'O Google pode escolher outro endereço como o principal.', 'Adicione <link rel="canonical"> no <head>.'],
   venda: ['z', 'Visitadas e sem clique no WhatsApp', 'Muita gente vê a página e ninguém chama no WhatsApp.', 'Melhore a oferta e as fotos e destaque o botão de orçamento no topo.']
 };
 let audDados, audPrompts = [];
@@ -513,8 +517,13 @@ function audGrupos(cor, itens) {
   }).join('')}</ul></details>`).join('') || '<p class="muted">Nada encontrado. 🎉</p>';
 }
 async function auditoria() {
-  try { audDados = audDados || await (await fetch('auditoria.json', { cache: 'no-cache' })).json(); }
-  catch (e) { $('audData').textContent = 'Não foi possível carregar a auditoria.'; return; }
+  if (!audDados) {
+    let salva = null;
+    try { salva = JSON.parse(localStorage.getItem('aud-viva')); } catch (e) {}
+    try { audDados = await (await fetch('auditoria.json', { cache: 'no-cache' })).json(); } catch (e) {}
+    if (salva?.itens && (!audDados || salva.data >= audDados.data)) audDados = salva;
+    if (!audDados) { $('audData').textContent = 'Não foi possível carregar a auditoria.'; return; }
+  }
   const { itens, paginas, data } = audDados, total = paginas.length;
   const com = cor => new Set(itens.filter(i => (AUD[i.tipo][0] === 's' ? 'v' : AUD[i.tipo][0]) === cor).map(i => i.pagina));
   const v = com('v'), a = com('a'), qtd = cor => itens.filter(i => (AUD[i.tipo][0] === 's' ? 'v' : AUD[i.tipo][0]) === cor).length;
@@ -522,7 +531,9 @@ async function auditoria() {
   $('audCrit').textContent = nf(qtd('v'));
   $('audMelh').textContent = nf(qtd('a'));
   $('audSaud').textContent = `${nf(total - new Set([...v, ...a]).size)} de ${nf(total)}`;
-  $('audData').textContent = `Varredura das páginas feita em ${data.split('-').reverse().join('/')}. Depois de mudar o site, peça uma nova varredura.`;
+  const [dia, hora] = data.split(' ');
+  $('audData').textContent = `Varredura das páginas feita em ${dia.split('-').reverse().join('/')}${hora ? ' às ' + hora : ''}.` + (audDados.vivo
+    ? ` Feita pelo navegador e salva só neste aparelho. Erros de JavaScript, links quebrados e imagens pesadas não são testados aqui: valem os da varredura completa de ${audDados.completa.split('-').reverse().join('/')}.` : ' Depois de mudar o site, refaça a varredura.');
   audPrompts = [];
   $('audS').innerHTML = audGrupos('s', itens);
   $('audV').innerHTML = audGrupos('v', itens);
@@ -655,6 +666,89 @@ async function visibilidade() {
   }));
   $('visRes').innerHTML = partes.join('');
 }
+
+// varredura pelo navegador: lê o sitemap e o HTML publicado, sem executar os scripts das páginas
+const AUD_COMPLETA = ['js', 'link', 'pesada']; // só o scripts/auditoria.cjs testa
+function audPagina(caminho, html) {
+  const d = new DOMParser().parseFromString(html, 'text/html'), itens = [];
+  const add = (tipo, detalhe = '') => itens.push({ tipo, pagina: caminho, detalhe });
+  const meta = n => d.querySelector(`meta[name="${n}"]`)?.content?.trim() || '';
+  let contato = false, semAlt = 0;
+  const numeros = new Set(), ruins = new Set();
+  d.querySelectorAll('a').forEach(a => {
+    const h = a.getAttribute('href') || '', zap = a.classList.contains('zap');
+    if (!h) { if (zap) contato = true; return; } // o loja.js preenche o link destes botões
+    if (!zap && !/^(tel:|whatsapp:)|wa\.me|whatsapp\.com/i.test(h)) return;
+    let u; try { u = new URL(h, location.origin + caminho); } catch (e) { ruins.add(h); return; }
+    if (u.protocol === 'tel:') {
+      let n = u.pathname.replace(/\D/g, ''); if (n.length <= 11) n = '55' + n.replace(/^0/, '');
+      if (n === '5531972592933' || n === '553125261508') contato = true; else numeros.add(h);
+    } else if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(u.hostname)) {
+      const n = u.hostname === 'wa.me' ? u.pathname.slice(1) : u.searchParams.get('phone') || '';
+      if (!n && u.searchParams.has('text')) return; // botão de compartilhar
+      if (n === '5531972592933') contato = true; else numeros.add(h.split('?text=')[0]);
+    } else ruins.add(h);
+  });
+  numeros.forEach(x => add('numero', x));
+  ruins.forEach(x => add('contatoRuim', x));
+  if (!contato) add('semContato');
+  const title = d.querySelector('title')?.textContent.trim() || '';
+  if (!title) add('title');
+  if (!meta('description')) add('description');
+  if (![...d.querySelectorAll('h1')].some(h => h.textContent.trim())) add('h1');
+  if (!meta('viewport')) add('viewport');
+  if (!d.querySelector('link[rel=canonical]')?.getAttribute('href')) add('canonical');
+  if (/noindex/i.test(meta('robots'))) add('noindex');
+  if (!d.querySelector('script[src*="rastreador.js"]')) add('rastreador');
+  if (/^\/produtos\/./.test(caminho) && !d.querySelector('#ppZap[href*="wa.me/"]')) add('zap');
+  d.querySelectorAll('img').forEach(i => { if (!i.hasAttribute('alt')) semAlt++; });
+  if (semAlt) add('alt', `${semAlt} imagem(ns)`);
+  return { itens, title };
+}
+async function audVarrer() {
+  const botao = $('audRefazer');
+  botao.disabled = true; $('audProg').hidden = false; $('audBarra').value = 0; $('audProgTxt').textContent = 'Lendo o sitemap…';
+  const baixar = u => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
+  try {
+    const mapa = await baixar('/sitemap.xml');
+    if (!mapa.ok) throw new Error('sitemap.xml não abriu');
+    const paginas = [...new Set([...new DOMParser().parseFromString(await mapa.text(), 'text/xml').querySelectorAll('url > loc')]
+      .map(l => new URL(l.textContent.trim()).pathname))];
+    if (!paginas.length) throw new Error('sitemap.xml sem páginas');
+    const itens = [], titulos = new Map(), falhas = [];
+    let feitas = 0;
+    for (let i = 0; i < paginas.length; i += 8) {
+      await Promise.all(paginas.slice(i, i + 8).map(async caminho => {
+        try {
+          const r = await baixar(caminho);
+          if (r.status !== 200) itens.push({ tipo: 'status', pagina: caminho, detalhe: `erro ${r.status}` });
+          else {
+            const x = audPagina(caminho, await r.text());
+            itens.push(...x.itens);
+            if (x.title) titulos.set(x.title, [...(titulos.get(x.title) || []), caminho]);
+          }
+        } catch (e) { falhas.push(caminho); }
+        $('audBarra').value = ++feitas / paginas.length;
+        $('audProgTxt').textContent = `Analisando página ${feitas} de ${paginas.length}…`;
+      }));
+    }
+    // falha de conexão não vira erro do site, mas também não conta como página saudável
+    if (falhas.length) throw new Error(`${falhas.length} página(s) não responderam. Confira a internet e tente de novo`);
+    titulos.forEach((l, t) => { if (l.length > 1) l.forEach(f => itens.push({ tipo: 'duplicado', pagina: f, detalhe: `"${t}" também em ${l.filter(o => o !== f).join(', ')}` })); });
+    let base = audDados;
+    try { base = await (await baixar('/painel/auditoria.json')).json(); } catch (e) {}
+    const limpo = p => p.replace(/index\.html$/, '');
+    itens.push(...(base?.itens || []).filter(i => AUD_COMPLETA.includes(i.tipo)).map(i => ({ ...i, pagina: limpo(i.pagina) })));
+    itens.sort((a, b) => a.tipo.localeCompare(b.tipo) || a.pagina.localeCompare(b.pagina));
+    audDados = { data: new Date().toLocaleString('sv', { timeZone: 'America/Sao_Paulo' }).slice(0, 16), vivo: true,
+      completa: base?.completa || base?.data || '', paginas, itens };
+    try { localStorage.setItem('aud-viva', JSON.stringify(audDados)); } catch (e) {}
+    await auditoria();
+    $('audProgTxt').textContent = `Varredura concluída: ${paginas.length} páginas analisadas.`;
+  } catch (e) { $('audProgTxt').textContent = `Não deu para concluir: ${e.message}. O resultado anterior foi mantido.`; }
+  botao.disabled = false;
+}
+$('audRefazer').onclick = audVarrer;
 
 // redes sociais
 const REDES = [['Instagram', '#2a78d6'], ['Facebook', '#eb6834'], ['YouTube', '#1baf7a'], ['TikTok', '#eda100']];
