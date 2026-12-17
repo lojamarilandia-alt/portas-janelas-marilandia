@@ -19,7 +19,7 @@
 
   var CONFIG = {
     params: ['local', 'bairro', 'cidade'],   // ordem de prioridade na URL
-    storageKey: 'geo_local_v1',
+    storageKey: 'geo_local_v2',
     timeoutMs: 2000,                          // orçamento total das consultas por IP
     maxLen: 40,
     fadeMs: 180
@@ -49,8 +49,16 @@
   var SERVED = {};
   ['belo horizonte','contagem','betim','nova lima','ibirite','ribeirao das neves','santa luzia','sabara',
    'vespasiano','lagoa santa','sete lagoas','sarzedo','mario campos','igarape','brumadinho','esmeraldas',
-   'pedro leopoldo','caete','raposos','rio acima','sao jose da lapa','juatuba','mateus leme'
+   'pedro leopoldo','caete','raposos','rio acima','sao jose da lapa','juatuba','mateus leme',
+   'baldim','capim branco','confins','florestal','itaguara','itatiaiucu','jaboticatubas','matozinhos',
+   'nova uniao','rio manso','sao joaquim de bicas','taquaracu de minas'
   ].forEach(function (k) { SERVED[k] = 1; });
+
+  // Cidades reconhecidas que recebem por transportadora (sem a promessa de entrega rápida)
+  var ENVIO = {};
+  ['uberlandia','uberaba','juiz de fora','montes claros','governador valadares','ipatinga','divinopolis',
+   'itauna','para de minas'
+  ].forEach(function (k) { ENVIO[k] = 1; SERVED[k] = 1; });
 
   var SMALL = { 'de': 1, 'da': 1, 'do': 1, 'das': 1, 'dos': 1, 'e': 1 };
 
@@ -86,6 +94,7 @@
   var CIDADES_ENTREGA = ['Belo Horizonte', 'Contagem', 'Betim', 'Ibirité', 'Sarzedo'];
   function entregaFrase(place) {
     var key = normalizeKey(place);
+    if (ENVIO[key]) return 'Envio por transportadora para ' + place;
     var outras = CIDADES_ENTREGA.filter(function (c) { return normalizeKey(c) !== key; });
     var lista = outras.length > 1 ? outras.slice(0, -1).join(', ') + ' e ' + outras[outras.length - 1] : outras.join('');
     return 'Entrega rápida ' + withPreposition(place) + ' e região (' + lista + ')';
@@ -173,7 +182,11 @@
       else if (kind === 'entrega') setText(nodes[i], entregaFrase(place), instant);
       else if (kind === 'preposicao') setText(nodes[i], getPreposition(place), instant);
     }
-    if (doc.documentElement) doc.documentElement.setAttribute('data-geo-local', place);
+    if (doc.documentElement) {
+      // definido antes de data-geo-local: quem observa a cidade já lê o tipo de entrega certo
+      doc.documentElement.setAttribute('data-geo-envio', ENVIO[normalizeKey(place)] ? '1' : '0');
+      doc.documentElement.setAttribute('data-geo-local', place);
+    }
   }
 
   // Brasil fora de MG: só a frase do título muda; o resto fica com o texto padrão

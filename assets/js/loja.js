@@ -29,4 +29,4 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-video],[da
 
 ;new MutationObserver(()=>document.querySelectorAll(".pp-entrega .dq-cidade").forEach(e=>e.textContent=entregaTxt())).observe(document.documentElement,{attributes:!0,attributeFilter:["data-geo-local"]});document.querySelectorAll(".pp-entrega .dq-cidade").forEach(e=>e.textContent=entregaTxt());
 
-function entregaTxt(){const c=document.documentElement.getAttribute("data-geo-local");return"Entrega rápida "+(c&&c!=="brasil"&&c!=="Belo Horizonte"?c:"BH")}
+function entregaTxt(){const c=document.documentElement.getAttribute("data-geo-local");if(document.documentElement.getAttribute("data-geo-envio")==="1")return"Envio para "+c;return"Entrega rápida "+(c&&c!=="brasil"&&c!=="Belo Horizonte"?c:"BH")}

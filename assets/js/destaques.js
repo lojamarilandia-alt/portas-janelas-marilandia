@@ -30,9 +30,10 @@
   /* cidade detectada pelo geo.js (só as atendidas); sem ela, o selo continua "BH" */
   function destino() {
     const c = document.documentElement.getAttribute("data-geo-local");
-    return c && c !== "brasil" ? esc(c === "Belo Horizonte" ? "BH" : c) : "BH";
+    if (document.documentElement.getAttribute("data-geo-envio") === "1") return "Envio para " + esc(c);
+    return "Entrega rápida " + (c && c !== "brasil" ? esc(c === "Belo Horizonte" ? "BH" : c) : "BH");
   }
-  new MutationObserver(() => document.querySelectorAll(".dq-cidade").forEach(e => { e.innerHTML = "Entrega rápida " + destino(); }))
+  new MutationObserver(() => document.querySelectorAll(".dq-cidade").forEach(e => { e.innerHTML = destino(); }))
     .observe(document.documentElement, { attributes: true, attributeFilter: ["data-geo-local"] });
 
   function cartao(id) {
@@ -41,7 +42,7 @@
     const preco = Math.min(...p.v.map(v => v.p)), varia = p.v.some(v => v.p !== preco), [rotulo, lista] = medidas(p);
     return `<article class="dq-card cursor-pointer" data-abrir="${p.f}">
       <div class="dq-foto"><a href="${p.url}" data-modal="${p.f}" tabindex="-1"><img src="${p.k}" srcset="${p.k.replace(/-card\.webp$/, "-card-400.webp")} 400w, ${p.k} 720w" sizes="(min-width:1024px) 18vw, (min-width:768px) 30vw, 46vw" alt="${esc(p.t)}" width="720" height="720" loading="lazy" decoding="async"></a></div>
-      <span class="dq-entrega"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg><b class="dq-cidade">Entrega rápida ${destino()}</b></span>
+      <span class="dq-entrega"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg><b class="dq-cidade">${destino()}</b></span>
       <h3><a href="${p.url}" data-modal="${p.f}">${esc(p.t)}</a></h3>
       <p class="dq-med"><b>${rotulo}:</b> ${esc(lista)}</p>
       <div class="dq-base"><p class="dq-apartir">${varia ? "A partir de" : "Preço"}</p><p class="dq-preco">${reais(preco)}</p>
