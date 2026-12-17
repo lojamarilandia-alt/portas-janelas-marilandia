@@ -267,3 +267,19 @@ table.w-full th[scope=row]{font-weight:400;text-align:left}
  .ft-abrir,.ft-fechar,.ft-ver,.ft-fundo,.ft-fundo.ft-aberta{display:none}
  .ft-lateral,.ft-lateral.ft-aberta{display:block;position:static;width:auto;overflow:visible;background:transparent;padding:0;z-index:auto}
 }
+
+/* páginas de cidades atendidas */
+.rg-vitrine{margin:1.5rem 0}
+.cm-regioes{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:768px){.cm-regioes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details.cm-reg{margin:0;padding:.9rem 1rem;background:#fff;border:1px solid #e4e4e7;border-radius:.9rem}
+details.cm-reg summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.5rem;list-style:none}
+details.cm-reg summary::-webkit-details-marker{display:none}
+details.cm-reg summary::after{content:"+";font-size:1.3rem;font-weight:800;color:#15803d}
+details.cm-reg[open] summary::after{content:"−"}
+details.cm-reg summary h3{margin:0;font-size:1rem}
+details.cm-reg .cm-lista{list-style:none;margin:.75rem 0 0;padding:0;max-height:22rem;overflow-y:auto}
+details.cm-reg .cm-lista li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0;padding:.45rem 0;border-top:1px solid #f4f4f5}
+details.cm-reg .cm-lista li[hidden]{display:none}
+details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;font-size:.72rem;line-height:1.25;text-align:center}
+.rg-topo{min-width:0}
