@@ -178,7 +178,7 @@
     resumo = el('a', { 'class': 'av-resumo', href: '#av-avaliacoes' });
     resumo.hidden = ligado;
     if (!ligado) resumo.append(estrelas(0), el('span', { text: 'Seja o primeiro a avaliar' }));
-    h1.insertAdjacentElement('afterend', resumo);
+    (document.querySelector('main .pp-nota') || h1).insertAdjacentElement('afterend', resumo);
     avs = secao('av-avaliacoes', 'Avaliações de Clientes', 'Já comprou este produto? Conte como foi.', 'avaliacao',
       { campo: 'Seu comentário', botao: 'Enviar avaliação', recebido: 'Recebemos sua avaliação, obrigado!' });
     qa = secao('av-perguntas', 'Perguntas e Respostas', 'Tire sua dúvida sobre este produto e veja o que outros já perguntaram.', 'pergunta',

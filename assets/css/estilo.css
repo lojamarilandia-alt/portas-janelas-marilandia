@@ -142,3 +142,22 @@ table.w-full th[scope=row]{font-weight:400;text-align:left}
 .pp-ficha table{width:100%}
 .pp-ficha tr:nth-child(even){background:#f4f4f5}
 .pp-ficha th,.pp-ficha td,.pp-ficha .pp-spec th,.pp-ficha .pp-spec td{padding:.9rem 1rem}
+
+/* primeira dobra mais limpa */
+.pill[data-pk][aria-pressed=true],#modal .pill[aria-pressed=true],.pp-gal .pill[aria-pressed=true]{border:2px solid #15803d;background:#f0fdf4;color:#18181b}
+.pp-gal:not(:has(>div+p+div)){grid-template-columns:minmax(0,1fr)}
+.pp-gal:not(:has(>div+p+div))>*{grid-column:1}
+.pp-qtd{display:flex;align-items:center;margin-top:1rem}
+.pp-qtd span{margin-right:.75rem;font-size:.75rem;font-weight:700;text-transform:uppercase}
+.pp-qtd button,.pp-qtd input{width:2.5rem;height:2.5rem;border:1px solid #d4d4d8;background:#fff;text-align:center;font-weight:800}
+.pp-qtd button{cursor:pointer}
+.pp-qtd button:first-of-type{border-radius:.6rem 0 0 .6rem}
+.pp-qtd button:last-of-type{border-radius:0 .6rem .6rem 0}
+.pp-qtd input{border-width:1px 0}
+.pp-acoes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.75rem}
+.pp-acoes>*{margin:0;min-width:0;text-align:center;white-space:normal;line-height:1.25}
+.pp-acoes .pp-duvida{border:2px solid #15803d;background:#fff;color:#15803d}
+.pp-acoes .pp-duvida:hover{background:#f0fdf4}
+.pp-info{margin-top:1rem;border:1px solid #e2e8f0;border-radius:.75rem;background:#f8fafc;padding:.85rem;font-size:.75rem;line-height:1.55}
+.pp-info p{margin-bottom:.25rem}
+.pp-info .aviso-obra{display:block;margin-top:.6rem;border-top:1px solid #e2e8f0;padding-top:.6rem}
