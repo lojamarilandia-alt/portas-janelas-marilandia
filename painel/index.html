@@ -273,14 +273,8 @@ input[type=file]{max-width:100%}
     </section>
     <section class="card" id="psiLocal">
       <h2>Visibilidade Local e IA</h2>
-      <p class="muted">Verificações rápidas de portasejanelasmarilandia.com.br. Cada link abre em outra aba.</p>
-      <ul>
-        <li><a href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fportasejanelasmarilandia.com.br%2F" target="_blank" rel="noopener">Teste de resultados avançados (Rich Results) do Google</a></li>
-        <li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fportasejanelasmarilandia.com.br%2F&amp;form_factor=mobile" target="_blank" rel="noopener">Teste no celular (PageSpeed)</a> <small class="muted">o antigo Mobile-Friendly Test foi desativado pelo Google</small></li>
-        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Portas%20e%20Janelas%20Maril%C3%A2ndia%20Belo%20Horizonte" target="_blank" rel="noopener">A loja no Google Maps</a></li>
-        <li><a href="https://www.google.com/search?q=site%3Aportasejanelasmarilandia.com.br" target="_blank" rel="noopener">Páginas do site que aparecem no Google</a></li>
-        <li><a href="/llms.txt" target="_blank">Resumo do site para assistentes de IA (llms.txt)</a></li>
-      </ul>
+      <p class="muted">Lido agora, direto dos arquivos publicados do site.</p>
+      <div id="visRes" aria-live="polite">Carregando…</div>
     </section>
     <section class="card">
       <h2>Resumo geral</h2>
@@ -484,7 +478,7 @@ document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
   scrollTo(0, 0);
   grafico();
   tempoReal();
-  if (aba === 'auditoria') { auditoria(); psiPaginas(); }
+  if (aba === 'auditoria') { auditoria(); visibilidade(); psiPaginas(); if (!$('psiRes').innerHTML) $('psiBtn').click(); }
   if (aba === 'redes') redesSociais();
   if (aba === 'funil') funilVendas();
   if (aba === 'avaliacoes' && !DEMO && !$('moderacao').src) $('moderacao').src = '/admin-duvidas/';
@@ -610,6 +604,57 @@ $('psiBtn').onclick = async () => {
     ? psiHtml(tipos[i][1], x.value) : `<h3>${tipos[i][1]}</h3><p>${esc(x.reason.name === 'TimeoutError' ? 'O Google demorou demais. Tente de novo.' : x.reason.message)}</p>`).join('');
   b.disabled = false;
 };
+
+// Visibilidade: lê a página inicial, o llms.txt e o sitemap.xml publicados
+async function visTexto(caminho) {
+  const r = await fetch(caminho, { cache: 'no-store' });
+  if (!r.ok) throw new Error(`erro ${r.status}`);
+  return r.text();
+}
+function visSchema(html) {
+  const tipos = {}, dados = { telefone: new Set(), endereco: new Set(), nota: new Set() };
+  let invalidos = 0;
+  const andar = o => {
+    if (Array.isArray(o)) return o.forEach(andar);
+    if (!o || typeof o !== 'object') return;
+    [].concat(o['@type'] || []).forEach(t => tipos[t] = (tipos[t] || 0) + 1);
+    if (o.telephone) dados.telefone.add(String(o.telephone));
+    if (o.streetAddress) dados.endereco.add([o.streetAddress, o.addressLocality, o.addressRegion, o.postalCode].filter(Boolean).join(', '));
+    if (o.ratingValue) dados.nota.add(`${o.ratingValue} (${o.reviewCount || o.ratingCount || '?'} avaliações)`);
+    Object.values(o).forEach(andar);
+  };
+  new DOMParser().parseFromString(html, 'text/html').querySelectorAll('script[type="application/ld+json"]').forEach(x => {
+    try { andar(JSON.parse(x.textContent)); } catch (e) { invalidos++; }
+  });
+  const nomes = Object.keys(tipos);
+  const linha = (t, v) => `<li>${t}: <b>${v.size ? esc([...v].join(' · ')) : 'não encontrado'}</b></li>`;
+  return `<div class="audKpis"><div class="${nomes.length ? 'g' : 'v'}"><b>${nomes.length}</b>tipos de Schema na página inicial</div></div>
+    <p>${nomes.map(t => `${esc(t)} (${tipos[t]})`).join(', ') || 'Nenhum JSON-LD encontrado.'}</p>
+    <ul>${linha('Endereço', dados.endereco)}${linha('Telefone', dados.telefone)}${linha('Nota (AggregateRating)', dados.nota)}</ul>
+    ${invalidos ? `<p><b>${invalidos} bloco(s) JSON-LD com erro de escrita.</b></p>` : ''}
+    <p class="muted">Ter o Schema não garante que o Google mostre o resultado avançado.</p>`;
+}
+function visLlms(txt) {
+  const linhas = txt.split('\n').map(l => l.trim()).filter(Boolean);
+  const titulos = linhas.filter(l => l.startsWith('#')).map(l => l.replace(/^#+\s*/, ''));
+  return `<div class="audKpis"><div class="g"><b>Ativo</b>arquivo llms.txt</div><div><b>${(new Blob([txt]).size / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} KB</b>tamanho</div><div><b>${nf(linhas.length)}</b>linhas com conteúdo</div></div>
+    <details><summary>Seções e primeiras linhas</summary><ul>${titulos.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p>${linhas.slice(0, 12).map(esc).join('<br>')}</p></details>
+    <p class="muted">O arquivo estar no ar não prova que o ChatGPT ou o Gemini o leiam.</p>`;
+}
+function visSitemap(xml) {
+  const d = new DOMParser().parseFromString(xml, 'text/xml');
+  if (d.querySelector('parsererror')) throw new Error('arquivo com erro de escrita');
+  const n = d.querySelectorAll('url > loc').length;
+  return `<div class="audKpis"><div class="${n ? 'g' : 'v'}"><b>${nf(n)}</b>páginas no sitemap.xml</div></div><p class="muted">São as páginas enviadas ao Google. Quantas ele realmente indexou aparece no Search Console.</p>`;
+}
+async function visibilidade() {
+  const fontes = [['Schema (resultados avançados)', '/', visSchema], ['IA: llms.txt', '/llms.txt', visLlms], ['Sitemap', '/sitemap.xml', visSitemap]];
+  const partes = await Promise.all(fontes.map(async ([t, caminho, fn]) => {
+    try { return `<h3>${t}</h3>${fn(await visTexto(caminho))}`; }
+    catch (e) { return `<h3>${t}</h3><p>Inativo ou não foi possível ler ${caminho} (${esc(e.message)}).</p>`; }
+  }));
+  $('visRes').innerHTML = partes.join('');
+}
 
 // redes sociais
 const REDES = [['Instagram', '#2a78d6'], ['Facebook', '#eb6834'], ['YouTube', '#1baf7a'], ['TikTok', '#eda100']];
