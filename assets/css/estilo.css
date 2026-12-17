@@ -363,3 +363,12 @@ details.cm-reg .cm-lista .bx-btn{flex:none;max-width:60%;padding:.4rem .7rem;fon
 .bn-med{margin:0;font-size:.72rem;line-height:1.4;color:#64748b}
 .bn{font-size:.75rem;min-height:4.05em}
 .bn{-webkit-line-clamp:6}
+.df{margin:.45rem 0 0;color:#15803d;font-size:.72rem;font-weight:700;line-height:1.35}
+
+/* Cards: preço e botão sempre alinhados na base */
+.dq-card,article:has(>.df),article:has(>.bn){display:flex;flex-direction:column}
+.dq-card>.dq-base,article:has(>.bn)>.mt-auto{margin-top:auto;padding-top:.75rem}
+article:has(>.bn) .btn{min-height:3.6rem}
+.hub-c .df{margin:0 10px .5rem}
+.hub-c .bn{margin:0 10px .2rem}
+.hub-c>span{margin-top:auto}

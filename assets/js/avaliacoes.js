@@ -13,7 +13,7 @@
   var ligado = api.pronto;
   var pagina = idProduto ? 'produto:' + idProduto : 'blog:' + idBlog;
   var h1 = document.querySelector('main h1');
-  var alvo = document.querySelector('main article');
+  var alvo = document.querySelector('main article:not(:has(.bn))'); /* cards de produto não recebem a caixa de avaliações */
   if (!h1 || !alvo) return;
   var local = h1.querySelector('.pp-local');
   var titulo = (local ? h1.textContent.replace(local.textContent, '') : h1.textContent).replace(/\s+/g, ' ').trim().slice(0, 200);
