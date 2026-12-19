@@ -7,7 +7,7 @@
   if (window.top !== window.self) { document.body.textContent = 'Abra o painel direto no navegador.'; return; }
 
   // Troque para true quando a Etapa 4 (geração automática do site) estiver no ar.
-  var AUTOMACAO_LIGADA = false;
+  var AUTOMACAO_LIGADA = true;
 
   var BANCO = window.MRL_BANCO || {};
   var CHAVE_SESSAO = 'mrl_painel';
@@ -146,7 +146,7 @@
     $('conteudo').innerHTML = h;
   }
   function etqStatus(s) {
-    var m = { pendente: ['am', 'Na fila'], publicando: ['am', 'Publicando'], no_ar: ['ok', 'No ar'], erro: ['no', 'Erro'] }[s] || ['', s];
+    var m = { pendente: ['am', 'Na fila'], publicando: ['am', 'Publicando'], no_ar: ['ok', 'No ar'], erro: ['no', 'Erro'], substituida: ['', 'Substituída'] }[s] || ['', s];
     return '<span class="etq ' + m[0] + '">' + m[1] + '</span>';
   }
 
@@ -486,7 +486,7 @@
   async function telaPublicacoes() {
     var L = await rest('publicacoes?select=id,criado_em,observacao,status,detalhe&order=id.desc&limit=50');
     $('conteudo').innerHTML = '<div class="cab"><h1>Publicações</h1></div>' +
-      (AUTOMACAO_LIGADA ? '' : '<div class="aviso-caixa">A atualização automática do site ainda não está ligada (Etapa 4). Por enquanto cada publicação fica registrada aqui como "Na fila", mas o site não muda.</div>') +
+      (AUTOMACAO_LIGADA ? '<div class="aviso-caixa">Nesta fase, ao publicar, só <b>preços e promoções</b> dos produtos já existentes vão para o site. Textos, fotos, estoque, produtos novos, banners e dados da loja ficam salvos aqui e entram numa próxima fase. O que não foi ao ar aparece nos detalhes de cada publicação.</div>' : '<div class="aviso-caixa">A atualização automática do site ainda não está ligada (Etapa 4). Por enquanto cada publicação fica registrada aqui como "Na fila", mas o site não muda.</div>') +
       '<div class="cartao"><table><thead><tr><th>#</th><th>Quando</th><th>Situação</th><th>Observação</th></tr></thead><tbody>' +
       (L.map(function (b) { return '<tr><td>' + b.id + '</td><td>' + dataBR(b.criado_em) + '</td><td>' + etqStatus(b.status) + '</td><td>' + esc(b.observacao) + (b.detalhe ? '<br><span class="mudo">' + esc(b.detalhe) + '</span>' : '') + '</td></tr>'; }).join('') || '<tr><td colspan="4" class="mudo">Nenhuma publicação ainda.</td></tr>') + '</tbody></table></div>';
   }
@@ -497,7 +497,7 @@
     var pend = await rpc('ha_mudancas_pendentes');
     var h = '<h2>Publicar no site</h2>';
     if (!pend) h += '<p class="aviso-caixa">Não há alterações novas desde a última publicação. Você pode publicar de novo mesmo assim.</p>';
-    h += '<p>' + at.length + ' produtos ativos irão para o site, ' + (P.length - at.length) + ' ficam de fora.</p>';
+    h += '<p>Ao publicar, <b>os preços e as promoções</b> dos produtos que já estão no site são atualizados. O restante (textos, fotos, estoque, produtos novos ou removidos, banners e dados da loja) fica salvo aqui e entra numa próxima fase.</p>';
     if (semFoto.length || semVar.length) h += '<div class="aviso-caixa"><b>Não dá para publicar ainda:</b><br>' + semFoto.slice(0, 5).map(function (p) { return esc(p.titulo) + ' (sem foto)'; }).concat(semVar.slice(0, 5).map(function (p) { return esc(p.titulo) + ' (sem preço)'; })).join('<br>') + '</div>';
     h += '<label>Observação (opcional) <small>ex.: "reajuste de preços de dezembro"</small><input id="pObs" maxlength="300"></label>';
     h += '<div class="acoes"><button class="btn verde" id="pOk"' + (semFoto.length || semVar.length ? ' disabled' : '') + '>Publicar agora</button><button class="btn" id="pNao">Cancelar</button></div>';
@@ -506,7 +506,7 @@
     $('pOk').onclick = async function () {
       $('pOk').disabled = true; $('pOk').textContent = 'Publicando…';
       try { var id = await rpc('publicar', { p_observacao: $('pObs').value.trim() }); fechar(); mexeu();
-        toast(AUTOMACAO_LIGADA ? 'Publicação #' + id + ' enviada. O site atualiza em 1 a 2 minutos.' : 'Publicação #' + id + ' registrada. A atualização automática do site será ligada na Etapa 4.');
+        toast(AUTOMACAO_LIGADA ? 'Publicação #' + id + ' enviada. Preços e promoções entram no site em alguns minutos; veja o andamento em Publicações.' : 'Publicação #' + id + ' registrada. A atualização automática do site será ligada na Etapa 4.');
         if (location.hash.indexOf('publicacoes') >= 0) rota(); }
       catch (e) { toast(e.message, true); $('pOk').disabled = false; $('pOk').textContent = 'Publicar agora'; }
     };

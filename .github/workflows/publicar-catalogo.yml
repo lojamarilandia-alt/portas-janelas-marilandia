@@ -1,0 +1,50 @@
+name: Publicar catalogo (precos e promocoes)
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [publicar]
+  schedule:
+    - cron: '*/10 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-catalogo
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      CHAVE_PUBLICACAO: ${{ secrets.CHAVE_PUBLICACAO }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gera as alteracoes
+        id: gera
+        run: |
+          python3 scripts/publicar_catalogo.py --saida /tmp/saida.json
+          if [ -f /tmp/saida.json ]; then echo "tem=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Publica no site
+        if: steps.gera.outputs.tem == '1'
+        run: |
+          if git diff --quiet; then
+            python3 scripts/publicar_catalogo.py --saida /tmp/saida.json --finalizar no_ar
+            exit 0
+          fi
+          git config user.name "Painel Marilandia"
+          git config user.email "painel@portasejanelasmarilandia.com.br"
+          git add -A
+          git commit -m "Painel: publica precos e promocoes"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          python3 scripts/publicar_catalogo.py --saida /tmp/saida.json --finalizar no_ar --commit "$(git rev-parse --short HEAD)"
+
+      - name: Marca erro se falhar
+        if: failure() && steps.gera.outputs.tem == '1'
+        run: python3 scripts/publicar_catalogo.py --saida /tmp/saida.json --finalizar erro
