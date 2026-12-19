@@ -1,0 +1,106 @@
+/* Layout das páginas regionais (Ibirité, Mário Campos, Betim, Contagem).
+   Estilo clean/bento inspirado no UI Kit Paperpillar. Tudo escopado em body.reg. */
+body.reg{--rg-ink:#111113;--rg-ice:#f4f5f6;--rg-line:#d9dbde;--rg-r:24px;--rg-r2:20px;background:var(--rg-ice);color:var(--rg-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+
+/* Botões pílula */
+body.reg .rg-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;padding:.85rem 1.6rem;font-weight:700;font-size:.95rem;line-height:1;border:1.5px solid var(--rg-ink);transition:background .15s,color .15s,transform .15s;text-align:center}
+body.reg .rg-btn:hover{transform:translateY(-1px)}
+body.reg .rg-btn-dark{background:var(--rg-ink);color:#fff}
+body.reg .rg-btn-dark:hover{background:#2b2b2f}
+body.reg .rg-btn-light{background:#fff;color:var(--rg-ink)}
+body.reg .rg-btn-light:hover{background:var(--rg-ink);color:#fff}
+
+/* A. Barra superior discreta (região ativa) */
+body.reg .rg-topo{background:var(--rg-ink);color:#fff}
+body.reg .rg-topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding-block:.5rem;font-size:.75rem}
+body.reg .rg-regiao{display:inline-flex;align-items:center;gap:.4rem;border:1px solid rgba(255,255,255,.35);border-radius:9999px;padding:.2rem .75rem;font-weight:700}
+body.reg .rg-regiao i{width:.45rem;height:.45rem;border-radius:50%;background:#FFD100;display:inline-block}
+body.reg .rg-topo a:hover{color:#FFD100}
+
+/* Cabeçalho limpo */
+body.reg header.sticky{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:none;border-bottom:1px solid var(--rg-line)}
+body.reg header #busca{border:1.5px solid var(--rg-line);background:var(--rg-ice);max-width:560px;margin-inline:auto;border-radius:9999px}
+body.reg header #busca:focus-within{border-color:var(--rg-ink)}
+body.reg header #busca button{background:var(--rg-ink);color:#fff;border-radius:9999px;margin:3px}
+body.reg header #deptos{background:var(--rg-ink);border-radius:9999px;margin-block:.4rem;padding:.5rem 1rem}
+body.reg header .border-t{border-color:var(--rg-line)}
+
+/* Trilha */
+body.reg .rg-trilha{max-width:1280px;margin:0 auto;padding:1rem 1rem 0;font-size:.75rem;color:#6b6e75}
+
+/* Seções */
+body.reg .rg-sec{max-width:1280px;margin:0 auto;padding:1rem}
+body.reg .rg-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6b6e75}
+body.reg .rg-titulo{font-size:clamp(1.75rem,4vw,3rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:.5rem 0 0}
+
+/* B. Hero – bento assimétrico */
+body.reg .rg-hero{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:900px){body.reg .rg-hero{grid-template-columns:1.7fr 1fr;grid-template-rows:1fr 1fr;min-height:520px}body.reg .rg-big{grid-row:1/3}}
+body.reg .rg-big{position:relative;overflow:hidden;border-radius:var(--rg-r);background:#e9ebee;padding:clamp(1.5rem,4vw,3rem);display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;isolation:isolate}
+body.reg .rg-big>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+body.reg .rg-big::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(244,245,246,.97) 0%,rgba(244,245,246,.88) 45%,rgba(244,245,246,.1) 100%)}
+@media(max-width:899px){body.reg .rg-big::before{background:linear-gradient(0deg,rgba(244,245,246,.97) 0%,rgba(244,245,246,.85) 55%,rgba(244,245,246,.15) 100%)}}
+body.reg .rg-big h1{font-size:clamp(1.6rem,3.4vw,2.75rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;max-width:22ch;margin:.5rem 0 .75rem}
+body.reg .rg-big p{max-width:46ch;font-size:.95rem;color:#3b3d42}
+body.reg .rg-big .rg-sel{font-size:.78rem;font-weight:700;margin-top:.5rem}
+body.reg .rg-big .rg-btn{margin-top:1.25rem;align-self:flex-start}
+body.reg .rg-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:var(--rg-r);background:#fff;border:1px solid var(--rg-line);min-height:240px;padding:1.25rem;transition:box-shadow .2s,transform .2s}
+body.reg .rg-card:hover{box-shadow:0 12px 32px rgba(0,0,0,.1);transform:translateY(-2px)}
+body.reg .rg-card img{position:absolute;inset:0 0 auto 0;width:100%;height:68%;object-fit:contain;padding:1rem}
+body.reg .rg-card b{position:relative;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+body.reg .rg-card small{position:relative;color:#6b6e75;font-size:.8rem}
+body.reg .rg-seta{position:absolute;right:1rem;bottom:1rem;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--rg-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+
+/* C. Destaques / inspirações locais */
+body.reg .rg-insp{display:grid;gap:1.5rem;align-items:stretch}
+@media(min-width:900px){body.reg .rg-insp{grid-template-columns:1fr 2fr}}
+body.reg .rg-insp-txt{display:flex;flex-direction:column;justify-content:center;gap:.75rem;padding:.5rem 0}
+body.reg .rg-insp-txt p.d{color:#4a4d53;max-width:38ch}
+body.reg .rg-insp-txt .rg-btn{align-self:flex-start;margin-top:.5rem}
+body.reg .rg-insp-cards{display:grid;gap:1rem}
+@media(min-width:640px){body.reg .rg-insp-cards{grid-template-columns:1fr 1fr}}
+body.reg .rg-foto{position:relative;display:block;overflow:hidden;border-radius:var(--rg-r);min-height:300px;color:#fff;isolation:isolate}
+body.reg .rg-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+body.reg .rg-foto:hover img{transform:scale(1.04)}
+body.reg .rg-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 38%,rgba(0,0,0,0) 75%)}
+body.reg .rg-foto .t{position:absolute;left:1.25rem;right:4.5rem;bottom:1.25rem}
+body.reg .rg-foto .t b{display:block;font-size:1.3rem;font-weight:800;line-height:1.15}
+body.reg .rg-foto .t span{font-size:.85rem;opacity:.9}
+body.reg .rg-foto .rg-seta{background:#fff;color:var(--rg-ink)}
+
+/* D. Vitrine / catálogo regional */
+body.reg .rg-vitrine-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+body.reg .rg-vitrine-topo h2{font-size:clamp(1.5rem,3vw,2.25rem);font-weight:800;letter-spacing:-.02em;margin:0}
+body.reg .rg-filtros{display:flex;flex-wrap:wrap;gap:.5rem}
+body.reg .rg-filtros button{cursor:pointer;border-radius:9999px;border:1.5px solid var(--rg-ink);background:#fff;color:var(--rg-ink);padding:.5rem 1.1rem;font-size:.85rem;font-weight:700}
+body.reg .rg-filtros button[aria-pressed=true]{background:var(--rg-ink);color:#fff}
+body.reg .rg-grade{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:768px){body.reg .rg-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.reg .rg-grade>article{border:1px solid var(--rg-line)!important;border-radius:var(--rg-r2)!important;background:#fff;padding:.75rem!important}
+body.reg .rg-grade>article:hover{border-color:var(--rg-ink)!important;box-shadow:0 12px 32px rgba(0,0,0,.08)}
+body.reg .rg-grade>article[hidden]{display:none}
+body.reg .rg-grade>article img{border-radius:calc(var(--rg-r2) - 6px)!important}
+body.reg .rg-grade>article .btn{border-radius:9999px!important}
+body.reg .rg-grade>article .btn.border-grafite{border:1.5px solid var(--rg-ink)!important;background:#fff;color:var(--rg-ink)}
+body.reg .rg-grade>article .bg-acao{background:var(--rg-ink)!important}
+body.reg .rg-selo{position:absolute;top:.5rem;right:.5rem;z-index:2;display:inline-flex;align-items:center;gap:.3rem;border-radius:9999px;background:#fff;color:var(--rg-ink);border:1px solid var(--rg-line);padding:.25rem .6rem;font-size:.7rem;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+/* Categorias – cantos arredondados, mesmo estilo */
+body.reg .cat-card{border:1px solid var(--rg-line);border-radius:var(--rg-r2);box-shadow:none}
+body.reg .cat-card:hover,body.reg .cat-card:focus-visible{border-color:var(--rg-ink)}
+body.reg .cat-card span{background:#fff;color:var(--rg-ink);font-size:.85rem;border-top:1px solid var(--rg-line)}
+
+/* Cotação e FAQ */
+body.reg section[aria-labelledby=cotacaoT]{border:1px solid var(--rg-line);border-radius:var(--rg-r);background:#fff}
+body.reg section[aria-labelledby=cotacaoT] select,body.reg section[aria-labelledby=cotacaoT] input{border-radius:9999px;padding-inline:1rem}
+body.reg section[aria-labelledby=cotacaoT] .btn{border-radius:9999px;background:var(--rg-ink)}
+body.reg .gv-faq details{border-radius:var(--rg-r2)}
+
+/* Mobile: coluna única */
+@media(max-width:767px){
+  body.reg .rg-sec{padding:.75rem}
+  body.reg .rg-big{min-height:380px}
+  body.reg .rg-card{min-height:200px}
+  body.reg .rg-foto{min-height:240px}
+  body.reg .rg-topo .wrap>p{display:none}
+}
