@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Importar catálogo | Admin</title><link rel="stylesheet" href="admin.css?v=1"></head>
+<body><main style="max-width:720px;margin:30px auto;padding:0 16px;display:grid;gap:14px">
+<h1>Importar catálogo atual para o painel</h1>
+<div class="cartao sec"><p>Lê os 130 produtos que hoje estão no site (<code>assets/js/dados.js</code>) e grava no banco como rascunho. As fotos continuam nos arquivos do site. <b>Não altera o site.</b> Pode repetir: produtos que já existem no banco são pulados.</p>
+<p id="estado" class="mudo">Verificando login…</p>
+<div class="acoes"><button class="btn azul" id="ir" disabled>Importar agora</button><a class="btn" href="index.html#/produtos">Ir para o painel</a></div>
+<progress id="barra" value="0" max="1" style="width:100%" hidden></progress><pre id="log" style="white-space:pre-wrap;font-size:12px;max-height:260px;overflow:auto"></pre></div></main>
+<script src="/assets/js/avaliacoes-config.js"></script><script src="/assets/js/dados.js"></script>
+<script>
+(function(){'use strict';
+var B=window.MRL_BANCO,$=function(i){return document.getElementById(i)},s=null;
+try{s=JSON.parse(sessionStorage.getItem('mrl_painel'))}catch(e){}
+function log(t){$('log').textContent+=t+'\n';$('log').scrollTop=1e9}
+async function api(p,o){o=o||{};var r=await fetch(B.url+p,{method:o.m||'GET',headers:Object.assign({apikey:B.chave,Authorization:'Bearer '+s.token,'Content-Type':'application/json'},o.h||{}),body:o.b===undefined?undefined:JSON.stringify(o.b)});
+  var t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){j={message:t}}
+  if(!r.ok)throw new Error((j&&(j.message||j.msg))||('Erro '+r.status));return j}
+function slug(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+if(!s||!s.token||Date.now()>s.ate){$('estado').innerHTML='Você não está logado (ou a sessão expirou). Abra <a href="index.html">/admin/</a>, entre e volte a esta página.';return}
+api('/rest/v1/lojistas?select=user_id').then(function(r){if(!r.length)throw new Error('Sem permissão de lojista.');return api('/rest/v1/produtos?select=codigo&limit=1')})
+ .then(function(){$('estado').textContent='Pronto: '+P.length+' produtos encontrados no site.';$('ir').disabled=false})
+ .catch(function(e){$('estado').innerHTML='<span class="erro">'+String(e.message).replace(/</g,'&lt;')+'</span> Se disser que a tabela não existe, rode antes os arquivos SQL no Supabase (admin-1-schema.sql e admin-3-funcoes.sql).'});
+$('ir').onclick=async function(){
+  $('ir').disabled=true;$('barra').hidden=false;$('barra').max=P.length;var feitos=0,pulados=0,erros=0;
+  try{
+    var cats=await api('/rest/v1/categorias?select=id,nome'),map={};cats.forEach(function(c){map[c.nome]=c.id});
+    var nomes=[];P.forEach(function(p){if(nomes.indexOf(p.c)<0)nomes.push(p.c)});
+    for(var i=0;i<nomes.length;i++){if(!map[nomes[i]]){var n=await api('/rest/v1/categorias?select=id,nome',{m:'POST',b:{nome:nomes[i],slug:slug(nomes[i]),ordem:i},h:{Prefer:'return=representation'}});map[nomes[i]]=n[0].id;log('Categoria criada: '+nomes[i])}}
+    var ex=await api('/rest/v1/produtos?select=codigo&limit=1000'),tem={};ex.forEach(function(x){tem[x.codigo]=1});
+    var lanc=CONFIG.lancamentos||[];
+    for(var k=0;k<P.length;k++){var p=P[k];
+      if(tem[p.f]){pulados++}else{
+        try{await api('/rest/v1/rpc/salvar_produto',{m:'POST',b:{p:{codigo:p.f,slug:p.h,titulo:p.t,categoria_id:map[p.c],marca:p.b||'',resumo:(p.r||'').slice(0,400),materiais:p.m||[],descricao:p.d||{},lancamento:lanc.indexOf(p.f)>=0,ativo:true,foto_card:p.k||null,ordem:k,
+          variacoes:p.v.map(function(v){return{sku:v.s,nome:v.n,atributos:v.a,preco:v.p,preco_de:(v.o&&v.o>v.p)?v.o:null,em_estoque:true}}),
+          fotos:p.i.map(function(f,j){return{origem:'repo',caminho:f,legenda:(p.l&&p.l[j])||''}})}}});feitos++}
+        catch(e){erros++;log('ERRO em '+p.f+' ('+p.t+'): '+e.message)}}
+      $('barra').value=k+1;$('estado').textContent='Processando '+(k+1)+' de '+P.length+'…'}
+    var cf=await api('/rest/v1/configuracoes?id=eq.1&select=*');
+    if(cf[0]&&!cf[0].whatsapp){await api('/rest/v1/configuracoes?id=eq.1',{m:'PATCH',b:{whatsapp:CONFIG.whatsapp||'',telefone:'(31) 2526-1508',parcelas:CONFIG.parcelas||0,selo_hero:CONFIG.seloHero||'',titulo_vitrine:CONFIG.tituloVitrine||'',
+      endereco:{rua:'R. Júlio Mesquita, 193',bairro:'Tirol',cidade:'Belo Horizonte',uf:'MG',cep:'30692-460'},
+      horarios:[{dias:'Segunda a sexta',abre:'08:00',fecha:'18:00'},{dias:'Sábado',abre:'08:00',fecha:'13:00'}],redes:{instagram:'https://www.instagram.com/portasejanelasmarilandia/'}}});log('Configurações da loja importadas.')}
+    var bn=await api('/rest/v1/banners?select=id&limit=1');
+    if(!bn.length){await api('/rest/v1/banners',{m:'POST',b:{titulo:'Portas e Janelas em Belo Horizonte e Grande BH: Design, Segurança e Qualidade',subtitulo:'Atendimento presencial no Tirol (Barreiro - BH) e entregas rápidas em toda a Grande BH.',botao_texto:'Ver oferta',link:'produtos/porta-laminada-preta/',origem:'repo',ordem:0}});log('Banner inicial importado.')}
+    $('estado').innerHTML='<b>Concluído:</b> '+feitos+' importados, '+pulados+' já existiam, '+erros+' com erro. <a href="index.html#/produtos">Abrir o painel</a>'
+  }catch(e){$('estado').innerHTML='<span class="erro">'+String(e.message).replace(/</g,'&lt;')+'</span>';$('ir').disabled=false}
+}})();
+</script></body></html>
