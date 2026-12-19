@@ -1,4 +1,4 @@
-/* Páginas regionais: filtros em pílula da vitrine por categoria de produto. */
+/* Páginas regionais: vitrine com 4 cards e filtros em pílula por categoria. */
 (function () {
   var grade = document.getElementById('rgGrade');
   if (!grade) return;
@@ -19,8 +19,23 @@
     c.setAttribute('data-cat', categoria(h ? h.textContent : ''));
   });
 
+  function escolher(chave) {
+    if (chave !== 'todos') {
+      return cards.filter(function (c) { return c.getAttribute('data-cat') === chave; }).slice(0, 4);
+    }
+    var lista = [];
+    ['madeira', 'pivotantes', 'janelas', 'kits'].forEach(function (k) {
+      var c = cards.filter(function (x) { return x.getAttribute('data-cat') === k; })[0];
+      if (c) lista.push(c);
+    });
+    cards.forEach(function (c) { if (lista.length < 4 && lista.indexOf(c) < 0) lista.push(c); });
+    return lista.slice(0, 4);
+  }
+
   function filtrar(chave) {
-    cards.forEach(function (c) { c.hidden = chave !== 'todos' && c.getAttribute('data-cat') !== chave; });
+    var mostrar = escolher(chave);
+    cards.forEach(function (c) { c.hidden = mostrar.indexOf(c) < 0; });
+    /* mantém a ordem do catálogo dentro dos 4 exibidos */
     botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filtro === chave)); });
   }
 
@@ -30,4 +45,6 @@
     b.disabled = !tem;
     b.addEventListener('click', function () { filtrar(k); });
   });
+
+  filtrar('todos');
 })();

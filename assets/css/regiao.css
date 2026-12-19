@@ -213,3 +213,38 @@ body.reg .rg-wide .bl-fig{margin:0;background:#F4F4F2;border-radius:20px;padding
 body.reg .rg-wide .bl-fig img{width:100%;height:180px;object-fit:contain;mix-blend-mode:multiply;border-radius:14px}
 body.reg .rg-wide figcaption{padding:.6rem .35rem .25rem;font-size:.82rem;line-height:1.45;color:#4a4d53}
 body.reg .rg-mais-1{grid-template-columns:1fr!important}body.reg .rg-mais-1 .rg-arts{grid-template-columns:1fr}@media(min-width:900px){body.reg .rg-mais-1 .rg-arts{grid-template-columns:1fr 1fr}}
+
+/* ===== Revisão: 4 blocos inferiores limpos ===== */
+body.reg svg{max-width:none}
+body.reg .rg-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){body.reg .rg-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.reg .rg-grade>article{border-radius:20px!important;background:#F4F4F2}
+
+/* Cotação: barra horizontal */
+body.reg .rg-cot{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 2rem;border-radius:20px;padding:1.5rem clamp(1.25rem,3vw,2.25rem)}
+body.reg .rg-cot-t{flex:1 1 240px}
+body.reg .rg-cot-t h2{font-size:1.25rem;font-weight:800;margin:0 0 .25rem;color:#fff;letter-spacing:-.01em}
+body.reg .rg-cot-t p{font-size:.85rem;color:#d4d4d8;margin:0}
+body.reg .rg-cot form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem;flex:2 1 520px;margin:0}
+body.reg .rg-cot form>label{flex:1 1 150px;min-width:0}
+body.reg .rg-cot form .btn{flex:0 0 auto;width:auto;white-space:nowrap}
+@media(max-width:640px){body.reg .rg-cot form .btn{width:100%}}
+
+/* Entrega + loja */
+body.reg .rg-info{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:768px){body.reg .rg-info{grid-template-columns:1fr 1fr}}
+body.reg .rg-infocard{background:#fafafa;border:1px solid var(--rg-line);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem}
+body.reg .rg-ch{display:flex;align-items:center;gap:.75rem}
+body.reg .rg-ch h2{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;margin:0}
+body.reg .rg-ico{width:2.5rem;height:2.5rem;border-radius:50%;background:#fff;border:1px solid var(--rg-line);display:flex;align-items:center;justify-content:center;flex:none}
+body.reg .rg-linhas{display:grid;gap:.7rem;margin:0;padding:0;list-style:none}
+body.reg .rg-linhas li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;line-height:1.3;color:#3b3d42}
+body.reg .rg-linhas a{text-decoration:underline}
+body.reg .rg-infocard .rg-btn{align-self:flex-start;margin-top:auto}
+
+/* FAQ em caixas */
+body.reg .rg-faq{display:grid;gap:1.5rem}
+@media(min-width:900px){body.reg .rg-faq{grid-template-columns:1fr 1.6fr;align-items:start}}
+body.reg .rg-q{border:1px solid var(--rg-line);border-radius:20px;background:#fff;margin-bottom:.75rem;padding:0 1.25rem}
+body.reg .rg-q summary{padding:1.05rem 0;font-size:.98rem}
+body.reg .rg-q p{padding:0 0 1.1rem}
