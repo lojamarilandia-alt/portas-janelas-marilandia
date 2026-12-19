@@ -343,6 +343,23 @@ def main():
             resumo.append(f'{n_sku} preço(s) de {len(precos)} produto(s) atualizado(s) em {len(alterados)} arquivo(s).')
         else:
             resumo.append('Nenhuma mudança de preço ou promoção para publicar.')
+        # loja: WhatsApp, endereço e horários
+        try:
+            import publicar_loja
+            cfg = snap.get('configuracoes') or {}
+            base = publicar_loja.ler_base(RAIZ)
+            novo_cfg = publicar_loja.mesclar_base(base, cfg)
+            if novo_cfg != base:
+                al, av2, so = publicar_loja.aplicar_loja(RAIZ, base, cfg, dry=a.dry_run)
+                avisos += av2 + so
+                if al:
+                    resumo.append(f'Dados da loja (WhatsApp, endereço, horários) atualizados em {len(al)} arquivo(s).')
+                    alterados = sorted(set(alterados) | set(al))
+                if not a.dry_run:
+                    publicar_loja.gravar_base(RAIZ, novo_cfg)
+                    if 'dados/loja_publicada.json' not in alterados: alterados.append('dados/loja_publicada.json')
+        except FileNotFoundError:
+            avisos.append('Dados da loja: arquivo de base ausente, não publicado.')
         texto = ' '.join(resumo)
         if avisos:
             texto += '\nNÃO publicado nesta fase (continua como estava no site):\n- ' + '\n- '.join(avisos[:40]) + ('\n- ...' if len(avisos) > 40 else '')

@@ -1,0 +1,5 @@
+{
+ "whatsapp": "5531972592933",
+ "endereco": {"rua": "R. Júlio Mesquita, 193", "bairro": "Tirol", "cidade": "Belo Horizonte", "uf": "MG", "cep": "30692-460"},
+ "horarios": [{"dias": "Segunda a sexta", "abre": "08:00", "fecha": "18:00"}, {"dias": "Sábado", "abre": "08:00", "fecha": "13:00"}]
+}

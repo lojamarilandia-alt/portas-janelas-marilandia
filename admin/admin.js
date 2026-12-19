@@ -486,7 +486,7 @@
   async function telaPublicacoes() {
     var L = await rest('publicacoes?select=id,criado_em,observacao,status,detalhe&order=id.desc&limit=50');
     $('conteudo').innerHTML = '<div class="cab"><h1>Publicações</h1></div>' +
-      (AUTOMACAO_LIGADA ? '<div class="aviso-caixa">Nesta fase, ao publicar, só <b>preços e promoções</b> dos produtos já existentes vão para o site. Textos, fotos, estoque, produtos novos, banners e dados da loja ficam salvos aqui e entram numa próxima fase. O que não foi ao ar aparece nos detalhes de cada publicação.</div>' : '<div class="aviso-caixa">A atualização automática do site ainda não está ligada (Etapa 4). Por enquanto cada publicação fica registrada aqui como "Na fila", mas o site não muda.</div>') +
+      (AUTOMACAO_LIGADA ? '<div class="aviso-caixa">Nesta fase, ao publicar, vão para o site os <b>preços e promoções</b> dos produtos existentes e o <b>WhatsApp, endereço e horários</b> da loja. Textos, fotos, estoque, produtos novos e banners ficam salvos aqui e entram nas próximas fases. O que não foi ao ar aparece nos detalhes de cada publicação.</div>' : '<div class="aviso-caixa">A atualização automática do site ainda não está ligada (Etapa 4). Por enquanto cada publicação fica registrada aqui como "Na fila", mas o site não muda.</div>') +
       '<div class="cartao"><table><thead><tr><th>#</th><th>Quando</th><th>Situação</th><th>Observação</th></tr></thead><tbody>' +
       (L.map(function (b) { return '<tr><td>' + b.id + '</td><td>' + dataBR(b.criado_em) + '</td><td>' + etqStatus(b.status) + '</td><td>' + esc(b.observacao) + (b.detalhe ? '<br><span class="mudo">' + esc(b.detalhe) + '</span>' : '') + '</td></tr>'; }).join('') || '<tr><td colspan="4" class="mudo">Nenhuma publicação ainda.</td></tr>') + '</tbody></table></div>';
   }
@@ -497,7 +497,7 @@
     var pend = await rpc('ha_mudancas_pendentes');
     var h = '<h2>Publicar no site</h2>';
     if (!pend) h += '<p class="aviso-caixa">Não há alterações novas desde a última publicação. Você pode publicar de novo mesmo assim.</p>';
-    h += '<p>Ao publicar, <b>os preços e as promoções</b> dos produtos que já estão no site são atualizados. O restante (textos, fotos, estoque, produtos novos ou removidos, banners e dados da loja) fica salvo aqui e entra numa próxima fase.</p>';
+    h += '<p>Ao publicar, vão para o site os <b>preços e promoções</b> dos produtos existentes e o <b>WhatsApp, endereço e horários</b> da loja. O restante (textos, fotos, estoque, produtos novos ou removidos e banners) fica salvo aqui e entra nas próximas fases.</p>';
     if (semFoto.length || semVar.length) h += '<div class="aviso-caixa"><b>Não dá para publicar ainda:</b><br>' + semFoto.slice(0, 5).map(function (p) { return esc(p.titulo) + ' (sem foto)'; }).concat(semVar.slice(0, 5).map(function (p) { return esc(p.titulo) + ' (sem preço)'; })).join('<br>') + '</div>';
     h += '<label>Observação (opcional) <small>ex.: "reajuste de preços de dezembro"</small><input id="pObs" maxlength="300"></label>';
     h += '<div class="acoes"><button class="btn verde" id="pOk"' + (semFoto.length || semVar.length ? ' disabled' : '') + '>Publicar agora</button><button class="btn" id="pNao">Cancelar</button></div>';
