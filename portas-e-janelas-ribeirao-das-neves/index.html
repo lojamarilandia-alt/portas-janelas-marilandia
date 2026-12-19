@@ -32,50 +32,45 @@
 <body class="reg" data-produto="guia"><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-56PCB876" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
-<!-- A. BARRA SUPERIOR: região ativa -->
+<!-- A. TOPBAR minimalista -->
 <div class="rg-topo"><div class="wrap">
-  <span class="rg-regiao"><i></i>Atendendo Ribeirão das Neves e região</span>
-  <a class="font-bold hover:text-marca" id="chamadaTopo" target="_blank" rel="noopener">🔥 Peça seu orçamento <span class="text-marca underline">agora no WhatsApp</span> →</a>
-  <p>Atendimento Especializado via WhatsApp • <b class="text-marca">Qualidade Comprovada</b> • Envio Seguro</p>
+  <a class="rg-regiao" href="../areas-atendidas.html" aria-label="Trocar de cidade">📍 Ribeirão das Neves e região ▾</a>
+  <nav aria-label="Atalhos"><a href="../#lista-ofertas">Ofertas</a><a href="../#lista-kits">Kits Prontos</a><a id="chamadaTopo" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div></div>
 
-<!-- CABEÇALHO FIXO -->
-<header class="sticky top-0 z-30 bg-white shadow-sm">
-  <div class="wrap flex flex-wrap items-center gap-x-5 gap-y-2 py-3">
-    <a href="../#inicio" class="logo"><img src="../assets/img/logo.svg" alt="Portas e Janelas Marilândia" width="399" height="105" class="h-11 w-auto rounded-lg sm:h-14" decoding="async"></a>
-    <form id="busca" class="order-last flex w-full overflow-hidden rounded-full border-2 border-zinc-300 focus-within:border-marca md:order-none md:w-auto md:flex-1">
-      <input id="q" type="search" aria-label="Buscar produtos" placeholder="O que você procura para sua obra? Ex: Porta pivotante, janela com grade..." class="min-w-0 flex-1 px-5 py-2.5 text-sm outline-none">
-      <button class="cursor-pointer bg-marca px-5 hover:brightness-95" aria-label="Pesquisar"><i data-lucide="search" class="size-5"></i></button>
+<!-- CABEÇALHO ENXUTO -->
+<header class="rg-head sticky top-0 z-30">
+  <div class="wrap rg-nav">
+    <button id="deptos" class="rg-burger" aria-expanded="false" aria-controls="mega" aria-label="Menu de departamentos">☰</button>
+    <a href="../#inicio" class="logo"><img src="../assets/img/logo.svg" alt="Portas e Janelas Marilândia" width="399" height="105" decoding="async"></a>
+    <form id="busca" class="rg-busca">
+      <input id="q" type="search" aria-label="Buscar produtos" placeholder="Buscar portas, janelas, kits...">
+      <button aria-label="Pesquisar"><i data-lucide="search" class="size-5"></i></button>
     </form>
-    <div class="ml-auto flex gap-1 text-[11px] font-semibold">
-      <button class="flex cursor-pointer flex-col items-center rounded-lg p-1.5 hover:bg-claro" data-info="conta" aria-label="Conta"><i data-lucide="user"></i><span class="hidden sm:block">Conta</span></button>
-      <a class="relative flex flex-col items-center rounded-lg p-1.5 hover:bg-claro" href="../#favoritos"><i data-lucide="heart"></i><span class="rot">Favoritos</span><span id="nFav" class="absolute right-0 top-0 min-w-4 rounded-full bg-grafite px-1 text-center text-[10px] leading-4 text-white">0</span></a>
-      <button class="relative flex cursor-pointer flex-col items-center rounded-lg p-1.5 hover:bg-claro" data-carrinho><i data-lucide="shopping-cart"></i><span class="rot">Carrinho</span><span id="nCar" class="absolute right-0 top-0 min-w-4 rounded-full bg-urgente px-1 text-center text-[10px] font-bold leading-4 text-white">0</span></button>
+    <nav class="rg-links2" aria-label="Principal"><a href="../#lista-ofertas">Ofertas</a><a href="../#lancamentos" id="linkLanc">Destaques</a><a href="../blog/">Blog</a></nav>
+    <div class="rg-icons">
+      <button data-info="conta" aria-label="Conta"><i data-lucide="user"></i></button>
+      <a href="../#favoritos" aria-label="Favoritos"><i data-lucide="heart"></i><span class="rot">Favoritos</span><span id="nFav" class="min-w-4 rounded-full bg-grafite px-1 text-center text-[10px] leading-4 text-white">0</span></a>
+      <button data-carrinho aria-label="Carrinho"><i data-lucide="shopping-cart"></i><span class="rot">Carrinho</span><span id="nCar" class="min-w-4 rounded-full bg-urgente px-1 text-center text-[10px] font-bold leading-4 text-white">0</span></button>
     </div>
   </div>
-  <!-- Barra de departamentos e mega-menu -->
-  <div class="relative border-t border-zinc-200"><div class="wrap flex items-center gap-5 overflow-x-auto whitespace-nowrap text-sm font-semibold">
-    <button id="deptos" class="shrink-0 cursor-pointer bg-grafite px-4 py-2.5 font-bold text-white hover:text-marca" aria-expanded="false" aria-controls="mega">☰ Departamentos</button>
-    <a href="../#lista-ofertas" class="hover:underline">Ofertas</a><a href="../#lancamentos" class="hover:underline" id="linkLanc">Destaques</a><a href="../#lista-kits" class="hover:underline">Kits Prontos</a><a href="../#inspire" class="hover:underline">Ambientes</a><a href="../blog/" class="hover:underline">Blog</a>
-  </div>
-  <div id="mega" class="absolute inset-x-0 top-full z-40 max-h-[65vh] overflow-y-auto border-t-4 border-marca bg-white shadow-2xl" hidden></div></div>
+  <div id="mega" class="absolute inset-x-0 top-full z-40 max-h-[65vh] overflow-y-auto bg-white" hidden></div>
 </header>
 
 <main>
 <nav class="rg-trilha" aria-label="Trilha"><a class="underline" href="../">Início</a> › <a class="underline" href="../areas-atendidas.html">Áreas atendidas</a> › Ribeirão das Neves</nav>
 <div class="rg-sec">
-<!-- B. HERO: bento grid assimétrico -->
+<!-- B. HERO: bento minimalista -->
 <section class="rg-hero">
+  <h1 class="sr-h1">Portas e Janelas em Ribeirão das Neves: Madeira, Alumínio e Kits Porta Pronta</h1>
   <div class="rg-big">
-    <img src="../assets/img/ambiente-fachada.webp" alt="" width="1200" height="800" decoding="async" fetchpriority="high">
-    <span class="rg-eyebrow">Destaques de Ribeirão das Neves</span>
-    <h1>Portas e Janelas em Ribeirão das Neves: Madeira, Alumínio e Kits Porta Pronta</h1>
-    <p>Vendido e entregue pela Portas e Janelas Marilândia com envio rápido.</p>
-    <p class="rg-sel">✔ Parcelamento Facilitado • ✔ Envio Seguro • ✔ Loja Física em BH</p>
-    <a class="rg-btn rg-btn-dark" href="https://wa.me/5531972592933?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20portas%20e%20janelas%20para%20Ribeir%C3%A3o%20das%20Neves." target="_blank" rel="noopener">Pedir Orçamento para Ribeirão das Neves no WhatsApp</a>
+    <img src="../assets/img/ambiente-janela-de-aluminio-4-folhas.webp" alt="" width="1000" height="747" decoding="async" fetchpriority="high">
+    <p class="rg-t" aria-hidden="true">Ofertas em Ribeirão das Neves</p>
+    <p class="rg-sub">Portas e janelas com entrega em Ribeirão das Neves</p>
+    <a class="rg-btn rg-btn-dark" href="#vitrineCidade">Ver tudo</a>
   </div>
-  <a class="rg-card" href="../categorias/portas-de-madeira.html"><img src="../assets/img/categorias/porta-de-madeira-macica-angelim-diagonal.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><b>Portas de Madeira</b><small>Maciças, kits prontos e pivotantes</small><span class="rg-seta" aria-hidden="true">↗</span></a>
-  <a class="rg-card" href="../categorias/janelas-de-aluminio.html"><img src="../assets/img/categorias/janela-de-aluminio-central-4-folhas-com-grade.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><b>Janelas de Alumínio</b><small>Linhas para sala, quarto e cozinha</small><span class="rg-seta" aria-hidden="true">↗</span></a>
+  <a class="rg-mini" href="#vitrineCidade"><b>Mais Pedidos</b><img src="../assets/img/categorias/kit-porta-ecomadeiral-lisa-semioca-mogno.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></a>
+  <a class="rg-mini" href="../#lancamentos"><b>Novidades</b><img src="../assets/img/categorias/porta-pivotante-lambril-aluminio-preto-com-puxador-de-80-cm-com-vidro.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></a>
 </section>
 </div>
 
