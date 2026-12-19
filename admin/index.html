@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administração | Portas e Janelas Marilândia</title>
+<link rel="icon" href="../painel/icone-192.png">
+<meta name="theme-color" content="#2a78d6">
+<script>
+let t; try { t = localStorage.getItem('mrl_tema'); } catch (e) {}
+document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<div id="entrar" hidden>
+  <form id="formLogin" class="login" autocomplete="on">
+    <h1>Administração da loja</h1>
+    <p class="mudo">Portas e Janelas Marilândia</p>
+    <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+    <button class="btn azul" type="submit" id="btnEntrar">Entrar</button>
+    <p id="erroLogin" class="erro" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="topo">
+    <button id="btnMenu" class="icone menu-mobile" aria-label="Menu">☰</button>
+    <strong class="marca">Marilândia <span class="mudo">/ admin</span></strong>
+    <span id="selo" class="selo" hidden>Há alterações não publicadas</span>
+    <span class="espaco"></span>
+    <a class="btn leve" href="/" target="_blank" rel="noopener">Ver o site ↗</a>
+    <button class="btn verde" id="btnPublicar">Publicar</button>
+    <button class="btn leve" id="btnSair">Sair</button>
+  </header>
+  <div class="corpo">
+    <nav id="menu" aria-label="Seções">
+      <a href="#/" data-r="inicio"><i>⌂</i>Início</a>
+      <a href="#/produtos" data-r="produtos"><i>▦</i>Produtos</a>
+      <a href="#/categorias" data-r="categorias"><i>☰</i>Categorias</a>
+      <a href="#/loja" data-r="loja"><i>⚙</i>Loja e banners</a>
+      <a href="#/publicacoes" data-r="publicacoes"><i>⇪</i>Publicações</a>
+    </nav>
+    <main id="conteudo" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" hidden><div class="caixa" role="dialog" aria-modal="true" id="caixa"></div></div>
+
+<script src="/assets/js/avaliacoes-config.js"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
