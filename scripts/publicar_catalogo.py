@@ -93,8 +93,6 @@ def comparar(P, snap):
             np_, no_ = float(v['preco']), float(v['preco_de'] or 0)
             if abs(np_ - ov['p']) > 0.001 or abs(no_ - float(ov['o'] or 0)) > 0.001:
                 mud[sku] = (ov['p'], ov['o'], np_, no_)
-            if not v.get('em_estoque', True):
-                avisos.append(f'"{p["t"]}": {v["nome"]} marcada sem estoque: o site ainda não mostra estoque.')
             if v['nome'] != ov['n']:
                 avisos.append(f'"{p["t"]}": nome da variação {sku} mudou: ainda não vai ao site.')
         for sku in o_sku:
@@ -265,6 +263,10 @@ def verificar(P_novo, precos, trocas):
 
 
 # ---------- principal ----------
+def P_atual():
+    return carregar_dados()[1]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--snapshot'); ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--saida')
@@ -360,6 +362,14 @@ def main():
                     if 'dados/loja_publicada.json' not in alterados: alterados.append('dados/loja_publicada.json')
         except FileNotFoundError:
             avisos.append('Dados da loja: arquivo de base ausente, não publicado.')
+        # estoque
+        import publicar_estoque
+        n_e = sum(len(m) for m in publicar_estoque.mudancas(P_atual(), snap).values())
+        al_e, av_e = publicar_estoque.aplicar(RAIZ, P_atual(), snap, dry=a.dry_run)
+        avisos += av_e
+        if al_e:
+            resumo.append(f'Estoque de {n_e} variação(ões) atualizado em {len(al_e)} arquivo(s).')
+            alterados = sorted(set(alterados) | set(al_e))
         texto = ' '.join(resumo)
         if avisos:
             texto += '\nNÃO publicado nesta fase (continua como estava no site):\n- ' + '\n- '.join(avisos[:40]) + ('\n- ...' if len(avisos) > 40 else '')
