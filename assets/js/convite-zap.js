@@ -73,7 +73,7 @@
   var barra = document.createElement('div');
   barra.id = 'cz-barra';
   barra.innerHTML = '<a class="cz-zap" target="_blank" rel="noopener">💬 Tirar dúvida no WhatsApp</a>' +
-    '<button type="button" class="cz-comp" aria-label="Compartilhar esta página">⇪</button>' +
+    '<button type="button" class="cz-comp" aria-label="Compartilhar esta página"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>' +
     '<span id="cz-aviso" role="status" aria-live="polite"></span>';
   document.body.appendChild(barra);
   barra.querySelector('.cz-zap').href = link();
