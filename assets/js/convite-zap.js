@@ -34,7 +34,7 @@
     '#cz-janela{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:.5rem;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 14px rgba(0,0,0,.15)}' +
     '#cz-janela .cz-zap{flex:1;display:flex;align-items:center;justify-content:center;min-height:3rem;border-radius:.6rem;background:#15803d;color:#fff;font-weight:700;text-decoration:none}' +
     '@media(min-width:768px){#cz-barra{display:none!important}}' +
-    '@media(max-width:767px){#cz-barra{display:flex}body{padding-bottom:4.4rem}a.zap.fixed{display:none!important}}' +
+    '@media(max-width:767px){#cz-barra{display:flex}body{padding-bottom:4.4rem}}' +
     '#cz-dlg{border:0;border-radius:1rem;padding:1.25rem;max-width:min(92vw,24rem);box-shadow:0 20px 50px rgba(0,0,0,.35)}#cz-dlg::backdrop{background:rgba(0,0,0,.45)}' +
     '#cz-dlg h2{font-size:1.15rem;font-weight:800;margin:0 0 .4rem}#cz-dlg p{font-size:.9rem;margin:.3rem 0;color:#3f3f46}' +
     '#cz-dlg .cz-ok{margin-top:.8rem;width:100%}' +
@@ -69,6 +69,9 @@
   };
 
   if (!ehProduto) return; // nas outras páginas, só a janela de produto acima
+  var st2 = document.createElement('style');
+  st2.textContent = '@media(max-width:767px){a.zap.fixed{display:none!important}}';
+  document.head.appendChild(st2);
 
   var barra = document.createElement('div');
   barra.id = 'cz-barra';
