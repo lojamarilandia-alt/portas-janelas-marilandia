@@ -418,3 +418,10 @@ article:has(>.bn) .btn{min-height:3.6rem}
 /* contraste mínimo dos textos cinza em fundo claro */
 .text-zinc-500:not(footer *){color:#5f5f68}
 s.text-zinc-400:not(footer *){color:#6b6b75}
+
+/* janela de produto: miniaturas da galeria com tamanho fixo e rolagem lateral (celular) */
+#modal .pp-gal>div:last-child{display:grid;grid-auto-flow:column;grid-auto-columns:68px;grid-template-columns:none;gap:.5rem;overflow-x:auto;overflow-y:hidden;max-height:none;padding-bottom:.25rem;-webkit-overflow-scrolling:touch}
+#modal .pp-gal>div:last-child>.pill{width:68px;height:68px;padding:3px!important;overflow:hidden}
+#modal .pp-gal>div:last-child>.pill img{width:100%;height:100%;object-fit:cover;border-radius:.4rem}
+#modal .pp-gal>div:first-child .zoom img{max-height:70vh}
+@media(min-width:768px){#modal .pp-gal>div:last-child{grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:68px;grid-template-columns:68px;overflow-x:hidden;overflow-y:auto;max-height:34rem}}
