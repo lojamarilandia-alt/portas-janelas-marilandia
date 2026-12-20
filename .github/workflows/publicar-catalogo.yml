@@ -31,6 +31,14 @@ jobs:
           python3 scripts/publicar_catalogo.py --saida /tmp/saida.json
           if [ -f /tmp/saida.json ]; then echo "tem=1" >> "$GITHUB_OUTPUT"; fi
 
+      # Refaz as seções detalhadas do llms.txt com os preços novos. Se falhar, não impede a publicação dos preços.
+      - name: Atualiza o llms.txt
+        if: steps.gera.outputs.tem == '1'
+        continue-on-error: true
+        run: |
+          pip install -q beautifulsoup4
+          python3 scripts/gerar_llms.py
+
       - name: Publica no site
         if: steps.gera.outputs.tem == '1'
         run: |
