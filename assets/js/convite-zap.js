@@ -35,20 +35,28 @@
     '#cz-janela .cz-zap{flex:1;display:flex;align-items:center;justify-content:center;min-height:3rem;border-radius:.6rem;background:#15803d;color:#fff;font-weight:700;text-decoration:none}' +
     '@media(min-width:768px){#cz-barra{display:none!important}}' +
     '@media(max-width:767px){#cz-barra{display:flex}body{padding-bottom:4.4rem}}' +
-    '#cz-dlg{border:0;border-radius:1rem;padding:1.25rem;max-width:min(92vw,24rem);box-shadow:0 20px 50px rgba(0,0,0,.35)}#cz-dlg::backdrop{background:rgba(0,0,0,.45)}' +
-    '#cz-dlg h2{font-size:1.15rem;font-weight:800;margin:0 0 .4rem}#cz-dlg p{font-size:.9rem;margin:.3rem 0;color:#3f3f46}' +
-    '#cz-dlg .cz-ok{margin-top:.8rem;width:100%}' +
-    '#cz-dlg .cz-fecha{display:block;width:100%;margin-top:.5rem;background:none;border:0;color:#52525b;font-size:.85rem;text-decoration:underline;cursor:pointer;padding:.4rem}';
+    '#cz-dlg{border:0;border-radius:1.25rem;padding:1.5rem 1.25rem 1rem;width:min(88vw,22rem);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}#cz-dlg::backdrop{background:rgba(0,0,0,.5)}' +
+    '#cz-dlg .cz-ic{font-size:2.5rem;line-height:1}' +
+    '#cz-dlg h2{font-size:1.25rem;font-weight:800;margin:.5rem 0 .6rem;color:#18181b}' +
+    '#cz-dlg .cz-passos{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem}' +
+    '#cz-dlg .cz-passos span{background:#f4f4f5;border-radius:999px;padding:.3rem .7rem;font-size:.85rem;font-weight:700;color:#27272a}' +
+    '#cz-dlg .cz-sub{font-size:.95rem;color:#52525b;margin:.2rem 0 .6rem}' +
+    '#cz-dlg .cz-tags{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap}' +
+    '#cz-dlg .cz-tags span{font-size:.78rem;font-weight:700;color:#166534;background:#dcfce7;border-radius:999px;padding:.25rem .6rem}' +
+    '#cz-dlg .cz-ok{display:flex;align-items:center;justify-content:center;min-height:3.25rem;margin-top:1rem;width:100%;border-radius:.75rem;background:#15803d;color:#fff;font-weight:800;font-size:1.05rem;text-decoration:none}' +
+    '#cz-dlg .cz-fecha{display:block;width:100%;margin-top:.4rem;background:none;border:0;color:#71717a;font-size:.9rem;text-decoration:underline;cursor:pointer;padding:.5rem}';
   document.head.appendChild(st);
 
   function popup() {
     if (typeof HTMLDialogElement === 'undefined' || document.getElementById('cz-dlg')) return;
     var d = document.createElement('dialog');
     d.id = 'cz-dlg';
-    d.innerHTML = '<h2>Quer ajuda para escolher a medida certa?</h2>' +
-      '<p>Mande a medida do vão e uma foto pelo WhatsApp. A equipe confere e passa o orçamento, com prazo e frete.</p>' +
-      '<p><b>Pagamento:</b> cartão em até 10x ou desconto real à vista em dinheiro.</p>' +
-      '<a class="cz-ok" target="_blank" rel="noopener" href="' + link() + '">Falar no WhatsApp agora</a>' +
+    d.innerHTML = '<div class="cz-ic">📏</div>' +
+      '<h2>Qual a medida do seu vão?</h2>' +
+      '<div class="cz-passos"><span>📐 Medida</span><span>📸 Foto</span><span>✅ Orçamento</span></div>' +
+      '<p class="cz-sub">A equipe responde rápido no WhatsApp.</p>' +
+      '<div class="cz-tags"><span>💳 até 10x</span><span>💵 desconto à vista</span></div>' +
+      '<a class="cz-ok" target="_blank" rel="noopener" href="' + link() + '">Falar no WhatsApp</a>' +
       '<button type="button" class="cz-fecha">Agora não</button>';
     document.body.appendChild(d);
     d.querySelector('.cz-fecha').onclick = function () { d.close(); };
