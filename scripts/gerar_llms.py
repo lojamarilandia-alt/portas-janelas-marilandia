@@ -366,45 +366,71 @@ def secao_guias():
 
 
 # ---------------------------------------------------------------------- montagem
-GERADAS = ('## Ficha completa dos produtos', '## Instalação de portas e janelas', '## Entrega, frete, prazos e atendimento',
+GERADAS = ('## Instalação (resumo)', '## Cidades atendidas com página própria', '## Blog e guias (resumo de uma linha)', '## Ficha completa dos produtos', '## Instalação de portas e janelas', '## Entrega, frete, prazos e atendimento',
            '## Cidades com página própria', '## Blog: resumo de cada artigo', '## Guias de escolha: resumo de cada guia')
 
 
-def montar(texto_atual, max_faq=0):
-    # separa em seções "## " e descarta as geradas antes (e o marcador)
-    partes = re.split(r'(?m)^(?=## )', texto_atual)
-    mantidas = []
-    for p in partes:
-        if p.startswith(GERADAS):
+def secao_resumo():
+    """Versão curta, que vai no llms.txt: IAs que leem só o começo do arquivo já pegam o essencial."""
+    out = ['## Instalação (resumo)', '',
+           '- Montador próprio da loja, para todo o estado de Minas Gerais, com mais segurança e garantia do serviço; o cliente também pode contratar outro profissional.',
+           '- Entrega em Minas Gerais com veículo próprio da loja; para outros estados, só por transportadora (instalação por conta do cliente).',
+           '- Prazo de instalação varia e pode chegar a 7 dias. Orçamento da instalação pelo WhatsApp (31) 97259-2933.',
+           f'- Detalhes: {SITE}/instalacao/', '']
+    out += ['## Cidades atendidas com página própria', '']
+    for arq in sorted(glob.glob(os.path.join(RAIZ, 'portas-e-janelas-*', 'index.html'))):
+        rel = os.path.relpath(arq, RAIZ); slug = rel.split('/')[0]
+        s = sopa(rel)
+        out.append(f'- [{h1(s) or slug}]({SITE}/{slug}/): {corta(meta_desc(s), 150)}')
+    out += ['', '## Blog e guias (resumo de uma linha)', '']
+    for arq in sorted(glob.glob(os.path.join(RAIZ, 'blog', '*', 'index.html'))) + sorted(glob.glob(os.path.join(RAIZ, 'guias', '*.html'))) + [os.path.join(RAIZ, 'instalacao', 'index.html')]:
+        if not os.path.exists(arq):
             continue
-        mantidas.append(p.replace(MARCADOR + '\n\n', '').replace(MARCADOR + '\n', ''))
-    novas = [secao_produtos(max_faq, '\n'.join(mantidas)), secao_instalacao(), secao_entrega(), secao_cidades(), secao_blog(), secao_guias()]
-    bloco = MARCADOR + '\n\n' + '\n'.join('\n'.join(b).rstrip() + '\n' for b in novas)
-    # entra logo antes de "## Páginas úteis" (se existir) ou no fim
-    out = []
-    inserido = False
+        rel = os.path.relpath(arq, RAIZ); s = sopa(rel)
+        url = SITE + '/' + rel.replace('index.html', '')
+        out.append(f'- [{h1(s)}]({url}): {corta(meta_desc(s), 170)}')
+    out.append('')
+    return out
+
+
+def _separa(texto_atual):
+    partes = re.split(r'(?m)^(?=## )', texto_atual)
+    return [p.replace(MARCADOR + '\n\n', '').replace(MARCADOR + '\n', '') for p in partes if not p.startswith(GERADAS)]
+
+
+def _insere(mantidas, blocos):
+    bloco = MARCADOR + '\n\n' + '\n'.join('\n'.join(b).rstrip() + '\n' for b in blocos)
+    out, ok = [], False
     for p in mantidas:
-        if p.startswith('## Páginas úteis') and not inserido:
-            out.append(bloco + '\n')
-            inserido = True
+        if p.startswith('## Páginas úteis') and not ok:
+            out.append(bloco + '\n'); ok = True
         out.append(p)
-    if not inserido:
+    if not ok:
         out.append('\n' + bloco)
-    txt = ''.join(out)
-    txt = re.sub(r'\n{3,}', '\n\n', txt)
-    return txt.rstrip('\n') + '\n'
+    return re.sub(r'\n{3,}', '\n\n', ''.join(out)).rstrip('\n') + '\n'
+
+
+def montar(texto_atual, max_faq=0, completo=False):
+    mantidas = _separa(texto_atual)
+    if not completo:
+        return _insere(mantidas, [secao_resumo()])
+    base = '\n'.join(mantidas)
+    return _insere(mantidas, [secao_produtos(max_faq, base), secao_instalacao(), secao_entrega(), secao_cidades(), secao_blog(), secao_guias()])
 
 
 def main():
     atual = ler('llms.txt')
-    novo = montar(atual)
+    curto = montar(atual)
+    cheio = montar(atual, completo=True)
+    cheio = cheio.replace('# Portas e Janelas Marilândia', '# Portas e Janelas Marilândia (versão completa)', 1)
     if '--stdout' in sys.argv:
-        sys.stdout.write(novo)
+        sys.stdout.write(curto)
         return 0
-    with open(os.path.join(RAIZ, 'llms.txt'), 'w', encoding='utf-8', newline='') as f:
-        f.write(novo)
-    linhas = [l for l in novo.splitlines() if l.strip()]
-    print(f'llms.txt: {len(novo.splitlines())} linhas ({len(linhas)} com conteúdo), {len(novo.encode())/1024:.1f} KB')
+    for nome, txt in (('llms.txt', curto), ('llms-full.txt', cheio)):
+        with open(os.path.join(RAIZ, nome), 'w', encoding='utf-8', newline='') as f:
+            f.write(txt)
+        linhas = [l for l in txt.splitlines() if l.strip()]
+        print(f'{nome}: {len(txt.splitlines())} linhas ({len(linhas)} com conteúdo), {len(txt.encode())/1024:.1f} KB')
     return 0
 
 

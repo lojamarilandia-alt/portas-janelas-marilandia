@@ -28,3 +28,4 @@ Allow: /
 Sitemap: https://portasejanelasmarilandia.com.br/sitemap.xml
 
 # Guia do site para IAs (llms.txt): https://portasejanelasmarilandia.com.br/llms.txt
+# Versão completa: https://portasejanelasmarilandia.com.br/llms-full.txt
