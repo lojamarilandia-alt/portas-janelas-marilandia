@@ -223,8 +223,16 @@ input[type=file]{max-width:100%}
     <section class="card" id="autoCartao" hidden>
       <h2>Palavras-chave mais buscadas no Google</h2>
       <p class="muted" id="autoInfo"></p>
-      <div class="scroll"><table class="kw"><thead><tr><th>Termo pesquisado</th><th class="n">Cliques</th><th class="n" title="Quantas vezes o site apareceu no Google">Impressões</th><th class="n">Posição média</th></tr></thead><tbody id="auto"></tbody></table></div>
+      <p class="muted" id="autoStatus"></p>
+      <div class="scroll"><table class="kw"><thead><tr><th>Termo pesquisado</th><th class="n">Cliques</th><th class="n" title="Quantas vezes o site apareceu no Google">Impressões</th><th class="n" title="Cliques ÷ impressões">CTR</th><th class="n" title="Posição média nos resultados do Google, ponderada pelas impressões">Posição média</th></tr></thead><tbody id="auto"></tbody></table></div>
+      <p class="muted" id="autoNota"></p>
     </section>
+    <section class="card" id="opCartao" hidden>
+      <h2>Oportunidades: aparece no Google, mas poucos clicam</h2>
+      <p class="muted">Termos em que o site aparece entre a 4ª e a 20ª posição. Melhorar o título, a descrição ou o conteúdo da página indicada costuma trazer mais cliques.</p>
+      <div class="scroll"><table class="kw"><thead><tr><th>Termo pesquisado</th><th class="n">Impressões</th><th class="n">Cliques</th><th class="n">Posição média</th></tr></thead><tbody id="oport"></tbody></table></div>
+    </section>
+    <section class="card" id="autoAviso" hidden><p id="autoAvisoTxt"></p></section>
     <section class="card" id="importarCartao">
       <h2>Importar do Google Search Console</h2>
       <p>1. <a target="_blank" rel="noopener" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aportasejanelasmarilandia.com.br">Abra o relatório de Desempenho ↗</a><br>2. Clique em <b>Exportar</b> (no alto, à direita) e em <b>Baixar CSV</b>.<br>3. Escolha aqui o arquivo baixado (o ZIP inteiro ou o <b>Consultas.csv</b>).</p>
@@ -965,18 +973,48 @@ $('kwApagar').onclick = () => { try { localStorage.removeItem('mrl_gsc'); } catc
 try { desenharPalavras(JSON.parse(localStorage.getItem('mrl_gsc'))); } catch (e) { desenharPalavras(null); }
 
 // palavras-chave que o Apps Script grava no banco
+const pct = x => (Number(x || 0) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+const linhaKw = (t, extra) => `<tr><td>${esc(t.q)}${t.pagina ? `<small>${esc(String(t.pagina).replace(/^https?:\/\/[^/]+/, '') || '/')}</small>` : ''}</td>${extra(t)}</tr>`;
 async function palavrasAuto(n, meu) {
+  const aviso = txt => { $('autoAviso').hidden = !txt; $('autoAvisoTxt').textContent = txt || ''; };
   try {
-    const r = DEMO ? { inicio: '2026-11-16', fim: '2026-12-13', termos: [{ q: 'porta de aluminio bh', c: 42, i: 610, p: 4.3 }] } : await post('/rest/v1/rpc/gsc_listar', { p_days: n }, token);
+    const r = DEMO ? { inicio: '2026-11-16', fim: '2026-12-13', total_cliques: 42, total_impressoes: 610, total_termos: 1, status: { em: '2026-12-14T10:00:00Z', ok: true }, oportunidades: [], termos: [{ q: 'porta de aluminio bh', c: 42, i: 610, ctr: 0.069, p: 4.3, pagina: 'https://portasejanelasmarilandia.com.br/porta-de-aluminio/' }] } : await post('/rest/v1/rpc/gsc_listar', { p_days: n }, token);
     if (meu !== pedido) return;
     const tem = r.termos.length > 0;
     $('autoCartao').hidden = !tem;
+    $('opCartao').hidden = !(tem && r.oportunidades && r.oportunidades.length);
     $('importarCartao').hidden = tem;
     if (tem) $('kwCartao').hidden = true;
-    if (!tem) return;
-    $('autoInfo').textContent = `Dados do Google de ${dia(r.inicio)} a ${dia(r.fim)}, atualizados uma vez por dia.`;
-    $('auto').innerHTML = r.termos.map(t => `<tr><td>${esc(t.q)}</td><td class="n">${nf(t.c)}</td><td class="n">${nf(t.i)}</td><td class="n">${nf(t.p)}</td></tr>`).join('');
-  } catch (e) {}   // banco ainda sem a tabela: fica a importação manual
+    const st = r.status;
+    if (!tem) {
+      aviso(st && st.ok === false ? 'O envio automático do Google falhou na última tentativa: ' + (st.erro || 'erro desconhecido') + '. Use a importação manual abaixo enquanto isso.'
+        : 'O envio automático de palavras-chave ainda não está ativo (nenhum dado recebido do Google). Use a importação manual abaixo.');
+      return;
+    }
+    aviso(st && st.ok === false ? 'Atenção: a última atualização automática falhou (' + (st.erro || 'erro desconhecido') + '). Os números abaixo são da última vez que funcionou.' : '');
+    $('autoInfo').textContent = `Google Search Console, de ${dia(r.inicio)} a ${dia(r.fim)} (os últimos ${nf(n)} dias disponíveis; o Google fecha os números com cerca de 2 dias de atraso).`;
+    $('autoStatus').textContent = st && st.em ? 'Última atualização automática: ' + new Date(st.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + '.' : '';
+    $('auto').innerHTML = r.termos.map(t => linhaKw(t, x => `<td class="n">${nf(x.c)}</td><td class="n">${nf(x.i)}</td><td class="n">${pct(x.ctr)}</td><td class="n">${nf(x.p)}</td>`)).join('');
+    $('autoNota').textContent = `Mostrando ${nf(r.termos.length)} de ${nf(r.total_termos)} termos (${nf(r.total_cliques)} cliques e ${nf(r.total_impressoes)} impressões). O Google esconde buscas raras ou pessoais, por isso a soma pode ser menor que o total do Search Console. Termos iguais, com ou sem acento e maiúscula, são somados.`;
+    $('oport').innerHTML = (r.oportunidades || []).map(t => linhaKw(t, x => `<td class="n">${nf(x.i)}</td><td class="n">${nf(x.c)}</td><td class="n">${nf(x.p)}</td>`)).join('');
+  } catch (e) {
+    $('autoCartao').hidden = true; $('opCartao').hidden = true; $('importarCartao').hidden = false;
+    aviso(e && e.status === 404 ? 'O banco ainda não tem a atualização das palavras-chave (falta rodar o arquivo supabase/analytics-7.sql).' : 'Não foi possível carregar as palavras-chave agora. Tente de novo em alguns minutos.');
+  }
+}
+
+// junta buscas iguais do site: com e sem acento, maiúsculas e plural simples
+function agruparBuscas(lista) {
+  const mapa = new Map();
+  for (const b of lista || []) {
+    const chave = String(b.k || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ')
+      .split(' ').map(w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w)).join(' ');
+    const g = mapa.get(chave) || { v: 0, melhor: b.k, vm: -1 };
+    g.v += b.v;
+    if (b.v > g.vm) { g.melhor = b.k; g.vm = b.v; }
+    mapa.set(chave, g);
+  }
+  return [...mapa.values()].map(g => ({ k: g.melhor, v: g.v })).sort((a, b) => b.v - a.v);
 }
 
 function mostrar() {
@@ -999,7 +1037,7 @@ function mostrar() {
   $('pico').textContent = mh ? `Pico: ${d.hours.indexOf(mh)}h, com ${nf(mh)} visualizações. Passe o mouse nas barras para ver cada hora.` : 'Sem dados ainda.';
   barras($('origens'), d.sources.map(o => ({ k: rotulo(o.k), v: o.v })));
   barras($('aparelhos'), d.devices);
-  barras($('buscas'), d.searches);
+  barras($('buscas'), agruparBuscas(d.searches));
   barras($('campanhas'), d.campaigns.map(c => ({ k: [c.source, c.medium, c.campaign].filter(Boolean).join(' / '), v: c.v })));
   resumir();
   grafico();
