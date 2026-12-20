@@ -68,6 +68,12 @@
 
   // Janela de produto (home e categorias): aviso 25 s depois de abrir, uma vez por sessão.
   window.czAbrir = function () {
+    window.czJanelaVisivel = false;
+    setTimeout(function () {
+      window.czJanelaVisivel = true;
+      var j = document.getElementById('czJanela');
+      if (j) j.style.transform = 'none';
+    }, 20000);
     if (jaViu()) return;
     setTimeout(function () {
       if (jaViu() || !document.querySelector('#modal[open]')) return;
