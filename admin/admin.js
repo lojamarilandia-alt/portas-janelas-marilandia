@@ -94,7 +94,7 @@
   }
   async function produtos(forcar) {
     if (!cache.produtos || forcar) {
-      cache.produtos = await rest('produtos?select=codigo,slug,titulo,categoria_id,ativo,lancamento,atualizado_em,variacoes(preco,preco_de,em_estoque),fotos(origem,caminho,ordem)&order=ordem,codigo&limit=1000');
+      cache.produtos = await rest('produtos?select=codigo,slug,titulo,categoria_id,ativo,lancamento,atualizado_em,variacoes(id,preco,preco_de,em_estoque),fotos(origem,caminho,ordem)&order=ordem,codigo&limit=1000');
     }
     return cache.produtos;
   }
@@ -184,8 +184,16 @@
         '<td><a href="#/produto/' + esc(p.codigo) + '"><b>' + esc(p.titulo) + '</b></a><br><span class="mudo">' + esc(p.codigo) + ' · ' + p.variacoes.length + ' variações · ' + p.fotos.length + ' fotos</span></td>' +
         '<td>' + esc(cats[p.categoria_id] || '') + '</td><td>' + (min == null ? '<span class="etq no">sem preço</span>' : 'a partir de R$ ' + brl(min)) + '</td>' +
         '<td>' + (p.ativo ? '<span class="etq ok">Ativo</span>' : '<span class="etq">Inativo</span>') + (p.lancamento ? ' <span class="etq">Lançamento</span>' : '') + (todosEsg ? ' <span class="etq no">Esgotado</span>' : '') + (!p.fotos.length ? ' <span class="etq am">Sem foto</span>' : '') + '</td>' +
-        '<td><div class="acoes"><a class="btn peq" href="#/produto/' + esc(p.codigo) + '">Editar</a><button class="btn peq" data-dup="' + esc(p.codigo) + '">Duplicar</button><button class="btn peq verm" data-del="' + esc(p.codigo) + '">Excluir</button></div></td></tr>';
+        '<td><div class="acoes"><button class="btn peq ' + (p.ativo ? 'azul' : 'verm') + '" data-tgat="' + esc(p.codigo) + '" title="Clique para ' + (p.ativo ? 'tirar do ar' : 'colocar no ar') + '">' + (p.ativo ? 'No ar ✓' : 'Fora do ar') + '</button><button class="btn peq ' + (todosEsg ? 'verm' : 'azul') + '" data-tgest="' + esc(p.codigo) + '" title="Clique para ' + (todosEsg ? 'marcar em estoque' : 'marcar esgotado') + '">' + (todosEsg ? 'Esgotado' : 'Em estoque ✓') + '</button><a class="btn peq" href="#/produto/' + esc(p.codigo) + '">Editar</a><button class="btn peq" data-dup="' + esc(p.codigo) + '">Duplicar</button><button class="btn peq verm" data-del="' + esc(p.codigo) + '">Excluir</button></div></td></tr>';
     }).join('') || '<tr><td colspan="6" class="mudo">Nenhum produto encontrado.</td></tr>';
+    $('linhas').querySelectorAll('[data-tgat]').forEach(function (b) { b.onclick = async function () {
+      var p = cache.produtos.find(function (x) { return x.codigo === b.dataset.tgat; }); if (!p) return;
+      b.disabled = true;
+      try { await rest('produtos?codigo=eq.' + encodeURIComponent(p.codigo), { metodo: 'PATCH', corpo: { ativo: !p.ativo } }); toast(!p.ativo ? 'Produto marcado como ativo. Clique em Publicar para ir ao ar.' : 'Produto marcado para sair do ar. Clique em Publicar.'); mexeu(); telaProdutos(); } catch (e) { toast(e.message, true); b.disabled = false; } }; });
+    $('linhas').querySelectorAll('[data-tgest]').forEach(function (b) { b.onclick = async function () {
+      var p = cache.produtos.find(function (x) { return x.codigo === b.dataset.tgest; }); if (!p || !p.variacoes.length) return;
+      var esg = p.variacoes.every(function (v) { return !v.em_estoque; }); b.disabled = true;
+      try { for (var i = 0; i < p.variacoes.length; i++) await rest('variacoes?id=eq.' + p.variacoes[i].id, { metodo: 'PATCH', corpo: { em_estoque: esg } }); toast(esg ? 'Produto em estoque. Clique em Publicar.' : 'Produto esgotado. Clique em Publicar.'); mexeu(); telaProdutos(); } catch (e) { toast(e.message, true); b.disabled = false; } }; });
     $('linhas').querySelectorAll('[data-dup]').forEach(function (b) { b.onclick = function () { duplicar(b.dataset.dup); }; });
     $('linhas').querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { excluir(b.dataset.del); }; });
   }
