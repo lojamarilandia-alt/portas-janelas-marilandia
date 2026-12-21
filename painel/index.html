@@ -696,7 +696,7 @@ function audPagina(caminho, html) {
     } else if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(u.hostname)) {
       const n = u.hostname === 'wa.me' ? u.pathname.slice(1) : u.searchParams.get('phone') || '';
       if (!n && u.searchParams.has('text')) return; // botão de compartilhar
-      if (n === '5531972592933') contato = true; else numeros.add(h.split('?text=')[0]);
+      if (n === '5531972592933') contato = true; else if (n !== '5531972693879') numeros.add(h.split('?text=')[0]);
     } else ruins.add(h);
   });
   numeros.forEach(x => add('numero', x));
