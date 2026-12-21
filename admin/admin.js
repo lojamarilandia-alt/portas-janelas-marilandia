@@ -245,7 +245,9 @@
       '<label>Material, cor e acabamento <small>separe por vírgula. Ex.: Alumínio, Branco, Vidro liso</small><input data-b="materiais" data-t="chips" value="' + esc(ed.materiais.join(', ')) + '"></label>' +
       '<label>Endereço da página (slug)<input data-b="slug" id="inSlug" value="' + esc(ed.slug) + '" maxlength="120"><small id="dicaSlug">' + (ed.novo ? 'Criado automaticamente a partir do nome. Vira portasejanelasmarilandia.com.br/produtos/<b>' + esc(ed.slug || '…') + '</b>/' : 'Atenção: mudar o endereço de um produto que já está no Google faz o link antigo deixar de funcionar. Evite.') + '</small></label>' +
       '<div class="grade g2"><label class="chk"><input type="checkbox" data-b="ativo" data-t="chk"' + (ed.ativo ? ' checked' : '') + '> Produto ativo (aparece no site quando publicar)</label>' +
-      '<label class="chk"><input type="checkbox" data-b="lancamento" data-t="chk"' + (ed.lancamento ? ' checked' : '') + '> Mostrar como lançamento</label></div></div>';
+      '<label class="chk"><input type="checkbox" data-b="lancamento" data-t="chk"' + (ed.lancamento ? ' checked' : '') + '> Mostrar como lançamento</label>' +
+      '<label class="chk"><input type="checkbox" id="chkEstoqueProd"' + (ed.variacoes.some(function (v) { return v.em_estoque; }) ? ' checked' : '') + '> Produto em estoque (desmarque para marcar TODAS as variações como esgotadas)</label></div>' +
+      '<p class="dica">Produto ativo desmarcado = o produto sai do ar na próxima publicação (não é apagado). Produto esgotado = continua no site, mas sem estoque.</p></div>';
     h += '<div class="cartao sec"><div class="cab"><h2>Fotos</h2><span class="mudo">A primeira (★) é a principal. Arraste ou use as setas para reordenar.</span><span class="espaco"></span><label class="btn azul" style="cursor:pointer">+ Enviar fotos<input id="inFotos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label></div><div id="listaFotos" class="fotos"></div></div>';
     h += '<div class="cartao sec"><div class="cab"><h2>Variações, preços e estoque</h2><span class="espaco"></span><button class="btn" id="addVar" type="button">+ Variação</button></div><p class="dica">Cada medida ou opção é uma variação. "Preço de" é opcional: preencha só se houver promoção (maior que o preço "por").</p><div id="listaVar"></div></div>';
     h += '<div class="cartao sec"><h2>Descrição detalhada</h2>' +
@@ -260,6 +262,7 @@
     $('addVar').onclick = function () { ed.variacoes.push(novaVar(ed.codigo, ed.variacoes.length)); sujo = true; desenharVars(); };
     $('addFaq').onclick = function () { ed.desc.faq.push(['', '']); sujo = true; desenharPares('faq'); };
     $('addBloco').onclick = function () { ed.desc.blocos.push(['', '']); sujo = true; desenharPares('blocos'); };
+    $('chkEstoqueProd').onchange = function () { var on = this.checked; ed.variacoes.forEach(function (v) { v.em_estoque = on; }); sujo = true; desenharVars(); };
     $('inFotos').onchange = enviarFotos;
     $('btnSalvar').onclick = salvarProduto;
   }
@@ -486,7 +489,7 @@
   async function telaPublicacoes() {
     var L = await rest('publicacoes?select=id,criado_em,observacao,status,detalhe&order=id.desc&limit=50');
     $('conteudo').innerHTML = '<div class="cab"><h1>Publicações</h1></div>' +
-      (AUTOMACAO_LIGADA ? '<div class="aviso-caixa">Nesta fase, ao publicar, vão para o site os <b>preços, promoções e estoque (disponível/esgotado)</b> dos produtos existentes e o <b>WhatsApp, endereço e horários</b> da loja. Textos, fotos, produtos novos e banners ficam salvos aqui e entram nas próximas fases. O que não foi ao ar aparece nos detalhes de cada publicação.</div>' : '<div class="aviso-caixa">A atualização automática do site ainda não está ligada (Etapa 4). Por enquanto cada publicação fica registrada aqui como "Na fila", mas o site não muda.</div>') +
+      (AUTOMACAO_LIGADA ? '<div class="aviso-caixa">Nesta fase, ao publicar, vão para o site os <b>preços, promoções, estoque (disponível/esgotado) e produtos desmarcados como inativos (saem do ar)</b> e o <b>WhatsApp, endereço e horários</b> da loja. Textos, fotos, produtos novos e banners ficam salvos aqui e entram nas próximas fases. O que não foi ao ar aparece nos detalhes de cada publicação.</div>' : '<div class="aviso-caixa">A atualização automática do site ainda não está ligada (Etapa 4). Por enquanto cada publicação fica registrada aqui como "Na fila", mas o site não muda.</div>') +
       '<div class="cartao"><table><thead><tr><th>#</th><th>Quando</th><th>Situação</th><th>Observação</th></tr></thead><tbody>' +
       (L.map(function (b) { return '<tr><td>' + b.id + '</td><td>' + dataBR(b.criado_em) + '</td><td>' + etqStatus(b.status) + '</td><td>' + esc(b.observacao) + (b.detalhe ? '<br><span class="mudo">' + esc(b.detalhe) + '</span>' : '') + '</td></tr>'; }).join('') || '<tr><td colspan="4" class="mudo">Nenhuma publicação ainda.</td></tr>') + '</tbody></table></div>';
   }
@@ -497,7 +500,7 @@
     var pend = await rpc('ha_mudancas_pendentes');
     var h = '<h2>Publicar no site</h2>';
     if (!pend) h += '<p class="aviso-caixa">Não há alterações novas desde a última publicação. Você pode publicar de novo mesmo assim.</p>';
-    h += '<p>Ao publicar, vão para o site os <b>preços, promoções e estoque (disponível/esgotado)</b> dos produtos existentes e o <b>WhatsApp, endereço e horários</b> da loja. O restante (textos, fotos, produtos novos ou removidos e banners) fica salvo aqui e entra nas próximas fases.</p>';
+    h += '<p>Ao publicar, vão para o site os <b>preços, promoções, estoque (disponível/esgotado) e produtos desmarcados como inativos (saem do ar)</b> e o <b>WhatsApp, endereço e horários</b> da loja. O restante (textos, fotos, produtos novos ou removidos e banners) fica salvo aqui e entra nas próximas fases.</p>';
     if (semFoto.length || semVar.length) h += '<div class="aviso-caixa"><b>Não dá para publicar ainda:</b><br>' + semFoto.slice(0, 5).map(function (p) { return esc(p.titulo) + ' (sem foto)'; }).concat(semVar.slice(0, 5).map(function (p) { return esc(p.titulo) + ' (sem preço)'; })).join('<br>') + '</div>';
     h += '<label>Observação (opcional) <small>ex.: "reajuste de preços de dezembro"</small><input id="pObs" maxlength="300"></label>';
     h += '<div class="acoes"><button class="btn verde" id="pOk"' + (semFoto.length || semVar.length ? ' disabled' : '') + '>Publicar agora</button><button class="btn" id="pNao">Cancelar</button></div>';
