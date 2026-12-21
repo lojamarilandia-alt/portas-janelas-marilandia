@@ -80,8 +80,7 @@ def comparar(P, snap):
     for cod, p in antigos.items():
         n = novos.get(cod)
         if n is None:
-            avisos.append(f'Produto "{p["t"]}" ({cod}) está inativo ou foi removido: continua no site.')
-            continue
+            continue  # inativo no painel: tirado do ar por publicar_inativos.py
         o_sku = {v['s']: v for v in p['v']}
         n_sku = {v['sku']: v for v in n['variacoes']}
         mud = {}
@@ -370,6 +369,16 @@ def main():
         if al_e:
             resumo.append(f'Estoque de {n_e} variação(ões) atualizado em {len(al_e)} arquivo(s).')
             alterados = sorted(set(alterados) | set(al_e))
+        # produtos inativos no painel ("Produto ativo" desmarcado): saem do ar
+        import publicar_inativos
+        _P = P_atual()
+        _cods = {n['codigo'] for n in snap['produtos']}
+        inativos = [p for p in _P if p['f'] not in _cods]
+        al_i, av_i = publicar_inativos.aplicar(RAIZ, _P, inativos, dry=a.dry_run)
+        if al_i and not any(x.startswith('TRAVA') for x in av_i):
+            resumo.append(f'{len(inativos)} produto(s) inativo(s) tirado(s) do ar ({len(al_i)} arquivo(s) alterado(s)).')
+            alterados = sorted(set(alterados) | set(al_i))
+        avisos += av_i
         texto = ' '.join(resumo)
         if avisos:
             texto += '\nNÃO publicado nesta fase (continua como estava no site):\n- ' + '\n- '.join(avisos[:40]) + ('\n- ...' if len(avisos) > 40 else '')
