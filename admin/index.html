@@ -11,7 +11,7 @@
 let t; try { t = localStorage.getItem('mrl_tema'); } catch (e) {}
 document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
 </script>
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
 <div id="entrar" hidden>
@@ -51,6 +51,6 @@ document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme
 <div id="modal" hidden><div class="caixa" role="dialog" aria-modal="true" id="caixa"></div></div>
 
 <script src="/assets/js/avaliacoes-config.js"></script>
-<script src="admin.js?v=1"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>
