@@ -158,3 +158,16 @@
   new MutationObserver(monta).observe(modal, { childList: true, subtree: true });
   monta();
 })();
+
+// Fora da página de produto: três botões discretos, só com ícones, no centro.
+(function () {
+  var nav = document.getElementById('navFlut');
+  if (!nav || document.getElementById('ppPreco')) return;
+  nav.className = 'nf-limpo';
+  var css = document.createElement('style');
+  css.textContent = '@media(max-width:767px){' +
+    '#navFlut.nf-limpo>a.nf-zap{flex:none;width:3.5rem;padding:0;background:#fff;color:#16a34a}' +
+    '#navFlut.nf-limpo>a.nf-zap svg{width:1.85rem;height:1.85rem}' +
+    '#navFlut.nf-limpo>a.nf-zap span{display:none}}';
+  document.head.appendChild(css);
+})();
