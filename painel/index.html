@@ -861,7 +861,7 @@ let btPedido = 0;
 async function botoesCelular() {
   const meu = ++btPedido;
   const n = dias;
-  const nomes = { whatsapp: 'WhatsApp', compartilhar: 'Compartilhar', casinha: 'Casinha (catálogo)' };
+  const nomes = { whatsapp: 'WhatsApp', compartilhar: 'Compartilhar', casinha: 'Lupa (busca)' };
   const linha = (tb, celulas) => { const tr = tb.insertRow(); celulas.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i && typeof v === 'number') td.className = 'n'; }); };
   let r;
   try { r = DEMO ? { totais: [], ultimos: [] } : await post('/rest/v1/rpc/botoes', { p_days: n }, ler()?.token || token); }

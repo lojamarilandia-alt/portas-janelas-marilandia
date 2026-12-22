@@ -46,9 +46,9 @@
 (function () {
   if (document.getElementById('navFlut')) return;
   var lang = (document.documentElement.lang || 'pt').slice(0, 2);
-  var T = { pt: ['Ver todos os produtos', 'Tire sua dúvida no WhatsApp', 'Compartilhar esta página', 'Link copiado'],
-            en: ['All products', 'Ask on WhatsApp', 'Share this page', 'Link copied'],
-            es: ['Ver todos los productos', 'Consultar por WhatsApp', 'Compartir esta página', 'Enlace copiado'] }[lang];
+  var T = { pt: ['Buscar produto', 'Tire sua dúvida no WhatsApp', 'Compartilhar esta página', 'Link copiado'],
+            en: ['Search', 'Ask on WhatsApp', 'Share this page', 'Link copied'],
+            es: ['Buscar producto', 'Consultar por WhatsApp', 'Compartir esta página', 'Enlace copiado'] }[lang];
   if (!T) return;
   var css = document.createElement('style');
   css.textContent = '#navFlut{display:none}' +
@@ -68,7 +68,7 @@
   nav.innerHTML =
     '<a class="nf-zap" href="https://wa.me/5531972592933" target="_blank" rel="noopener" aria-label="' + T[1] + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.06.9.92-2.98-.2-.31a8.2 8.2 0 1 1 6.82 3.72zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.89 2.38 1.01 2.54c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>' + T[1] + '</span></a>' +
     '<button type="button" aria-label="' + T[2] + '"><svg ' + traco + '><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>' +
-    '<a href="' + (lang === 'en' ? '/us/products/' : '/produtos/') + '" aria-label="' + T[0] + '"><svg ' + traco + '><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>';
+    '<button type="button" class="nf-casa" aria-label="' + T[0] + '"><svg ' + traco + '><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>';
   document.body.appendChild(nav);
   var zap = nav.querySelector('.nf-zap');
   // usa a mesma mensagem (produto, cidade) que a página já prepara
@@ -162,8 +162,7 @@
     zap.className = 'nf-zap';
     zap.innerHTML = nav.querySelector('.nf-zap svg').outerHTML + '<span>Consultar medida e frete</span>';
     comp.innerHTML = nav.querySelector('button svg').outerHTML;
-    var casa = nav.querySelector('a:not(.nf-zap)').cloneNode(true);
-    casa.className = 'nf-casa';
+    var casa = nav.querySelector('.nf-casa').cloneNode(true);
     barra.appendChild(casa);
     var preco = Array.prototype.find.call(modal.querySelectorAll('p,span,strong,b,div'), function (e) {
       return !e.children.length && /^R\$\s*[\d.]+,\d\d$/.test(e.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) >= 24;
@@ -217,11 +216,49 @@
     var el = e.target.closest && e.target.closest('#navFlut>a, #navFlut>button, #czJanela>a, #czJanela>button');
     if (!el) return;
     try { if (localStorage.getItem('mrl_ignorar') === '1') return; } catch (err) {}
-    var botao = el.tagName === 'BUTTON' ? 'compartilhar' : el.classList.contains('nf-zap') ? 'whatsapp' : 'casinha';
+    // no banco a lupa continua com o nome antigo ('casinha'); o painel mostra como Lupa
+    var botao = el.classList.contains('nf-casa') ? 'casinha' : el.tagName === 'BUTTON' ? 'compartilhar' : 'whatsapp';
     fetch(tag.dataset.url + '/rest/v1/rpc/track_botao', {
       method: 'POST', keepalive: true,
       headers: { apikey: tag.dataset.key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_botao: botao, p_path: location.pathname + (/^#produto-/.test(location.hash) ? location.hash : '') })
     }).catch(function () {});
   }, true);
+})();
+
+// Lupa: abre um campo de busca com o teclado, sem sair da página.
+(function () {
+  var form = document.getElementById('busca'), campo = document.getElementById('q');
+  if (!form || !campo || typeof HTMLDialogElement === 'undefined') return;
+  var css = document.createElement('style');
+  css.textContent = '#lupaDlg{margin:12px auto auto;width:calc(100% - 24px);max-width:30rem;border:0;border-radius:1.15rem;padding:.75rem;box-shadow:0 12px 40px rgba(0,0,0,.3)}' +
+    '#lupaDlg::backdrop{background:rgba(0,0,0,.45)}' +
+    '#lupaDlg form{display:flex;gap:.5rem}' +
+    '#lupaDlg input{flex:1;min-width:0;height:2.9rem;border:2px solid #e4e4e7;border-radius:.85rem;padding:0 .8rem;font-size:1rem;color:#18181B}' +
+    '#lupaDlg button{height:2.9rem;border:0;border-radius:.85rem;padding:0 1rem;background:#FFD100;color:#18181B;font-weight:800}' +
+    '#lupaDlg a{display:block;text-align:center;padding:.75rem 0 .15rem;font-weight:700;font-size:.9rem;color:#18181B;text-decoration:underline}';
+  document.head.appendChild(css);
+  var dlg = document.createElement('dialog');
+  dlg.id = 'lupaDlg';
+  dlg.setAttribute('aria-label', 'Buscar produto');
+  dlg.innerHTML = '<form><input type="search" enterkeyhint="search" placeholder="O que você procura?" aria-label="Buscar produto"><button>Buscar</button></form><a href="/produtos/">Ver todos os produtos</a>';
+  document.body.appendChild(dlg);
+  var entrada = dlg.querySelector('input');
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector('form').onsubmit = function (e) {
+    e.preventDefault();
+    var termo = entrada.value.trim();
+    if (!termo) return;
+    dlg.close();
+    var modal = document.getElementById('modal');
+    if (modal && modal.open) modal.close();
+    campo.value = termo;
+    form.requestSubmit();
+  };
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.nf-casa')) return;
+    entrada.value = '';
+    dlg.showModal();
+    entrada.focus();
+  });
 })();
