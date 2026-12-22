@@ -41,3 +41,79 @@
     botao.style.visibility = e[0].isIntersecting && innerWidth < 768 ? 'hidden' : '';
   }).observe(faixa);
 })();
+
+// Barra flutuante do celular: catálogo, WhatsApp e compartilhar.
+(function () {
+  if (document.getElementById('navFlut')) return;
+  var lang = (document.documentElement.lang || 'pt').slice(0, 2);
+  var T = { pt: ['Ver todos os produtos', 'Tire sua dúvida no WhatsApp', 'Compartilhar esta página', 'Link copiado'],
+            en: ['All products', 'Ask on WhatsApp', 'Share this page', 'Link copied'],
+            es: ['Ver todos los productos', 'Consultar por WhatsApp', 'Compartir esta página', 'Enlace copiado'] }[lang];
+  if (!T) return;
+  var css = document.createElement('style');
+  css.textContent = '#navFlut{display:none}' +
+    '@media(max-width:767px){' +
+    '#navFlut{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:flex;justify-content:center;gap:8px;padding:0 12px;pointer-events:none}' +
+    '#navFlut>a,#navFlut>button{pointer-events:auto;flex:none;width:3.5rem;height:3.5rem;border-radius:1.15rem;border:0;background:#fff;color:#18181B;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer}' +
+    '#navFlut .nf-zap{flex:0 1 auto;width:auto;min-width:0;gap:.4rem;padding:0 .7rem;background:#16a34a;color:#fff;font-size:.8125rem;font-weight:700;text-decoration:none;white-space:nowrap}' +
+    '#navFlut .nf-zap svg{width:1.35rem;height:1.35rem;flex:none}' +
+    '@media(max-width:359px){#navFlut{gap:6px}#navFlut .nf-zap{font-size:.75rem;padding:0 .6rem}}' +
+    '#navFlut svg{width:1.7rem;height:1.7rem}' +
+    'a.zap.fixed,#cz-barra,#barraCompra{display:none!important}' +
+    'body{padding-bottom:5.25rem}}';
+  document.head.appendChild(css);
+  var traco = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  var nav = document.createElement('nav');
+  nav.id = 'navFlut';
+  nav.innerHTML =
+    '<a class="nf-zap" href="https://wa.me/5531972592933" target="_blank" rel="noopener" aria-label="' + T[1] + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.06.9.92-2.98-.2-.31a8.2 8.2 0 1 1 6.82 3.72zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.89 2.38 1.01 2.54c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>' + T[1] + '</span></a>' +
+    '<button type="button" aria-label="' + T[2] + '"><svg ' + traco + '><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>' +
+    '<a href="' + (lang === 'en' ? '/us/products/' : '/produtos/') + '" aria-label="' + T[0] + '"><svg ' + traco + '><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>';
+  document.body.appendChild(nav);
+  var zap = nav.querySelector('.nf-zap');
+  // usa a mesma mensagem (produto, cidade) que a página já prepara
+  zap.addEventListener('click', function () {
+    var antigo = document.querySelector('#cz-barra .cz-zap[href*="wa.me"]') || document.querySelector('a.zap.fixed[href*="wa.me"]');
+    if (antigo) zap.href = antigo.href;
+  });
+  var bt = nav.querySelector('button');
+  bt.onclick = function () {
+    var url = location.href.split('#')[0];
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { alert(T[3]); });
+  };
+  // não tampa a assinatura no fim da página
+  var faixa = document.getElementById('assinatura');
+  if (faixa && 'IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    nav.style.visibility = e[0].isIntersecting ? 'hidden' : '';
+  }).observe(faixa);
+})();
+
+// Página de produto: preço e pagamento num cartãozinho acima do botão do WhatsApp.
+(function () {
+  var preco = document.getElementById('ppPreco'), nav = document.getElementById('navFlut');
+  if (!preco || !nav) return;
+  var css = document.createElement('style');
+  css.textContent = '#navPreco{position:absolute;left:12px;bottom:calc(100% + 8px);background:#fff;color:#18181B;border-radius:999px;padding:.2rem .6rem;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.22);line-height:1.25}' +
+    '#navPreco b{margin-right:.4rem;font-size:.8rem;font-weight:800}#navPreco span{font-size:.65rem;font-weight:700;color:#166534}';
+  document.head.appendChild(css);
+  var cartao = document.createElement('div');
+  cartao.id = 'navPreco';
+  cartao.innerHTML = '<b></b><span>até 10x ou desconto à vista</span>';
+  nav.appendChild(cartao);
+  // acompanha a medida escolhida
+  function atualiza() {
+    var t = preco.textContent.replace(/\s+/g, ' ').trim();
+    cartao.firstChild.textContent = t;
+    cartao.style.display = /\d/.test(t) ? '' : 'none';
+  }
+  new MutationObserver(atualiza).observe(preco, { childList: true, characterData: true, subtree: true });
+  atualiza();
+})();
+
+// Na página de produto o botão do WhatsApp convida a consultar medida e frete.
+(function () {
+  var frase = document.querySelector('#navFlut .nf-zap span');
+  if (frase && document.getElementById('ppPreco') && (document.documentElement.lang || 'pt').slice(0, 2) === 'pt')
+    frase.textContent = 'Consultar medida e frete';
+})();
