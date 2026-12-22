@@ -207,3 +207,21 @@
     '#navPreco,#czPreco{padding:.1rem .55rem!important}#navPreco b,#czPreco b{font-size:.75rem!important}#navPreco span,#czPreco span{font-size:.62rem!important}}';
   document.head.appendChild(css);
 })();
+
+// Conta os toques em cada botão flutuante (aba "Botões do celular" no painel).
+(function () {
+  var tag = document.querySelector('script[src*="rastreador.js"]');
+  if (!tag || !tag.dataset.url || !/(^|\.)portasejanelasmarilandia\.com\.br$/.test(location.hostname)) return;
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl || navigator.webdriver) return;
+  window.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('#navFlut>a, #navFlut>button, #czJanela>a, #czJanela>button');
+    if (!el) return;
+    try { if (localStorage.getItem('mrl_ignorar') === '1') return; } catch (err) {}
+    var botao = el.tagName === 'BUTTON' ? 'compartilhar' : el.classList.contains('nf-zap') ? 'whatsapp' : 'casinha';
+    fetch(tag.dataset.url + '/rest/v1/rpc/track_botao', {
+      method: 'POST', keepalive: true,
+      headers: { apikey: tag.dataset.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_botao: botao, p_path: location.pathname + (/^#produto-/.test(location.hash) ? location.hash : '') })
+    }).catch(function () {});
+  }, true);
+})();

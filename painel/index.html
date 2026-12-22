@@ -111,6 +111,7 @@ input[type=file]{max-width:100%}
     <button type="button" data-aba="aquisicao"><i aria-hidden="true">↘</i>Aquisição</button>
     <button type="button" data-aba="redes"><i aria-hidden="true">📱</i>Redes Sociais</button>
     <button type="button" data-aba="funil"><i aria-hidden="true">▽</i>Orçamentos e Funil</button>
+    <button type="button" data-aba="botoes"><i aria-hidden="true">◎</i>Botões do celular</button>
     <button type="button" data-aba="palavras"><i aria-hidden="true">⌕</i>Palavras-chave (Google)</button>
     <button type="button" data-aba="engajamento"><i aria-hidden="true">☝</i>Engajamento</button>
     <button type="button" data-aba="usuario"><i aria-hidden="true">◍</i>Tecnologia e local</button>
@@ -216,6 +217,18 @@ input[type=file]{max-width:100%}
     <section class="card">
       <h2>Cliques no WhatsApp</h2>
       <div class="scroll"><table><thead><tr><th>Data</th><th>Hora</th><th>Cidade</th><th>Produto ou página</th><th>Origem</th></tr></thead><tbody id="fnCliques"></tbody></table></div>
+    </section>
+  </div>
+
+  <div class="aba" data-p="botoes" hidden>
+    <section class="card">
+      <h2>Toques nos botões flutuantes</h2>
+      <p class="muted" id="btAviso"></p>
+      <div class="scroll"><table><thead><tr><th>Botão</th><th class="n">Total</th><th class="n">Em produtos</th><th class="n">Outras páginas</th></tr></thead><tbody id="btTotais"></tbody></table></div>
+    </section>
+    <section class="card">
+      <h2>Últimos toques</h2>
+      <div class="scroll"><table><thead><tr><th>Quando</th><th>Botão</th><th>Página</th></tr></thead><tbody id="btUltimos"></tbody></table></div>
     </section>
   </div>
 
@@ -492,6 +505,7 @@ document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
   if (aba === 'auditoria') { auditoria(); visibilidade(); psiPaginas(); if (!$('psiRes').innerHTML) $('psiBtn').click(); }
   if (aba === 'redes') redesSociais();
   if (aba === 'funil') funilVendas();
+  if (aba === 'botoes') botoesCelular();
   if (aba === 'avaliacoes' && !DEMO && !$('moderacao').src) $('moderacao').src = '/admin-duvidas/';
 });
 // o menu do painel antigo de avaliações fica escondido dentro da aba
@@ -841,6 +855,25 @@ async function redesSociais() {
     $('rsCampanhas').innerHTML = r.campanhas.map(c => `<tr><td>${esc(c.campanha)}<small>${esc(c.rede)}</small></td><td class="n">${nf(c.visitas)}</td><td class="n">${nf(c.pedidos)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Nenhum link de post usado ainda.</td></tr>';
   }
 }
+
+// toques nos botões flutuantes do celular
+let btPedido = 0;
+async function botoesCelular() {
+  const meu = ++btPedido;
+  const n = dias;
+  const nomes = { whatsapp: 'WhatsApp', compartilhar: 'Compartilhar', casinha: 'Casinha (catálogo)' };
+  const linha = (tb, celulas) => { const tr = tb.insertRow(); celulas.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i && typeof v === 'number') td.className = 'n'; }); };
+  let r;
+  try { r = DEMO ? { totais: [], ultimos: [] } : await post('/rest/v1/rpc/botoes', { p_days: n }, ler()?.token || token); }
+  catch (e) { if (meu === btPedido) $('btAviso').textContent = 'Não consegui carregar. A contagem começa depois de rodar o analytics-9.sql no Supabase.'; return; }
+  if (meu !== btPedido) return;
+  $('btAviso').textContent = `Últimos ${n} dias. Contagem anônima, sem identificar a pessoa.`;
+  const tot = $('btTotais'), ult = $('btUltimos');
+  tot.textContent = ''; ult.textContent = '';
+  Object.keys(nomes).forEach(k => { const t = r.totais.find(x => x.botao === k) || {}; linha(tot, [nomes[k], +t.total || 0, +t.produto || 0, +t.outras || 0]); });
+  r.ultimos.forEach(u => linha(ult, [u.quando, nomes[u.botao], u.path]));
+}
+document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (aba === 'botoes') botoesCelular(); })));
 
 // funil e lista de cliques
 async function funilVendas() {
