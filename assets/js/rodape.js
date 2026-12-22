@@ -420,6 +420,8 @@
   function campo(n) { return dlg.querySelector('[name=' + n + ']'); }
   function faltando() { return ['nome', 'cidade'].map(campo).filter(function (c) { return !c.value.trim(); })[0]; }
 
+  function retira() { var r = dlg.querySelector('[name=receber]:checked'); return !!r && r.value === 'retirada'; }
+
   function mensagem() {
     var n = campo('nome').value.trim(), c = campo('cidade').value.trim(), uf = campo('estado').value;
     return ['Olá! Quero consultar medida e frete.', '',
@@ -429,8 +431,8 @@
       produto.falta ? ['Disponibilidade: consultar'] : [],
       ['Link: ' + produto.url],
       produto.junto.length ? ['Levar junto: ' + produto.junto.join(', ')] : [],
-      ['', '*Cliente:* ' + n, '*Cidade:* ' + c + ' - ' + uf],
-      produto.valor ? ['', '*Valor:* ' + produto.valor + ' (sem frete)'] : []).join('\n');
+      ['', '*Entrega:* ' + (retira() ? 'Frete por conta do cliente (retira na loja)' : 'Frete pela loja (consultar valor)'), '*Cliente:* ' + n, '*Cidade:* ' + c + ' - ' + uf],
+      produto.valor ? ['', '*Valor:* ' + produto.valor + (retira() ? '' : ' (sem frete)')] : []).join('\n');
   }
 
   function enviar() { dlg.querySelector('a').href = 'https://wa.me/5531972592933?text=' + encodeURIComponent(mensagem()); }
@@ -439,9 +441,13 @@
     var css = 'width:100%;margin-top:.25rem;border:1px solid #d4d4d8;border-radius:.6rem;padding:.6rem .75rem;font-size:1rem';
     var rotulo = 'display:block;margin-top:.7rem;font-size:.8125rem;font-weight:700';
     dlg = document.createElement('dialog'); dlg.id = 'consultaDlg'; dlg.setAttribute('aria-label', 'Consultar medida e frete');
-    dlg.style.cssText = 'width:calc(100% - 24px);max-width:26rem;border:0;border-radius:1.1rem;padding:1rem;margin:auto auto 12px;box-shadow:0 10px 40px rgba(0,0,0,.3)';
+    dlg.style.cssText = 'width:calc(100% - 24px);max-width:26rem;border:0;border-radius:1.1rem;padding:1rem;margin:auto auto 12px;max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3)';
     dlg.innerHTML = '<form novalidate><div style="display:flex;justify-content:space-between;align-items:center"><b>Consultar medida e frete</b><button type="button" aria-label="Fechar" style="border:0;background:none;font-size:1.2rem;padding:0 .25rem">✕</button></div>' +
       '<p data-produto-nome style="font-size:.8125rem;color:#52525b;margin-top:.2rem"></p>' +
+      '<fieldset style="border:0;padding:0;margin-top:.7rem"><legend style="font-size:.8125rem;font-weight:700">Como quer receber?</legend>' +
+      [['entrega', 'Frete pela loja', 'A loja entrega e informa o valor'], ['retirada', 'Frete por minha conta', 'Busco ou mando buscar: R. Júlio Mesquita, 193 - Tirol, BH']].map(function (o, i) {
+        return '<label style="display:flex;gap:.55rem;align-items:center;margin-top:.35rem;border:1px solid #d4d4d8;border-radius:.6rem;padding:.45rem .7rem;font-size:.8125rem"><input type="radio" name="receber" value="' + o[0] + '"' + (i ? '' : ' checked') + ' style="accent-color:#128c4b"><span><b>' + o[1] + '</b><br><span style="font-size:.75rem;color:#52525b">' + o[2] + '</span></span></label>';
+      }).join('') + '</fieldset>' +
       '<label style="' + rotulo + '">Seu nome<input name="nome" autocomplete="name" style="' + css + '"></label>' +
       '<label style="' + rotulo + '">Cidade<input name="cidade" autocomplete="address-level2" style="' + css + '"></label>' +
       '<label style="' + rotulo + '">Estado<select name="estado" style="' + css + ';background:#fff">' + 'MG AC AL AM AP BA CE DF ES GO MA MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ').map(function (u) { return '<option>' + u + '</option>'; }).join('') + '</select></label>' +
