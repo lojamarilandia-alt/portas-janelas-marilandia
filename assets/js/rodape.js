@@ -461,8 +461,11 @@
 
   // registrado na janela antes da medição: sem preencher, o WhatsApp não abre
   window.addEventListener('click', function (e) {
+    var outro = e.target.closest && e.target.closest('.pp-duvida, .pp-seguro-zap');
+    if (outro) { e.preventDefault(); e.stopImmediatePropagation(); abrir(outro); return; }
     var t = e.target.closest && e.target.closest('#consultaDlg a');
     if (!t) return;
+    enviar(); // monta a mensagem com o que está nos campos agora (inclusive preenchimento automático)
     var vazio = faltando();
     if (vazio) {
       e.preventDefault(); e.stopImmediatePropagation();
@@ -474,6 +477,10 @@
     var b = e.target.closest && e.target.closest('#navFlut .nf-zap[data-form], #modal #czJanela>a.nf-zap');
     if (!b) return;
     e.preventDefault(); e.stopPropagation(); // senão o site trata o "#consultar" como link e troca de página
+    abrir(b);
+  }, true);
+
+  function abrir(b) {
     if (!dlg) cria();
     produto = dados(b);
     dlg.querySelector('[data-produto-nome]').textContent = produto.nome;
@@ -484,7 +491,7 @@
     dlg.querySelector('[data-aviso]').hidden = true;
     enviar();
     dlg.showModal();
-  }, true);
+  }
 
   if (document.readyState === 'complete') preparar();
   else { document.addEventListener('DOMContentLoaded', preparar); window.addEventListener('load', preparar); }
