@@ -262,3 +262,113 @@
     entrada.focus();
   });
 })();
+
+// Celular: "Leve junto" no produto, menos botões de WhatsApp e carrinho com botões flutuantes
+(function () {
+  if (!matchMedia('(max-width: 767px)').matches) return;
+
+  var num = function (t) { var m = String(t).match(/R\$\s*([\d.]+,\d{2})/); return m ? parseFloat(m[1].replace(/\./g, '').replace(',', '.')) : 0; };
+  var brl = function (n) { return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+  var cheio = 'display:block;width:100%;margin-top:.6rem;background:#128c4b;color:#fff;font-weight:700;font-size:.875rem;padding:.65rem;border:0;border-radius:999px';
+
+  function leveJunto() {
+    if (!document.body.getAttribute('data-produto')) return;
+    var css = document.createElement('style');
+    css.textContent = 'body[data-produto] #chamadaTopo,body[data-produto] .pp-seguro-zap{display:none!important}';
+    document.head.appendChild(css);
+    [].forEach.call(document.querySelectorAll('a.zap.btn'), function (a) {
+      if (/Comprar pelo WhatsApp/i.test(a.textContent)) a.style.setProperty('display', 'none', 'important');
+    });
+
+    var comp = document.querySelector('.pp-comp'), zap = document.getElementById('ppZap'), preco = document.getElementById('ppPreco');
+    if (!comp || !zap || !preco) return;
+    var itens = [].slice.call(comp.querySelectorAll('.pp-item'), 0, 3).map(function (el) {
+      var sp = el.querySelector('a span'), img = el.querySelector('img'), add = el.querySelector('.pp-add');
+      if (!sp || !img || !add || add.disabled) return null;
+      var b = sp.querySelector('b'), txt = b ? b.textContent : '';
+      return { img: img.src, nome: sp.firstChild.textContent.trim(), preco: num(txt), desde: /partir/i.test(txt), add: add };
+    }).filter(function (i) { return i && i.preco; });
+    if (!itens.length) return;
+
+    var box = document.createElement('div'); box.id = 'leveJunto';
+    box.style.cssText = 'margin:1rem 0;padding:.75rem .9rem;border:1px solid #e5e7eb;border-radius:1rem;background:#fff';
+    box.innerHTML = '<p style="font-weight:700;margin-bottom:.25rem">Leve junto</p>' + itens.map(function (it, i) {
+      return '<label style="display:flex;align-items:center;gap:.6rem;padding:.35rem 0;font-size:.875rem"><input type="checkbox" value="' + i + '" style="width:1.15rem;height:1.15rem;accent-color:#128c4b"><img src="' + it.img + '" alt="" width="40" height="40" style="width:40px;height:40px;object-fit:contain"><span style="flex:1">' + it.nome + '</span><b style="white-space:nowrap">' + (it.desde ? '<small style="font-weight:400">a partir de </small>' : '') + brl(it.preco) + '</b></label>';
+    }).join('') + '<p hidden style="font-size:.875rem;margin:.4rem 0 0;text-align:right"></p><button type="button" hidden></button>';
+    zap.parentElement.after(box);
+    var linha = box.querySelector('p[hidden]'), botao = box.querySelector('button');
+    botao.style.cssText = cheio;
+    [].forEach.call(document.querySelectorAll('p,div,span'), function (el) {
+      if (!el.children.length && /^Atendimento Especializado via WhatsApp$/i.test(el.textContent.trim())) el.style.display = 'none';
+    });
+
+    function marcados() { return [].map.call(box.querySelectorAll('input:checked'), function (c) { return itens[c.value]; }); }
+    function atualizar() {
+      var sel = marcados(), pc = document.getElementById('ppCarrinho'), fora = !!(pc && pc.disabled);
+      linha.hidden = botao.hidden = !sel.length;
+      botao.style.display = sel.length ? 'block' : 'none';
+      botao.disabled = false; botao.textContent = 'Adicionar ao carrinho';
+      var total = sel.reduce(function (s, i) { return s + i.preco; }, fora ? 0 : num(preco.textContent));
+      var desde = sel.some(function (i) { return i.desde; }) || (!fora && /partir/i.test(preco.textContent));
+      linha.innerHTML = (fora ? 'Total dos itens ' : 'Total ') + (desde ? 'a partir de ' : '') + '<b>' + brl(total) + '</b>';
+    }
+    atualizar();
+    box.addEventListener('change', atualizar);
+    new MutationObserver(atualizar).observe(preco, { childList: true, characterData: true, subtree: true });
+
+    botao.addEventListener('click', function () {
+      var principal = document.getElementById('ppCarrinho'), no = [];
+      try { no = JSON.parse(localStorage.getItem('mar6-car')) || []; } catch (e) {}
+      var sel = marcados();
+      botao.disabled = true; botao.textContent = 'Adicionado ✓';
+      // o produto da página entra só se ainda não estiver no carrinho
+      if (principal && !principal.disabled && !no.some(function (i) { return i.s === principal.getAttribute('data-comprar'); })) principal.click();
+      sel.forEach(function (i) { i.add.click(); });
+    });
+
+    // o botão de WhatsApp que já existe leva os itens marcados na mensagem
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('#ppZap, .nf-zap'), sel = marcados();
+      if (!a || !a.href || !sel.length) return;
+      e.preventDefault();
+      var u = new URL(a.href), h = document.querySelector('h1');
+      u.searchParams.set('text', 'Olá! Vi o produto ' + (h ? h.textContent.trim() : '') + ' no site e quero levar junto: ' + sel.map(function (i) { return i.nome; }).join(', ') + '. Podem confirmar medidas, quantidades e valor?');
+      window.open(u.toString(), '_blank', 'noopener');
+    }, true);
+  }
+
+  function carrinho() {
+    var f = document.getElementById('finalizar'), c = document.getElementById('copiar'), g = document.getElementById('gaveta');
+    if (!f || !c || !g) return;
+    var svg = function (d) { return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+    var z = document.querySelector('.nf-zap svg'), zi = '';
+    if (z) { var k = z.cloneNode(true); k.style.cssText = 'width:1.35rem;height:1.35rem;color:#fff;fill:#fff'; zi = k.outerHTML; }
+    var linha = document.createElement('div');
+    linha.style.cssText = 'display:flex;justify-content:center;align-items:flex-start;gap:1rem';
+    function item(el, icone, nome, verde) {
+      el.removeAttribute('class');
+      el.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:.2rem;width:5.5rem;padding:0;border:0;background:none;cursor:pointer;font-size:.625rem;font-weight:700;line-height:1.2;text-align:center;color:inherit;text-decoration:none';
+      el.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;width:' + (verde ? '3rem' : '2.4rem') + ';height:2.4rem;border-radius:.75rem;box-shadow:0 2px 9px rgba(0,0,0,.15);background:' + (verde ? '#128c4b' : '#fff') + '">' + icone + '</span><span>' + nome + '</span>';
+      linha.appendChild(el);
+    }
+    var v = document.createElement('button'); v.type = 'button';
+    var s = document.createElement('button'); s.type = 'button';
+    f.before(linha);
+    item(v, svg('<path d="M15 18l-6-6 6-6"/>'), 'Comprar mais');
+    item(f, zi, 'Fechar no WhatsApp', true);
+    item(s, svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'), 'Compartilhar');
+    c.style.display = 'none';
+    var rodape = document.getElementById('rodapeCar');
+    if (rodape) { rodape.style.padding = '.6rem 1rem'; var p = rodape.querySelector('p'); if (p) p.style.marginBottom = '.4rem'; }
+    v.onclick = function () { g.querySelector('[data-fechar]').click(); };
+    s.onclick = function () {
+      var t = document.getElementById('texto').value;
+      if (navigator.share) navigator.share({ title: 'Meu pedido', text: t }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { s.lastElementChild.textContent = 'Copiado ✓'; });
+    };
+  }
+
+  function iniciar() { leveJunto(); carrinho(); }
+  if (document.readyState === 'complete') iniciar();
+  else document.addEventListener('DOMContentLoaded', iniciar);
+})();
