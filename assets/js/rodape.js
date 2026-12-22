@@ -133,9 +133,30 @@
     '#czPreco b{margin-right:.4rem;font-size:.8rem;font-weight:800}#czPreco span{font-size:.65rem;font-weight:700;color:#166534}}' +
     '@media(min-width:768px){#czPreco,#czJanela .nf-casa{display:none!important}}';
   document.head.appendChild(css);
+  // se a janela abriu antes de o site terminar de carregar, a barra não vem pronta: cria aqui
+  function cria() {
+    var titulo = modal.querySelector('h1, h2');
+    if (!titulo) return null;
+    var link = modal.querySelector('a[href*="produtos/"]');
+    var url = link ? new URL(link.getAttribute('href'), location.href).href : location.href;
+    var nome = titulo.textContent.trim();
+    var barra = document.createElement('div');
+    barra.id = 'czJanela';
+    barra.style.cssText = 'position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center';
+    barra.innerHTML = '<a target="_blank" rel="noopener"></a><button type="button" aria-label="Compartilhar este produto"></button>';
+    barra.firstChild.href = 'https://wa.me/5531972592933?text=' + encodeURIComponent('Olá! Vi "' + nome + '" no site e quero um orçamento.\nMinha cidade: (informar)\nMedida do vão: (informar)\nLink: ' + url);
+    barra.lastChild.onclick = function () {
+      if (navigator.share) navigator.share({ title: nome, url: url }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url);
+    };
+    modal.appendChild(barra);
+    return barra;
+  }
   function monta() {
+    if (!matchMedia('(max-width: 767px)').matches || !modal.open) return;
     var barra = modal.querySelector('#czJanela');
-    if (!barra || barra.dataset.nova || !matchMedia('(max-width: 767px)').matches) return;
+    if (!barra) barra = cria();
+    if (!barra || barra.dataset.nova) return;
     barra.dataset.nova = '1';
     var zap = barra.querySelector('a'), comp = barra.querySelector('button');
     zap.className = 'nf-zap';
@@ -155,7 +176,8 @@
       barra.appendChild(c);
     }
   }
-  new MutationObserver(monta).observe(modal, { childList: true, subtree: true });
+  new MutationObserver(monta).observe(modal, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
+  addEventListener('load', monta);
   monta();
 })();
 
