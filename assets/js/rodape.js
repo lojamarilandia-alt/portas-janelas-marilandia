@@ -188,10 +188,10 @@
   nav.className = 'nf-limpo';
   var css = document.createElement('style');
   css.textContent = '@media(max-width:767px){' +
-    '#navFlut.nf-limpo>a,#navFlut.nf-limpo>button{width:2.9rem;height:2.9rem;border-radius:.95rem}' +
-    '#navFlut.nf-limpo svg{width:1.4rem;height:1.4rem}' +
-    '#navFlut.nf-limpo>a.nf-zap{flex:none;width:2.9rem;padding:0;background:#fff;color:#16a34a}' +
-    '#navFlut.nf-limpo>a.nf-zap svg{width:1.55rem;height:1.55rem}' +
+    '#navFlut.nf-limpo>a,#navFlut.nf-limpo>button{width:2.6rem;height:2.6rem;border-radius:.85rem}' +
+    '#navFlut.nf-limpo svg{width:1.25rem;height:1.25rem}' +
+    '#navFlut.nf-limpo>a.nf-zap{flex:none;width:2.6rem;padding:0;background:#fff;color:#16a34a}' +
+    '#navFlut.nf-limpo>a.nf-zap svg{width:1.4rem;height:1.4rem}' +
     '#navFlut.nf-limpo>a.nf-zap span{display:none}}';
   document.head.appendChild(css);
 })();
