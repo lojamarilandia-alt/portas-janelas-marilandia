@@ -376,7 +376,7 @@
   else document.addEventListener('DOMContentLoaded', iniciar);
 })();
 
-// Celular: "Consultar medida e frete" leva o produto, o nome, a cidade e o estado do cliente
+// Celular: "Consultar medida e frete" leva o produto, o nome e a cidade/estado do cliente
 (function () {
   if (!matchMedia('(max-width: 767px)').matches) return;
   var dlg = null, produto = null;
@@ -423,7 +423,7 @@
   function retira() { var r = dlg.querySelector('[name=receber]:checked'); return !!r && r.value === 'retirada'; }
 
   function mensagem() {
-    var n = campo('nome').value.trim(), c = campo('cidade').value.trim(), uf = campo('estado').value;
+    var n = campo('nome').value.trim(), c = campo('cidade').value.trim();
     return ['Olá! Quero consultar medida e frete.', '',
       '*Produto:* ' + produto.nome].concat(produto.ficha,
       produto.sku ? ['Código: ' + produto.sku] : [],
@@ -431,7 +431,7 @@
       produto.falta ? ['Disponibilidade: consultar'] : [],
       ['Link: ' + produto.url],
       produto.junto.length ? ['Levar junto: ' + produto.junto.join(', ')] : [],
-      ['', '*Entrega:* ' + (retira() ? 'Frete por conta do cliente (retira na loja)' : 'Frete pela loja (consultar valor)'), '*Cliente:* ' + n, '*Cidade:* ' + c + ' - ' + uf],
+      ['', '*Entrega:* ' + (retira() ? 'Frete por conta do cliente (retira na loja)' : 'Frete pela loja (consultar valor)'), '*Cliente:* ' + n, '*Cidade/Estado:* ' + c],
       produto.valor ? ['', '*Valor:* ' + produto.valor + (retira() ? '' : ' (sem frete)')] : []).join('\n');
   }
 
@@ -449,9 +449,8 @@
         return '<label style="display:flex;gap:.55rem;align-items:center;margin-top:.35rem;border:1px solid #d4d4d8;border-radius:.6rem;padding:.45rem .7rem;font-size:.8125rem"><input type="radio" name="receber" value="' + o[0] + '"' + (i ? '' : ' checked') + ' style="accent-color:#128c4b"><span><b>' + o[1] + '</b><br><span style="font-size:.75rem;color:#52525b">' + o[2] + '</span></span></label>';
       }).join('') + '</fieldset>' +
       '<label style="' + rotulo + '">Seu nome<input name="nome" autocomplete="name" style="' + css + '"></label>' +
-      '<label style="' + rotulo + '">Cidade<input name="cidade" autocomplete="address-level2" style="' + css + '"></label>' +
-      '<label style="' + rotulo + '">Estado<select name="estado" style="' + css + ';background:#fff">' + 'MG AC AL AM AP BA CE DF ES GO MA MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ').map(function (u) { return '<option>' + u + '</option>'; }).join('') + '</select></label>' +
-      '<p data-aviso hidden style="color:#b91c1c;font-size:.8125rem;margin-top:.4rem">Preencha o nome e a cidade.</p>' +
+      '<label style="' + rotulo + '">Cidade e estado<input name="cidade" autocomplete="address-level2" placeholder="Ex.: Betim - MG" style="' + css + '"></label>' +
+      '<p data-aviso hidden style="color:#b91c1c;font-size:.8125rem;margin-top:.4rem">Preencha o nome, a cidade e o estado.</p>' +
       '<a target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:.9rem;background:#128c4b;color:#fff;font-weight:700;padding:.75rem;border-radius:999px;text-decoration:none">Enviar no WhatsApp</a></form>';
     document.body.appendChild(dlg);
     var a = dlg.querySelector('a'), f = dlg.querySelector('form');
@@ -460,7 +459,7 @@
     f.addEventListener('input', function () { dlg.querySelector('[data-aviso]').hidden = true; enviar(); });
     f.addEventListener('submit', function (e) { e.preventDefault(); a.click(); });
     a.addEventListener('click', function () {
-      try { localStorage.setItem('mrl-cliente', JSON.stringify(['nome', 'cidade', 'estado'].map(function (n) { return campo(n).value.trim(); }))); } catch (x) {}
+      try { localStorage.setItem('mrl-cliente', JSON.stringify(['nome', 'cidade'].map(function (n) { return campo(n).value.trim(); }))); } catch (x) {}
       setTimeout(function () { dlg.close(); }, 100);
     });
   }
@@ -492,7 +491,7 @@
     dlg.querySelector('[data-produto-nome]').textContent = produto.nome;
     try {
       var g = JSON.parse(localStorage.getItem('mrl-cliente'));
-      if (g && g.length === 3 && /^[A-Z]{2}$/.test(g[2])) ['nome', 'cidade', 'estado'].forEach(function (n, i) { campo(n).value = g[i]; });
+      if (g) ['nome', 'cidade'].forEach(function (n, i) { campo(n).value = g[i]; });
     } catch (x) {}
     dlg.querySelector('[data-aviso]').hidden = true;
     enviar();
