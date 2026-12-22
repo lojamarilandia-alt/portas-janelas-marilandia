@@ -117,3 +117,44 @@
   if (frase && document.getElementById('ppPreco') && (document.documentElement.lang || 'pt').slice(0, 2) === 'pt')
     frase.textContent = 'Consultar medida e frete';
 })();
+
+// A janela do produto (home e categorias) usa os mesmos botões flutuantes.
+(function () {
+  var modal = document.getElementById('modal'), nav = document.getElementById('navFlut');
+  if (!modal || !nav || (document.documentElement.lang || 'pt').slice(0, 2) !== 'pt') return;
+  var css = document.createElement('style');
+  css.textContent = '@media(max-width:767px){' +
+    '#modal #czJanela{transform:none!important;left:0!important;right:0!important;padding:0 12px;justify-content:center;gap:8px!important}' +
+    '#modal #czJanela>a,#modal #czJanela>button{pointer-events:auto!important;flex:none!important;width:3.5rem!important;height:3.5rem!important;border-radius:1.15rem!important;border:0;background:#fff!important;color:#18181B!important;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.22)!important}' +
+    '#modal #czJanela>a.nf-zap{flex:0 1 auto!important;width:auto!important;min-width:0;gap:.4rem;padding:0 .7rem;background:#16a34a!important;color:#fff!important;font-size:.8125rem!important;font-weight:700;white-space:nowrap;text-decoration:none}' +
+    '#modal #czJanela svg{width:1.7rem;height:1.7rem}#modal #czJanela>a.nf-zap svg{width:1.35rem;height:1.35rem;flex:none}' +
+    '#modal{padding-bottom:6.5rem}' +
+    '#czPreco{position:absolute;left:12px;bottom:calc(100% + 8px);background:#fff;color:#18181B;border-radius:999px;padding:.2rem .6rem;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.22)}' +
+    '#czPreco b{margin-right:.4rem;font-size:.8rem;font-weight:800}#czPreco span{font-size:.65rem;font-weight:700;color:#166534}}' +
+    '@media(min-width:768px){#czPreco,#czJanela .nf-casa{display:none!important}}';
+  document.head.appendChild(css);
+  function monta() {
+    var barra = modal.querySelector('#czJanela');
+    if (!barra || barra.dataset.nova || !matchMedia('(max-width: 767px)').matches) return;
+    barra.dataset.nova = '1';
+    var zap = barra.querySelector('a'), comp = barra.querySelector('button');
+    zap.className = 'nf-zap';
+    zap.innerHTML = nav.querySelector('.nf-zap svg').outerHTML + '<span>Consultar medida e frete</span>';
+    comp.innerHTML = nav.querySelector('button svg').outerHTML;
+    var casa = nav.querySelector('a:not(.nf-zap)').cloneNode(true);
+    casa.className = 'nf-casa';
+    barra.appendChild(casa);
+    var preco = Array.prototype.find.call(modal.querySelectorAll('p,span,strong,b,div'), function (e) {
+      return !e.children.length && /^R\$\s*[\d.]+,\d\d$/.test(e.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) >= 24;
+    });
+    if (preco) {
+      var c = document.createElement('div');
+      c.id = 'czPreco';
+      c.innerHTML = '<b></b><span>até 10x ou desconto à vista</span>';
+      c.firstChild.textContent = preco.textContent.trim();
+      barra.appendChild(c);
+    }
+  }
+  new MutationObserver(monta).observe(modal, { childList: true, subtree: true });
+  monta();
+})();
