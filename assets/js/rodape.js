@@ -73,6 +73,7 @@
   var zap = nav.querySelector('.nf-zap');
   // usa a mesma mensagem (produto, cidade) que a página já prepara
   zap.addEventListener('click', function () {
+    if (zap.dataset.form) return;
     var antigo = document.querySelector('#cz-barra .cz-zap[href*="wa.me"]') || document.querySelector('a.zap.fixed[href*="wa.me"]');
     if (antigo) zap.href = antigo.href;
   });
@@ -160,6 +161,7 @@
     barra.dataset.nova = '1';
     var zap = barra.querySelector('a'), comp = barra.querySelector('button');
     zap.className = 'nf-zap';
+    zap.href = '#consultar'; zap.removeAttribute('target');
     zap.innerHTML = nav.querySelector('.nf-zap svg').outerHTML + '<span>Consultar medida e frete</span>';
     comp.innerHTML = nav.querySelector('button svg').outerHTML;
     var casa = nav.querySelector('.nf-casa').cloneNode(true);
@@ -326,15 +328,16 @@
       sel.forEach(function (i) { i.add.click(); });
     });
 
-    // o botão de WhatsApp que já existe leva os itens marcados na mensagem
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('#ppZap, .nf-zap'), sel = marcados();
-      if (!a || !a.href || !sel.length) return;
-      e.preventDefault();
-      var u = new URL(a.href), h = document.querySelector('h1');
-      u.searchParams.set('text', 'Olá! Vi o produto ' + (h ? h.textContent.trim() : '') + ' no site e quero levar junto: ' + sel.map(function (i) { return i.nome; }).join(', ') + '. Podem confirmar medidas, quantidades e valor?');
-      window.open(u.toString(), '_blank', 'noopener');
-    }, true);
+    // o "Avise-me / tirar dúvida" do produto também leva os itens marcados
+    var original = null;
+    box.addEventListener('change', function () {
+      var sel = marcados();
+      if (original === null) original = zap.getAttribute('href');
+      if (!sel.length) { zap.setAttribute('href', original); return; }
+      var u = new URL(original, location.href);
+      u.searchParams.set('text', (u.searchParams.get('text') || '') + ' Quero levar junto: ' + sel.map(function (x) { return x.nome; }).join(', ') + '.');
+      zap.setAttribute('href', u.toString());
+    });
   }
 
   function carrinho() {
@@ -371,4 +374,118 @@
   function iniciar() { leveJunto(); carrinho(); }
   if (document.readyState === 'complete') iniciar();
   else document.addEventListener('DOMContentLoaded', iniciar);
+})();
+
+// Celular: "Consultar medida e frete" leva o produto, o nome e o endereço do cliente
+(function () {
+  if (!matchMedia('(max-width: 767px)').matches) return;
+  var dlg = null, produto = null;
+
+  function preparar() {
+    var z = document.querySelector('#navFlut .nf-zap');
+    if (!z) return;
+    if (document.body.getAttribute('data-produto')) {
+      z.dataset.form = '1'; z.setAttribute('href', '#consultar'); z.removeAttribute('target');
+    } else if (window.ZapContexto) {
+      z.setAttribute('href', window.ZapContexto.link()); // a mensagem já fica no botão, antes do toque
+    }
+  }
+
+  function dados(botao) {
+    var modal = botao.closest('#modal'), h, url;
+    if (modal) {
+      h = modal.querySelector('h1, h2');
+      var l = modal.querySelector('a[href*="produtos/"]');
+      url = l ? new URL(l.getAttribute('href'), location.href).href : location.href;
+    } else {
+      h = document.querySelector('h1');
+      var c = document.querySelector('link[rel="canonical"]');
+      url = c ? c.href : location.href.split('#')[0];
+    }
+    var junto = modal ? [] : [].map.call(document.querySelectorAll('#leveJunto input:checked'), function (i) { return i.parentElement.querySelector('span').textContent; });
+    // ficha da opção escolhida: a mesma do botão de compra
+    var raiz = modal || document;
+    var comprar = raiz.querySelector('[data-usa-qtd][data-comprar]'), sku = comprar ? comprar.getAttribute('data-comprar') : '';
+    var qtdEl = raiz.querySelector(modal ? '#mQtd' : '#ppQtd'), qtd = qtdEl ? +qtdEl.value || 1 : 1;
+    var v = null;
+    try { P.some(function (p) { return (p.v || []).some(function (x) { if (x.s === sku) { v = x; return true; } return false; }); }); } catch (x) {}
+    var ficha = v ? Object.keys(v.a || {}).map(function (k) { return k + ': ' + v.a[k]; }) : [];
+    var visivel = raiz.querySelector('#ppPreco');
+    var unit = v && v.p ? v.p : visivel ? parseFloat(visivel.textContent.replace(/[^\d,]/g, '').replace(',', '.')) : 0;
+    var valor = unit ? (unit * qtd).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+    return { nome: h ? h.textContent.trim() : document.title, url: url, junto: junto, ficha: ficha, sku: sku, qtd: qtd, valor: valor,
+      falta: !!(comprar && comprar.disabled) };
+  }
+
+  function campo(n) { return dlg.querySelector('[name=' + n + ']'); }
+  function faltando() { return ['nome', 'cidade'].map(campo).filter(function (c) { return !c.value.trim(); })[0]; }
+
+  function mensagem() {
+    var n = campo('nome').value.trim(), c = campo('cidade').value.trim(), e = campo('endereco').value.trim();
+    return ['Olá! Quero consultar medida e frete.', '',
+      '*Produto:* ' + produto.nome].concat(produto.ficha,
+      produto.sku ? ['Código: ' + produto.sku] : [],
+      ['Quantidade: ' + produto.qtd],
+      produto.falta ? ['Disponibilidade: consultar'] : [],
+      ['Link: ' + produto.url],
+      produto.junto.length ? ['Levar junto: ' + produto.junto.join(', ')] : [],
+      ['', '*Cliente:* ' + n, '*Cidade:* ' + c], e ? ['*Endereço:* ' + e] : [],
+      produto.valor ? ['', '*Valor:* ' + produto.valor + ' (sem frete)'] : []).join('\n');
+  }
+
+  function enviar() { dlg.querySelector('a').href = 'https://wa.me/5531972592933?text=' + encodeURIComponent(mensagem()); }
+
+  function cria() {
+    var css = 'width:100%;margin-top:.25rem;border:1px solid #d4d4d8;border-radius:.6rem;padding:.6rem .75rem;font-size:1rem';
+    var rotulo = 'display:block;margin-top:.7rem;font-size:.8125rem;font-weight:700';
+    dlg = document.createElement('dialog'); dlg.id = 'consultaDlg'; dlg.setAttribute('aria-label', 'Consultar medida e frete');
+    dlg.style.cssText = 'width:calc(100% - 24px);max-width:26rem;border:0;border-radius:1.1rem;padding:1rem;margin:auto auto 12px;box-shadow:0 10px 40px rgba(0,0,0,.3)';
+    dlg.innerHTML = '<form novalidate><div style="display:flex;justify-content:space-between;align-items:center"><b>Consultar medida e frete</b><button type="button" aria-label="Fechar" style="border:0;background:none;font-size:1.2rem;padding:0 .25rem">✕</button></div>' +
+      '<p data-produto-nome style="font-size:.8125rem;color:#52525b;margin-top:.2rem"></p>' +
+      '<label style="' + rotulo + '">Seu nome<input name="nome" autocomplete="name" style="' + css + '"></label>' +
+      '<label style="' + rotulo + '">Cidade<input name="cidade" autocomplete="address-level2" style="' + css + '"></label>' +
+      '<label style="' + rotulo + '">Endereço (rua e bairro) <span style="font-weight:400">opcional</span><input name="endereco" autocomplete="street-address" style="' + css + '"></label>' +
+      '<p data-aviso hidden style="color:#b91c1c;font-size:.8125rem;margin-top:.4rem">Preencha o nome e a cidade.</p>' +
+      '<a target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:.9rem;background:#128c4b;color:#fff;font-weight:700;padding:.75rem;border-radius:999px;text-decoration:none">Enviar no WhatsApp</a></form>';
+    document.body.appendChild(dlg);
+    var a = dlg.querySelector('a'), f = dlg.querySelector('form');
+    dlg.querySelector('button').onclick = function () { dlg.close(); };
+    f.addEventListener('input', function () { dlg.querySelector('[data-aviso]').hidden = true; enviar(); });
+    f.addEventListener('submit', function (e) { e.preventDefault(); a.click(); });
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('mrl-cliente', JSON.stringify(['nome', 'cidade', 'endereco'].map(function (n) { return campo(n).value.trim(); }))); } catch (x) {}
+      setTimeout(function () { dlg.close(); }, 100);
+    });
+  }
+
+  // registrado na janela antes da medição: sem preencher, o WhatsApp não abre
+  window.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('#consultaDlg a');
+    if (!t) return;
+    var vazio = faltando();
+    if (vazio) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      dlg.querySelector('[data-aviso]').hidden = false; vazio.focus();
+    }
+  }, true);
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#navFlut .nf-zap[data-form], #modal #czJanela>a.nf-zap');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation(); // senão o site trata o "#consultar" como link e troca de página
+    if (!dlg) cria();
+    produto = dados(b);
+    dlg.querySelector('[data-produto-nome]').textContent = produto.nome;
+    try {
+      var g = JSON.parse(localStorage.getItem('mrl-cliente'));
+      if (g && g.length === 3) ['nome', 'cidade', 'endereco'].forEach(function (n, i) { campo(n).value = g[i]; });
+    } catch (x) {}
+    dlg.querySelector('[data-aviso]').hidden = true;
+    enviar();
+    dlg.showModal();
+  }, true);
+
+  if (document.readyState === 'complete') preparar();
+  else { document.addEventListener('DOMContentLoaded', preparar); window.addEventListener('load', preparar); }
+  setTimeout(preparar, 1500);
 })();
