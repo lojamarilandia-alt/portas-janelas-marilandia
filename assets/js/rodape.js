@@ -376,7 +376,7 @@
   else document.addEventListener('DOMContentLoaded', iniciar);
 })();
 
-// Celular: "Consultar medida e frete" leva o produto, o nome e o endereço do cliente
+// Celular: "Consultar medida e frete" leva o produto, o nome, a cidade e o estado do cliente
 (function () {
   if (!matchMedia('(max-width: 767px)').matches) return;
   var dlg = null, produto = null;
@@ -421,7 +421,7 @@
   function faltando() { return ['nome', 'cidade'].map(campo).filter(function (c) { return !c.value.trim(); })[0]; }
 
   function mensagem() {
-    var n = campo('nome').value.trim(), c = campo('cidade').value.trim(), e = campo('endereco').value.trim();
+    var n = campo('nome').value.trim(), c = campo('cidade').value.trim(), uf = campo('estado').value;
     return ['Olá! Quero consultar medida e frete.', '',
       '*Produto:* ' + produto.nome].concat(produto.ficha,
       produto.sku ? ['Código: ' + produto.sku] : [],
@@ -429,7 +429,7 @@
       produto.falta ? ['Disponibilidade: consultar'] : [],
       ['Link: ' + produto.url],
       produto.junto.length ? ['Levar junto: ' + produto.junto.join(', ')] : [],
-      ['', '*Cliente:* ' + n, '*Cidade:* ' + c], e ? ['*Endereço:* ' + e] : [],
+      ['', '*Cliente:* ' + n, '*Cidade:* ' + c + ' - ' + uf],
       produto.valor ? ['', '*Valor:* ' + produto.valor + ' (sem frete)'] : []).join('\n');
   }
 
@@ -444,16 +444,17 @@
       '<p data-produto-nome style="font-size:.8125rem;color:#52525b;margin-top:.2rem"></p>' +
       '<label style="' + rotulo + '">Seu nome<input name="nome" autocomplete="name" style="' + css + '"></label>' +
       '<label style="' + rotulo + '">Cidade<input name="cidade" autocomplete="address-level2" style="' + css + '"></label>' +
-      '<label style="' + rotulo + '">Endereço (rua e bairro) <span style="font-weight:400">opcional</span><input name="endereco" autocomplete="street-address" style="' + css + '"></label>' +
+      '<label style="' + rotulo + '">Estado<select name="estado" style="' + css + ';background:#fff">' + 'MG AC AL AM AP BA CE DF ES GO MA MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ').map(function (u) { return '<option>' + u + '</option>'; }).join('') + '</select></label>' +
       '<p data-aviso hidden style="color:#b91c1c;font-size:.8125rem;margin-top:.4rem">Preencha o nome e a cidade.</p>' +
       '<a target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:.9rem;background:#128c4b;color:#fff;font-weight:700;padding:.75rem;border-radius:999px;text-decoration:none">Enviar no WhatsApp</a></form>';
     document.body.appendChild(dlg);
     var a = dlg.querySelector('a'), f = dlg.querySelector('form');
     dlg.querySelector('button').onclick = function () { dlg.close(); };
+    f.addEventListener('change', enviar);
     f.addEventListener('input', function () { dlg.querySelector('[data-aviso]').hidden = true; enviar(); });
     f.addEventListener('submit', function (e) { e.preventDefault(); a.click(); });
     a.addEventListener('click', function () {
-      try { localStorage.setItem('mrl-cliente', JSON.stringify(['nome', 'cidade', 'endereco'].map(function (n) { return campo(n).value.trim(); }))); } catch (x) {}
+      try { localStorage.setItem('mrl-cliente', JSON.stringify(['nome', 'cidade', 'estado'].map(function (n) { return campo(n).value.trim(); }))); } catch (x) {}
       setTimeout(function () { dlg.close(); }, 100);
     });
   }
@@ -478,7 +479,7 @@
     dlg.querySelector('[data-produto-nome]').textContent = produto.nome;
     try {
       var g = JSON.parse(localStorage.getItem('mrl-cliente'));
-      if (g && g.length === 3) ['nome', 'cidade', 'endereco'].forEach(function (n, i) { campo(n).value = g[i]; });
+      if (g && g.length === 3 && /^[A-Z]{2}$/.test(g[2])) ['nome', 'cidade', 'estado'].forEach(function (n, i) { campo(n).value = g[i]; });
     } catch (x) {}
     dlg.querySelector('[data-aviso]').hidden = true;
     enviar();
