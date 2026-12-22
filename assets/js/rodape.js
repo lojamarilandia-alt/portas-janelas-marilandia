@@ -195,3 +195,15 @@
     '#navFlut.nf-limpo>a.nf-zap span{display:none}}';
   document.head.appendChild(css);
 })();
+
+// Produto (página e janela): botões menores.
+(function () {
+  var css = document.createElement('style');
+  css.textContent = '@media(max-width:767px){' +
+    '#navFlut:not(.nf-limpo)>a,#navFlut:not(.nf-limpo)>button,#modal #czJanela>a,#modal #czJanela>button{width:2.75rem!important;height:2.75rem!important;border-radius:.9rem!important}' +
+    '#navFlut:not(.nf-limpo)>a.nf-zap,#modal #czJanela>a.nf-zap{width:auto!important;font-size:.75rem!important}' +
+    '#navFlut:not(.nf-limpo) svg,#modal #czJanela svg{width:1.3rem!important;height:1.3rem!important}' +
+    '#navFlut:not(.nf-limpo)>a.nf-zap svg,#modal #czJanela>a.nf-zap svg{width:1.1rem!important;height:1.1rem!important}' +
+    '#navPreco,#czPreco{padding:.1rem .55rem!important}#navPreco b,#czPreco b{font-size:.75rem!important}#navPreco span,#czPreco span{font-size:.62rem!important}}';
+  document.head.appendChild(css);
+})();
