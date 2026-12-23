@@ -2668,5 +2668,11 @@
     <g:availability>in_stock</g:availability>
     <g:price>699.00 BRL</g:price>
   </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-BAS-P178-80X60-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>179.00 BRL</g:price>
+  </item>
 </channel>
 </rss>
