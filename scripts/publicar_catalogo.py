@@ -373,7 +373,9 @@ def main():
         import publicar_inativos
         _P = P_atual()
         _cods = {n['codigo'] for n in snap['produtos']}
-        inativos = [p for p in _P if p['f'] not in _cods]
+        # cadastrados direto no site (ainda não existem no painel): a publicação não pode tirá-los do ar
+        so_site = set(json.loads(ler('dados/somente_site.json')))
+        inativos = [p for p in _P if p['f'] not in _cods and p['f'] not in so_site]
         al_i, av_i = publicar_inativos.aplicar(RAIZ, _P, inativos, dry=a.dry_run)
         if al_i and not any(x.startswith('TRAVA') for x in av_i):
             resumo.append(f'{len(inativos)} produto(s) inativo(s) tirado(s) do ar ({len(al_i)} arquivo(s) alterado(s)).')
