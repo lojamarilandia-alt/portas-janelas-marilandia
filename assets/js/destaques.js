@@ -1,14 +1,14 @@
 /* Vitrine "Mais Acessados" da página inicial. Nomes, fotos, medidas e preços vêm de dados.js.
-   ACESSADOS = produtos com mais visualizações no Google Analytics (Páginas e telas), de 02/09 a 30/11/2026, em ordem.
+   ACESSADOS = produtos com mais visualizações no Google Analytics (Páginas e telas), de 02/09 a 30/11/2026, em ordem. Os dois que saíram do ar foram trocados por p044 e p019.
    Para atualizar a vitrine, troque os códigos nas listas abaixo. */
 (() => {
-  const ACESSADOS = ["p002", "p026", "p009", "p077", "p110", "p020", "p004", "p025", "p107", "p104"];
+  const ACESSADOS = ["p002", "p026", "p009", "p077", "p110", "p020", "p004", "p025", "p044", "p019"];
   const GRUPOS = {
-    madeira: { ids: ["p107", "p104", "p106", "p032", "p108"], link: "#lista-m0", ver: "Ver todas as portas de madeira" },
+    madeira: { ids: ["p032", "p108", "p045", "p011", "p051"], link: "#lista-m0", ver: "Ver todas as portas de madeira" },
     janelas: { ids: ["p044", "p002", "p013", "p022", "p064"], link: "categorias/janelas-de-aluminio.html", ver: "Ver todas as janelas de alumínio" },
-    maximar: { ids: ["p019", "p102", "p103", "p101"], link: "?busca=maxi-ar", ver: "Ver os vitrôs maxim-ar" },
+    maximar: { ids: ["p019", "p103", "p115"], link: "?busca=maxi-ar", ver: "Ver os vitrôs maxim-ar" },
     portas: { ids: ["p119", "p111", "p093", "p110", "p049"], link: "#lista-m1", ver: "Ver todas as portas de alumínio" },
-    ferragens: { ids: ["p047", "p094", "p089", "p095", "p096"], link: "#lista-m4", ver: "Ver ferragens, tintas e acessórios" }
+    ferragens: { ids: ["p047", "p094", "p089", "p095", "p097"], link: "#lista-m4", ver: "Ver ferragens, tintas e acessórios" }
   };
   const grade = document.getElementById("dq-grade");
   if (!grade || typeof P === "undefined") return;
