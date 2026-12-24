@@ -5,8 +5,8 @@
  * Ordem de decisão (cascata):
  *   1) Parâmetro de URL  ?local= | ?bairro= | ?cidade=   -> salvo no sessionStorage
  *   2) Valor já salvo na sessão
- *   3) Geolocalização por IP (ipwho.is, depois ipapi.co), só se o estado for MG
- *   4) Fallback: não altera nada (o texto padrão do HTML permanece)
+ *   3) Geolocalização por IP (ipwho.is, depois ipapi.co): em MG mostra a cidade; nos outros estados, o nome do estado
+ *   4) Fallback: textos padrão do HTML; os selos de entrega viram "Envio para todo o Brasil"
  *
  * Marcação no HTML:
  *   <span data-geo="local">sua região</span>                       -> "Savassi"
@@ -19,7 +19,7 @@
 
   var CONFIG = {
     params: ['local', 'bairro', 'cidade'],   // ordem de prioridade na URL
-    storageKey: 'geo_local_v4',
+    storageKey: 'geo_local_v5',
     timeoutMs: 4000,                          // limite de cada consulta por IP (4G do interior é lento)
     maxLen: 40,
     fadeMs: 180
@@ -54,9 +54,21 @@
    'nova uniao','rio manso','sao joaquim de bicas','taquaracu de minas'
   ].forEach(function (k) { SERVED[k] = 1; });
 
-  // Tipo de entrega do lugar aplicado: '' = rápida (Grande BH e bairros),
-  // 'mg' = interior de MG (transporte próprio), 'url' = cidade vinda do ?cidade= (estado desconhecido)
+  // Tipo de entrega do lugar aplicado: '' = rápida (Minas Gerais, veículos da loja),
+  // 'uf' = outro estado (transportadora), 'url' = cidade vinda do ?cidade= que não é de MG
   var envio = '';
+
+  // Outros estados: [nome, artigo]
+  var UF = { AC: ['Acre', 'o'], AL: ['Alagoas', ''], AP: ['Amapá', 'o'], AM: ['Amazonas', 'o'], BA: ['Bahia', 'a'], CE: ['Ceará', 'o'], DF: ['Distrito Federal', 'o'], ES: ['Espírito Santo', 'o'], GO: ['Goiás', ''], MA: ['Maranhão', 'o'], MT: ['Mato Grosso', ''], MS: ['Mato Grosso do Sul', ''], PA: ['Pará', 'o'], PB: ['Paraíba', 'a'], PR: ['Paraná', 'o'], PE: ['Pernambuco', ''], PI: ['Piauí', 'o'], RJ: ['Rio de Janeiro', 'o'], RN: ['Rio Grande do Norte', 'o'], RS: ['Rio Grande do Sul', 'o'], RO: ['Rondônia', ''], RR: ['Roraima', ''], SC: ['Santa Catarina', ''], SP: ['São Paulo', ''], SE: ['Sergipe', ''], TO: ['Tocantins', 'o'] };
+  function ufInfo(nome) { for (var k in UF) if (UF[k][0] === nome) return UF[k]; return null; }
+  // "o Maranhão", "a Bahia", "Goiás", "Guanhães"
+  function comArtigo(place) { var u = envio === 'uf' && ufInfo(place); return u && u[1] ? u[1] + ' ' + place : place; }
+  // "do Maranhão", "da Bahia", "de Goiás", "de Guanhães"
+  function comDe(place) { var u = envio === 'uf' && ufInfo(place); return 'd' + (u && u[1] ? u[1] : 'e') + ' ' + place; }
+
+  // Todos os municípios de MG com a grafia certa (as APIs de IP às vezes devolvem sem acento)
+  var CIDADES_MG = {};
+  ("Abadia dos Dourados|Abaeté|Abre Campo|Acaiaca|Açucena|Água Boa|Água Comprida|Aguanil|Águas Formosas|Águas Vermelhas|Aimorés|Aiuruoca|Alagoa|Albertina|Além Paraíba|Alfenas|Alfredo Vasconcelos|Almenara|Alpercata|Alpinópolis|Alterosa|Alto Caparaó|Alto Jequitibá|Alto Rio Doce|Alvarenga|Alvinópolis|Alvorada de Minas|Amparo do Serra|Andradas|Andrelândia|Angelândia|Antônio Carlos|Antônio Dias|Antônio Prado de Minas|Araçaí|Aracitaba|Araçuaí|Araguari|Arantina|Araponga|Araporã|Arapuá|Araújos|Araxá|Arceburgo|Arcos|Areado|Argirita|Aricanduva|Arinos|Astolfo Dutra|Ataléia|Augusto de Lima|Baependi|Baldim|Bambuí|Bandeira|Bandeira do Sul|Barão de Cocais|Barão de Monte Alto|Barbacena|Barra Longa|Barroso|Bela Vista de Minas|Belmiro Braga|Belo Horizonte|Belo Oriente|Belo Vale|Berilo|Berizal|Bertópolis|Betim|Bias Fortes|Bicas|Biquinhas|Boa Esperança|Bocaina de Minas|Bocaiúva|Bom Despacho|Bom Jardim de Minas|Bom Jesus da Penha|Bom Jesus do Amparo|Bom Jesus do Galho|Bom Repouso|Bom Sucesso|Bonfim|Bonfinópolis de Minas|Bonito de Minas|Borda da Mata|Botelhos|Botumirim|Brás Pires|Brasilândia de Minas|Brasília de Minas|Brasópolis|Braúnas|Brumadinho|Bueno Brandão|Buenópolis|Bugre|Buritis|Buritizeiro|Cabeceira Grande|Cabo Verde|Cachoeira da Prata|Cachoeira de Minas|Cachoeira de Pajeú|Cachoeira Dourada|Caetanópolis|Caeté|Caiana|Cajuri|Caldas|Camacho|Camanducaia|Cambuí|Cambuquira|Campanário|Campanha|Campestre|Campina Verde|Campo Azul|Campo Belo|Campo do Meio|Campo Florido|Campos Altos|Campos Gerais|Cana Verde|Canaã|Canápolis|Candeias|Cantagalo|Caparaó|Capela Nova|Capelinha|Capetinga|Capim Branco|Capinópolis|Capitão Andrade|Capitão Enéas|Capitólio|Caputira|Caraí|Caranaíba|Carandaí|Carangola|Caratinga|Carbonita|Careaçu|Carlos Chagas|Carmésia|Carmo da Cachoeira|Carmo da Mata|Carmo de Minas|Carmo do Cajuru|Carmo do Paranaíba|Carmo do Rio Claro|Carmópolis de Minas|Carneirinho|Carrancas|Carvalhópolis|Carvalhos|Casa Grande|Cascalho Rico|Cássia|Cataguases|Catas Altas|Catas Altas da Noruega|Catuji|Catuti|Caxambu|Cedro do Abaeté|Central de Minas|Centralina|Chácara|Chalé|Chapada do Norte|Chapada Gaúcha|Chiador|Cipotânea|Claraval|Claro dos Poções|Cláudio|Coimbra|Coluna|Comendador Gomes|Comercinho|Conceição da Aparecida|Conceição da Barra de Minas|Conceição das Alagoas|Conceição das Pedras|Conceição de Ipanema|Conceição do Mato Dentro|Conceição do Pará|Conceição do Rio Verde|Conceição dos Ouros|Cônego Marinho|Confins|Congonhal|Congonhas|Congonhas do Norte|Conquista|Conselheiro Lafaiete|Conselheiro Pena|Consolação|Contagem|Coqueiral|Coração de Jesus|Cordisburgo|Cordislândia|Corinto|Coroaci|Coromandel|Coronel Fabriciano|Coronel Murta|Coronel Pacheco|Coronel Xavier Chaves|Córrego Danta|Córrego do Bom Jesus|Córrego Fundo|Córrego Novo|Couto de Magalhães de Minas|Crisólita|Cristais|Cristália|Cristiano Otoni|Cristina|Crucilândia|Cruzeiro da Fortaleza|Cruzília|Cuparaque|Curral de Dentro|Curvelo|Datas|Delfim Moreira|Delfinópolis|Delta|Descoberto|Desterro de Entre Rios|Desterro do Melo|Diamantina|Diogo de Vasconcelos|Dionísio|Divinésia|Divino|Divino das Laranjeiras|Divinolândia de Minas|Divinópolis|Divisa Alegre|Divisa Nova|Divisópolis|Dom Bosco|Dom Cavati|Dom Joaquim|Dom Silvério|Dom Viçoso|Dona Euzébia|Dores de Campos|Dores de Guanhães|Dores do Indaiá|Dores do Turvo|Doresópolis|Douradoquara|Durandé|Elói Mendes|Engenheiro Caldas|Engenheiro Navarro|Entre Folhas|Entre Rios de Minas|Ervália|Esmeraldas|Espera Feliz|Espinosa|Espírito Santo do Dourado|Estiva|Estrela Dalva|Estrela do Indaiá|Estrela do Sul|Eugenópolis|Ewbank da Câmara|Extrema|Fama|Faria Lemos|Felício dos Santos|Felisburgo|Felixlândia|Fernandes Tourinho|Ferros|Fervedouro|Florestal|Formiga|Formoso|Fortaleza de Minas|Fortuna de Minas|Francisco Badaró|Francisco Dumont|Francisco Sá|Franciscópolis|Frei Gaspar|Frei Inocêncio|Frei Lagonegro|Fronteira|Fronteira dos Vales|Fruta de Leite|Frutal|Funilândia|Galiléia|Gameleiras|Glaucilândia|Goiabeira|Goianá|Gonçalves|Gonzaga|Gouveia|Governador Valadares|Grão Mogol|Grupiara|Guanhães|Guapé|Guaraciaba|Guaraciama|Guaranésia|Guarani|Guarará|Guarda-Mor|Guaxupé|Guidoval|Guimarânia|Guiricema|Gurinhatã|Heliodora|Iapu|Ibertioga|Ibiá|Ibiaí|Ibiracatu|Ibiraci|Ibirité|Ibitiúra de Minas|Ibituruna|Icaraí de Minas|Igarapé|Igaratinga|Iguatama|Ijaci|Ilicínea|Imbé de Minas|Inconfidentes|Indaiabira|Indianópolis|Ingaí|Inhapim|Inhaúma|Inimutaba|Ipaba|Ipanema|Ipatinga|Ipiaçu|Ipuiúna|Iraí de Minas|Itabira|Itabirinha de Mantena|Itabirito|Itacambira|Itacarambi|Itaguara|Itaipé|Itajubá|Itamarandiba|Itamarati de Minas|Itambacuri|Itambé do Mato Dentro|Itamogi|Itamonte|Itanhandu|Itanhomi|Itaobim|Itapagipe|Itapecerica|Itapeva|Itatiaiuçu|Itaú de Minas|Itaúna|Itaverava|Itinga|Itueta|Ituiutaba|Itumirim|Iturama|Itutinga|Jaboticatubas|Jacinto|Jacuí|Jacutinga|Jaguaraçu|Jaíba|Jampruca|Janaúba|Januária|Japaraíba|Japonvar|Jeceaba|Jenipapo de Minas|Jequeri|Jequitaí|Jequitibá|Jequitinhonha|Jesuânia|Joaíma|Joanésia|João Monlevade|João Pinheiro|Joaquim Felício|Jordânia|José Gonçalves de Minas|José Raydan|Josenópolis|Juatuba|Juiz de Fora|Juramento|Juruaia|Juvenília|Ladainha|Lagamar|Lagoa da Prata|Lagoa dos Patos|Lagoa Dourada|Lagoa Formosa|Lagoa Grande|Lagoa Santa|Lajinha|Lambari|Lamim|Laranjal|Lassance|Lavras|Leandro Ferreira|Leme do Prado|Leopoldina|Liberdade|Lima Duarte|Limeira do Oeste|Lontra|Luisburgo|Luislândia|Luminárias|Luz|Machacalis|Machado|Madre de Deus de Minas|Malacacheta|Mamonas|Manga|Manhuaçu|Manhumirim|Mantena|Mar de Espanha|Maravilhas|Maria da Fé|Mariana|Marilac|Mário Campos|Maripá de Minas|Marliéria|Marmelópolis|Martinho Campos|Martins Soares|Mata Verde|Materlândia|Mateus Leme|Mathias Lobato|Matias Barbosa|Matias Cardoso|Matipó|Mato Verde|Matozinhos|Matutina|Medeiros|Medina|Mendes Pimentel|Mercês|Mesquita|Minas Novas|Minduri|Mirabela|Miradouro|Miraí|Miravânia|Moeda|Moema|Monjolos|Monsenhor Paulo|Montalvânia|Monte Alegre de Minas|Monte Azul|Monte Belo|Monte Carmelo|Monte Formoso|Monte Santo de Minas|Monte Sião|Montes Claros|Montezuma|Morada Nova de Minas|Morro da Garça|Morro do Pilar|Munhoz|Muriaé|Mutum|Muzambinho|Nacip Raydan|Nanuque|Naque|Natalândia|Natércia|Nazareno|Nepomuceno|Ninheira|Nova Belém|Nova Era|Nova Lima|Nova Módica|Nova Ponte|Nova Porteirinha|Nova Resende|Nova Serrana|Nova União|Novo Cruzeiro|Novo Oriente de Minas|Novorizonte|Olaria|Olhos-d'Água|Olímpio Noronha|Oliveira|Oliveira Fortes|Onça de Pitangui|Oratórios|Orizânia|Ouro Branco|Ouro Fino|Ouro Preto|Ouro Verde de Minas|Padre Carvalho|Padre Paraíso|Pai Pedro|Paineiras|Pains|Paiva|Palma|Palmópolis|Papagaios|Pará de Minas|Paracatu|Paraguaçu|Paraisópolis|Paraopeba|Passa Quatro|Passa Tempo|Passa-Vinte|Passabém|Passos|Patis|Patos de Minas|Patrocínio|Patrocínio do Muriaé|Paula Cândido|Paulistas|Pavão|Peçanha|Pedra Azul|Pedra Bonita|Pedra do Anta|Pedra do Indaiá|Pedra Dourada|Pedralva|Pedras de Maria da Cruz|Pedrinópolis|Pedro Leopoldo|Pedro Teixeira|Pequeri|Pequi|Perdigão|Perdizes|Perdões|Periquito|Pescador|Piau|Piedade de Caratinga|Piedade de Ponte Nova|Piedade do Rio Grande|Piedade dos Gerais|Pimenta|Pingo-d'Água|Pintópolis|Piracema|Pirajuba|Piranga|Piranguçu|Piranguinho|Pirapetinga|Pirapora|Piraúba|Pitangui|Piumhi|Planura|Poço Fundo|Poços de Caldas|Pocrane|Pompéu|Ponte Nova|Ponto Chique|Ponto dos Volantes|Porteirinha|Porto Firme|Poté|Pouso Alegre|Pouso Alto|Prados|Prata|Pratápolis|Pratinha|Presidente Bernardes|Presidente Juscelino|Presidente Kubitschek|Presidente Olegário|Prudente de Morais|Quartel Geral|Queluzito|Raposos|Raul Soares|Recreio|Reduto|Resende Costa|Resplendor|Ressaquinha|Riachinho|Riacho dos Machados|Ribeirão das Neves|Ribeirão Vermelho|Rio Acima|Rio Casca|Rio do Prado|Rio Doce|Rio Espera|Rio Manso|Rio Novo|Rio Paranaíba|Rio Pardo de Minas|Rio Piracicaba|Rio Pomba|Rio Preto|Rio Vermelho|Ritápolis|Rochedo de Minas|Rodeiro|Romaria|Rosário da Limeira|Rubelita|Rubim|Sabará|Sabinópolis|Sacramento|Salinas|Salto da Divisa|Santa Bárbara|Santa Bárbara do Leste|Santa Bárbara do Monte Verde|Santa Bárbara do Tugúrio|Santa Cruz de Minas|Santa Cruz de Salinas|Santa Cruz do Escalvado|Santa Efigênia de Minas|Santa Fé de Minas|Santa Helena de Minas|Santa Juliana|Santa Luzia|Santa Margarida|Santa Maria de Itabira|Santa Maria do Salto|Santa Maria do Suaçuí|Santa Rita de Caldas|Santa Rita de Ibitipoca|Santa Rita de Jacutinga|Santa Rita de Minas|Santa Rita do Itueto|Santa Rita do Sapucaí|Santa Rosa da Serra|Santa Vitória|Santana da Vargem|Santana de Cataguases|Santana de Pirapama|Santana do Deserto|Santana do Garambéu|Santana do Jacaré|Santana do Manhuaçu|Santana do Paraíso|Santana do Riacho|Santana dos Montes|Santo Antônio do Amparo|Santo Antônio do Aventureiro|Santo Antônio do Grama|Santo Antônio do Itambé|Santo Antônio do Jacinto|Santo Antônio do Monte|Santo Antônio do Retiro|Santo Antônio do Rio Abaixo|Santo Hipólito|Santos Dumont|São Bento Abade|São Brás do Suaçuí|São Domingos das Dores|São Domingos do Prata|São Félix de Minas|São Francisco|São Francisco de Paula|São Francisco de Sales|São Francisco do Glória|São Geraldo|São Geraldo da Piedade|São Geraldo do Baixio|São Gonçalo do Abaeté|São Gonçalo do Pará|São Gonçalo do Rio Abaixo|São Gonçalo do Rio Preto|São Gonçalo do Sapucaí|São Gotardo|São João Batista do Glória|São João da Lagoa|São João da Mata|São João da Ponte|São João das Missões|São João del Rei|São João do Manhuaçu|São João do Manteninha|São João do Oriente|São João do Pacuí|São João do Paraíso|São João Evangelista|São João Nepomuceno|São Joaquim de Bicas|São José da Barra|São José da Lapa|São José da Safira|São José da Varginha|São José do Alegre|São José do Divino|São José do Goiabal|São José do Jacuri|São José do Mantimento|São Lourenço|São Miguel do Anta|São Pedro da União|São Pedro do Suaçuí|São Pedro dos Ferros|São Romão|São Roque de Minas|São Sebastião da Bela Vista|São Sebastião da Vargem Alegre|São Sebastião do Anta|São Sebastião do Maranhão|São Sebastião do Oeste|São Sebastião do Paraíso|São Sebastião do Rio Preto|São Sebastião do Rio Verde|São Thomé das Letras|São Tiago|São Tomás de Aquino|São Vicente de Minas|Sapucaí-Mirim|Sardoá|Sarzedo|Sem-Peixe|Senador Amaral|Senador Cortes|Senador Firmino|Senador José Bento|Senador Modestino Gonçalves|Senhora de Oliveira|Senhora do Porto|Senhora dos Remédios|Sericita|Seritinga|Serra Azul de Minas|Serra da Saudade|Serra do Salitre|Serra dos Aimorés|Serrania|Serranópolis de Minas|Serranos|Serro|Sete Lagoas|Setubinha|Silveirânia|Silvianópolis|Simão Pereira|Simonésia|Sobrália|Soledade de Minas|Tabuleiro|Taiobeiras|Taparuba|Tapira|Tapiraí|Taquaraçu de Minas|Tarumirim|Teixeiras|Teófilo Otoni|Timóteo|Tiradentes|Tiros|Tocantins|Tocos do Moji|Toledo|Tombos|Três Corações|Três Marias|Três Pontas|Tumiritinga|Tupaciguara|Turmalina|Turvolândia|Ubá|Ubaí|Ubaporanga|Uberaba|Uberlândia|Umburatiba|Unaí|União de Minas|Uruana de Minas|Urucânia|Urucuia|Vargem Alegre|Vargem Bonita|Vargem Grande do Rio Pardo|Varginha|Varjão de Minas|Várzea da Palma|Varzelândia|Vazante|Verdelândia|Veredinha|Veríssimo|Vermelho Novo|Vespasiano|Viçosa|Vieiras|Virgem da Lapa|Virgínia|Virginópolis|Virgolândia|Visconde do Rio Branco|Volta Grande|Wenceslau Braz").split('|').forEach(function (n) { CIDADES_MG[normalizeKey(n)] = n; });
 
   var SMALL = { 'de': 1, 'da': 1, 'do': 1, 'das': 1, 'dos': 1, 'e': 1 };
 
@@ -92,8 +104,8 @@
   var CIDADES_ENTREGA = ['Belo Horizonte', 'Contagem', 'Betim', 'Ibirité', 'Sarzedo'];
   function entregaFrase(place) {
     var key = normalizeKey(place);
-    if (envio === 'mg') return 'Entrega da própria loja para ' + place;
-    if (envio === 'url') return 'Entrega para ' + place;
+    if (envio) return 'Envio para ' + comArtigo(place);
+    if (CIDADES_MG[key] && !SERVED[key]) return 'Entrega rápida em ' + place + ' e em toda Minas Gerais';
     var outras = CIDADES_ENTREGA.filter(function (c) { return normalizeKey(c) !== key; });
     var lista = outras.length > 1 ? outras.slice(0, -1).join(', ') + ' e ' + outras[outras.length - 1] : outras.join('');
     return 'Entrega rápida ' + withPreposition(place) + ' e região (' + lista + ')';
@@ -109,31 +121,25 @@
     return '';
   }
 
-  // Aceita as respostas do ipwho.is e do ipapi.co
-  // Visitante do Brasil, mas de outro estado que não MG → true
-  var BR_FRASE = 'com Envio para Todo o Brasil';
-  function isBrazilOutsideMG(d) {
-    if (!d || d.success === false || d.error) return false;
-    var country = String(d.country_code || d.countryCode || '').toUpperCase();
-    if (country !== 'BR') return false;
-    var code = String(d.region_code || '').toUpperCase();
-    var region = normalizeKey(d.region || '');
-    if (!code && !region) return false;          // estado desconhecido: mantém o padrão
-    return code !== 'MG' && region !== 'minas gerais';
-  }
+  // Aceita as respostas do ipwho.is e do ipapi.co. Devolve { p: lugar, e: tipo de entrega }
   function placeFromIpData(d) {
-    if (!d || d.success === false || d.error) return '';
-    var code = String(d.region_code || '').toUpperCase();
+    var nada = { p: '', e: '' };
+    if (!d || d.success === false || d.error) return nada;
+    if (String(d.country_code || d.countryCode || '').toUpperCase() !== 'BR') return nada;
+    var code = String(d.region_code || '').toUpperCase().replace(/^BR-/, '');
     var region = normalizeKey(d.region || '');
-    if (code !== 'MG' && region !== 'minas gerais') return '';
-    // Essas APIs não entregam bairro; se um dia entregarem, "district" tem prioridade
-    var place = formatPlace(d.district || d.neighbourhood || d.city);
-    return place;
+    if (code === 'MG' || region === 'minas gerais') {
+      var c = formatPlace(d.city);
+      return { p: c ? CIDADES_MG[normalizeKey(c)] || c : '', e: '' };
+    }
+    if (UF[code]) return { p: UF[code][0], e: 'uf' };
+    for (var k in UF) if (normalizeKey(UF[k][0]) === region) return { p: UF[k][0], e: 'uf' };
+    return nada;
   }
 
   /* ---------- Armazenamento ---------- */
-  function store(place, src, br, tipo) {
-    try { sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({ p: place, s: src, b: br ? 1 : 0, e: tipo || '' })); } catch (e) {}
+  function store(place, src, tipo) {
+    try { sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({ p: place, s: src, e: tipo || '' })); } catch (e) {}
   }
   function load() {
     try {
@@ -148,7 +154,7 @@
 
   function lookupByIp() {
     // ok = false: nenhuma consulta respondeu (não grava na sessão, tenta de novo na próxima página)
-    var none = { ok: false, p: '', b: false };
+    var none = { ok: false, p: '', e: '' };
     if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return Promise.resolve(none);
     function tryAt(i) {
       if (i >= ENDPOINTS.length) return Promise.resolve(none);
@@ -159,7 +165,8 @@
         .then(function (d) {
           if (!d || d.success === false || d.error) throw new Error('sem dados');
           clearTimeout(timer);
-          return { ok: true, p: placeFromIpData(d), b: isBrazilOutsideMG(d) };
+          var l = placeFromIpData(d);
+          return { ok: true, p: l.p, e: l.e };
         })
         .catch(function () { clearTimeout(timer); return tryAt(i + 1); });
     }
@@ -181,24 +188,32 @@
     var nodes = doc.querySelectorAll('[data-geo]');
     for (var i = 0; i < nodes.length; i++) {
       var kind = nodes[i].getAttribute('data-geo');
-      if (kind === 'local') setText(nodes[i], place, instant);
-      else if (kind === 'frase-com-preposicao') setText(nodes[i], withPreposition(place), instant);
+      if (kind === 'local') setText(nodes[i], comArtigo(place), instant);
+      else if (kind === 'frase-com-preposicao') setText(nodes[i], envio === 'uf' ? 'com Envio para ' + comArtigo(place) : withPreposition(place), instant);
       else if (kind === 'entrega') setText(nodes[i], entregaFrase(place), instant);
       else if (kind === 'preposicao') setText(nodes[i], getPreposition(place), instant);
     }
+    applyTopo(place, doc);
     if (doc.documentElement) {
       // definido antes de data-geo-local: quem observa a cidade já lê o tipo de entrega certo
       doc.documentElement.setAttribute('data-geo-envio', envio ? '1' : '0');
+      doc.documentElement.setAttribute('data-geo-de', comDe(place));
       doc.documentElement.setAttribute('data-geo-local', place);
     }
   }
 
-  // Brasil fora de MG: só a frase do título muda; o resto fica com o texto padrão
-  function applyBrazil(doc, instant) {
-    doc = doc || document;
-    var nodes = doc.querySelectorAll('[data-geo="frase-com-preposicao"]');
-    for (var i = 0; i < nodes.length; i++) setText(nodes[i], BR_FRASE, instant);
-    if (doc.documentElement) doc.documentElement.setAttribute('data-geo-local', 'brasil');
+  // Faixa do topo, presente em todas as páginas
+  function applyTopo(place, doc) {
+    var texto = '📍 ' + (envio ? 'Envio para ' + comArtigo(place) : 'Entrega rápida ' + withPreposition(place));
+    var p = doc.querySelector('.bg-grafite > .wrap > #chamadaTopo + p');
+    if (p) setText(p, texto, true);
+    var r = doc.querySelector('.rg-topo .rg-regiao');   // páginas de cidade
+    if (r) setText(r, '📍 ' + place + ' ▾', true);
+  }
+
+  // Local desconhecido: os selos de entrega mostram "Envio para todo o Brasil"
+  function applyDesconhecido() {
+    document.documentElement.setAttribute('data-geo-local', 'brasil');
   }
   function run() {
     // 1) URL
@@ -206,19 +221,19 @@
     if (fromUrl) {
       var q = new URLSearchParams(root.location.search);
       var soCidade = !formatPlace(q.get('local')) && !formatPlace(q.get('bairro'));
-      envio = soCidade && !SERVED[normalizeKey(fromUrl)] ? 'url' : '';
-      store(fromUrl, 'url', false, envio); apply(fromUrl); return;
+      if (soCidade) fromUrl = CIDADES_MG[normalizeKey(fromUrl)] || fromUrl;
+      envio = soCidade && !CIDADES_MG[normalizeKey(fromUrl)] ? 'url' : '';
+      store(fromUrl, 'url', envio); apply(fromUrl); return;
     }
     // 2) Sessão
     var saved = load();
-    if (saved) { envio = saved.e || ''; if (saved.p) apply(saved.p); else if (saved.b) applyBrazil(); return; }   // p vazio = já tentamos e não era cidade atendida
+    if (saved) { envio = saved.e || ''; if (saved.p) apply(saved.p); else applyDesconhecido(); return; }   // p vazio = já tentamos e não era cidade atendida
     // 3) IP
     lookupByIp().then(function (r) {
-      if (!r.ok) return;
-      envio = r.p && !SERVED[normalizeKey(r.p)] ? 'mg' : '';
-      store(r.p || '', 'ip', r.b, envio);
-      if (r.p) apply(r.p);                                  // 4) sem lugar: mantém o texto padrão
-      else if (r.b) applyBrazil();                          //    Brasil fora de MG: "com Envio para Todo o Brasil"
+      if (!r.ok) { applyDesconhecido(); return; }
+      envio = r.e;
+      store(r.p, 'ip', envio);
+      if (r.p) apply(r.p); else applyDesconhecido();
     });
   }
 
@@ -227,7 +242,6 @@
     var saved = load();
     if (saved) envio = saved.e || '';
     if (saved && saved.p) apply(saved.p, document, true);
-    else if (saved && saved.b) applyBrazil(document, true);
   }
 
   var api = {

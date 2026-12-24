@@ -48,7 +48,7 @@
   }
 
   function mensagem() {
-    var tipo = tipoPagina(), sou = local() ? ' Sou de ' + local() + '.' : '', t;
+    var tipo = tipoPagina(), sou = local() ? ' Sou ' + (document.documentElement.getAttribute('data-geo-de') || 'de ' + local()) + '.' : '', t;
     if (tipo === 'produto') {
       var n = nomeProduto();
       if (n) return 'Olá! Vi o produto ' + n + ' no site e gostaria de confirmar medidas/orçamento.' + sou;

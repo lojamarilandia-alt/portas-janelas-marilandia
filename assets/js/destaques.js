@@ -31,6 +31,7 @@
   function destino() {
     const c = document.documentElement.getAttribute("data-geo-local");
     if (document.documentElement.getAttribute("data-geo-envio") === "1") return "Envio para " + esc(c);
+    if (c === "brasil") return "Envio para todo o Brasil";
     return "Entrega rápida " + (c && c !== "brasil" ? esc(c === "Belo Horizonte" ? "BH e região" : c) : "BH e região");
   }
   new MutationObserver(() => document.querySelectorAll(".dq-cidade").forEach(e => { e.innerHTML = destino(); }))
