@@ -451,7 +451,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Material: Alumínio
 - Preço por medida/opção: 80x60 R$ 179,00
 
-### Janelas de alumínio (27 produtos)
+### Janelas de alumínio (28 produtos)
 
 #### Janela com 2 Folhas Vidro Liso Branco Slim
 - Página: https://portasejanelasmarilandia.com.br/produtos/janela-e-aluminio-c-vidro-duas-folhas/
@@ -662,7 +662,15 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 10 a 21,6 kg, conforme a medida (estimado)
 - Preço por medida/opção: 100x100 sem grade R$ 249,00; 100x100 com grade R$ 419,00; 100x120 sem grade R$ 299,00; 100x120 com grade R$ 479,00; 100x150 sem grade R$ 399,00; 100x150 com grade R$ 559,00; 120x120 sem grade R$ 449,00; 120x120 com grade R$ 599,00; 120x150 sem grade R$ 549,00; 120x150 com grade R$ 749,00
 
-### Janelas de aço (10 produtos)
+#### Janela de Alumínio Preta 4 Folhas com Grade
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-de-aluminio-preta-4-folhas-com-grade/
+- Material: Alumínio preto, vidro
+- Ambiente indicado: Quartos, salas e cozinhas, em vãos de alvenaria
+- O que acompanha: 1 janela de 4 folhas com quadro, vidro, grade e fecho.
+- Peso aproximado: 12 a 28,8 kg, conforme a medida (estimado)
+- Preço por medida/opção: 100x100 R$ 499,00; 100x120 R$ 549,00; 100x150 R$ 649,00; 100x200 R$ 799,00; 120x120 R$ 699,00; 120x150 R$ 819,00; 120x200 R$ 999,00
+
+### Janelas de aço (12 produtos)
 
 #### Janela de Aço Veneziana com Grade Central
 - Página: https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-preto-com-grade-central/
@@ -737,6 +745,22 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - O que acompanha: 1 vitrô maxim-ar com grade
 - Peso aproximado: 12 kg (referência de mercado)
 - Preço por medida/opção: 50x150 R$ 499,00
+
+#### Janela de Aço Preta 4 Folhas com Grade
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-preta-4-folhas-com-grade/
+- Material: Aço com pintura preta
+- Ambiente indicado: Quartos, salas e cozinhas, em vãos de alvenaria
+- O que acompanha: 1 janela com quadro, folhas e grade. Confirme com a equipe o vidro antes de fechar.
+- Peso aproximado: 20 a 40 kg, conforme a medida (estimado)
+- Preço por medida/opção: 100x100 R$ 599,00; 100x120 R$ 699,00; 100x150 R$ 929,00; 100x200 R$ 1.429,00
+
+#### Janela Veneziana de Aço Preta 6 Folhas com Grade
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-de-aco-preta-6-folhas-com-grade/
+- Material: Aço com pintura preta
+- Ambiente indicado: Quartos, salas e cozinhas, em vãos de alvenaria
+- O que acompanha: 1 janela com quadro, folhas e grade. Confirme com a equipe o vidro antes de fechar.
+- Peso aproximado: 22 a 44 kg, conforme a medida (estimado)
+- Preço por medida/opção: 100x100 R$ 749,00; 100x120 R$ 829,00; 100x150 R$ 929,00; 100x200 R$ 1.390,00
 
 ### Janelas de madeira (6 produtos)
 
