@@ -9707,5 +9707,53 @@
     <g:adult>no</g:adult>
     <g:item_group_id>p204</g:item_group_id>
   </item>
+  <item>
+    <g:id>MRL-ACE-0205-V01</g:id>
+    <g:title>Janela Veneziana de Alumínio Branca 3 Folhas com Vidro - 100x120</g:title>
+    <g:description>Janela veneziana de alumínio branco com 3 folhas e vidro, nas medidas 1,00x1,20 e 1,00x1,50.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-de-aluminio-3-folhas-branca/?v=MRL-ACE-0205-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/janela-veneziana-de-aluminio-3-folhas-branca-1.webp</g:image_link>
+    <g:price>549.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>14 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
+    <g:product_type>Janelas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p205</g:item_group_id>
+  </item>
+  <item>
+    <g:id>MRL-ACE-0205-V02</g:id>
+    <g:title>Janela Veneziana de Alumínio Branca 3 Folhas com Vidro - 100x150</g:title>
+    <g:description>Janela veneziana de alumínio branco com 3 folhas e vidro, nas medidas 1,00x1,20 e 1,00x1,50.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-de-aluminio-3-folhas-branca/?v=MRL-ACE-0205-V02</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/janela-veneziana-de-aluminio-3-folhas-branca-2.webp</g:image_link>
+    <g:price>649.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>14 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
+    <g:product_type>Janelas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p205</g:item_group_id>
+  </item>
+  <item>
+    <g:id>MRL-ACE-0206-V01</g:id>
+    <g:title>Porta de Alumínio Branca com Báscula e Veneziana 80 cm</g:title>
+    <g:description>Porta de alumínio branco com báscula de vidro na parte de cima e veneziana embaixo, largura de 80 cm.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-com-bascula-80-cm-branca/?v=MRL-ACE-0206-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/porta-de-aluminio-com-bascula-80-cm-branca-1.webp</g:image_link>
+    <g:price>699.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>16 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
+    <g:product_type>Portas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p206</g:item_group_id>
+  </item>
   </channel>
 </rss>

@@ -517,7 +517,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Material: Alumínio
 - Preço por medida/opção: 80x60 R$ 179,00
 
-### Janelas de alumínio (28 produtos)
+### Janelas de alumínio (29 produtos)
 
 #### Janela com 2 Folhas Vidro Liso Branco Slim
 - Página: https://portasejanelasmarilandia.com.br/produtos/janela-e-aluminio-c-vidro-duas-folhas/
@@ -736,6 +736,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 12 a 28,8 kg, conforme a medida (estimado)
 - Preço por medida/opção: 100x100 R$ 499,00; 100x120 R$ 549,00; 100x150 R$ 649,00; 100x200 R$ 799,00; 120x120 R$ 699,00; 120x150 R$ 819,00; 120x200 R$ 999,00
 
+#### Janela Veneziana de Alumínio Branca 3 Folhas com Vidro
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-de-aluminio-3-folhas-branca/
+- Material: Alumínio branco com vidro
+- Peso aproximado: cerca de 12 a 18 kg (estimado)
+- Preço por medida/opção: 100x120 R$ 549,00; 100x150 R$ 649,00
+
 ### Janelas de aço (12 produtos)
 
 #### Janela de Aço Veneziana com Grade Central
@@ -913,7 +919,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Quarto e sala
 - Preço por medida/opção: 120x100 R$ 0,00
 
-### Portas de alumínio / outras (42 produtos)
+### Portas de alumínio / outras (43 produtos)
 
 #### Porta Laminada Preta
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-laminada-preta/
@@ -1217,6 +1223,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - O que acompanha: 1 porta sanfonada de PVC. Confirme com a equipe a altura, o fecho e o que vem para instalar.
 - Peso aproximado: 3 a 4,5 kg, conforme a medida (estimado)
 - Preço por medida/opção: 60cm R$ 139,00; 70cm R$ 159,00; 80cm R$ 189,00; 90cm R$ 209,00
+
+#### Porta de Alumínio Branca com Báscula e Veneziana 80 cm
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-com-bascula-80-cm-branca/
+- Material: Alumínio branco com vidro
+- Peso aproximado: cerca de 14 a 20 kg (estimado)
+- Preço por medida/opção: 210x80 R$ 699,00
 
 ### Portas de aço (13 produtos)
 
