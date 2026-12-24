@@ -9387,5 +9387,69 @@
     <g:adult>no</g:adult>
     <g:item_group_id>p193</g:item_group_id>
   </item>
+  <item>
+    <g:id>MRL-ACE-0194-V01</g:id>
+    <g:title>Pivô para Porta Pivotante (Dobradiça Pivô)</g:title>
+    <g:description>Pivô (dobradiça pivô) para porta pivotante, usado embaixo e em cima da folha.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/pivo-para-porta-pivotante/?v=MRL-ACE-0194-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/pivo-para-porta-pivotante-1.webp</g:image_link>
+    <g:price>150.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>1 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials</g:google_product_category>
+    <g:product_type>Acessórios e acabamento</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p194</g:item_group_id>
+  </item>
+  <item>
+    <g:id>MRL-ACE-0195-V01</g:id>
+    <g:title>Cremona para Janela de Madeira (Fecho)</g:title>
+    <g:description>Cremona para fechar janelas e portas de abrir em duas folhas.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/cremona-para-janela/?v=MRL-ACE-0195-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/cremona-para-janela-1.webp</g:image_link>
+    <g:price>69.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>0.5 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials</g:google_product_category>
+    <g:product_type>Acessórios e acabamento</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p195</g:item_group_id>
+  </item>
+  <item>
+    <g:id>MRL-ACE-0196-V01</g:id>
+    <g:title>Vara para Cremona</g:title>
+    <g:description>Vara (haste) para cremona de janelas e portas de abrir.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/vara-para-cremona/?v=MRL-ACE-0196-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/vara-para-cremona-1.webp</g:image_link>
+    <g:price>39.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>0.4 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials</g:google_product_category>
+    <g:product_type>Acessórios e acabamento</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p196</g:item_group_id>
+  </item>
+  <item>
+    <g:id>MRL-ACE-0197-V01</g:id>
+    <g:title>Puxador Alça Oxidado para Porta</g:title>
+    <g:description>Puxador tipo alça, acabamento oxidado, para porta de madeira.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/puxador-alca-oxidado-para-porta/?v=MRL-ACE-0197-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/puxador-alca-oxidado-para-porta-1.webp</g:image_link>
+    <g:price>99.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>0.4 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials</g:google_product_category>
+    <g:product_type>Acessórios e acabamento</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p197</g:item_group_id>
+  </item>
   </channel>
 </rss>

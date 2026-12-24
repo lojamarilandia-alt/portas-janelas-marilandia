@@ -231,7 +231,7 @@ Escolha o produto no catálogo e envie a medida pelo WhatsApp (31) 97259-2933. P
 
 Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço de cada uma (em reais), a ficha técnica e as dúvidas mais comuns. Os preços acompanham o catálogo do site.
 
-### Acessórios e componentes (33 produtos)
+### Acessórios e componentes (37 produtos)
 
 #### Alisar Madeira Angelim
 - Página: https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/
@@ -443,6 +443,26 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Material: Inox
 - Peso aproximado: cerca de 1 a 1,2 kg (estimado)
 - Preço por medida/opção: 50cm R$ 179,00; 60cm R$ 189,00
+
+#### Pivô para Porta Pivotante (Dobradiça Pivô)
+- Página: https://portasejanelasmarilandia.com.br/produtos/pivo-para-porta-pivotante/
+- Peso aproximado: cerca de 1 kg (estimado)
+- Preço por medida/opção: Unidade R$ 150,00
+
+#### Cremona para Janela de Madeira (Fecho)
+- Página: https://portasejanelasmarilandia.com.br/produtos/cremona-para-janela/
+- Peso aproximado: cerca de 0,5 kg (estimado)
+- Preço por medida/opção: Unidade R$ 69,00
+
+#### Vara para Cremona
+- Página: https://portasejanelasmarilandia.com.br/produtos/vara-para-cremona/
+- Peso aproximado: cerca de 0,4 kg (estimado)
+- Preço por medida/opção: Unidade R$ 39,00
+
+#### Puxador Alça Oxidado para Porta
+- Página: https://portasejanelasmarilandia.com.br/produtos/puxador-alca-oxidado-para-porta/
+- Peso aproximado: cerca de 0,4 kg (estimado)
+- Preço por medida/opção: Unidade R$ 99,00
 
 ### Basculantes (3 produtos)
 
