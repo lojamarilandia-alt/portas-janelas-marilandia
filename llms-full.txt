@@ -231,7 +231,7 @@ Escolha o produto no catálogo e envie a medida pelo WhatsApp (31) 97259-2933. P
 
 Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço de cada uma (em reais), a ficha técnica e as dúvidas mais comuns. Os preços acompanham o catálogo do site.
 
-### Acessórios e componentes (30 produtos)
+### Acessórios e componentes (33 produtos)
 
 #### Alisar Madeira Angelim
 - Página: https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/
@@ -427,6 +427,22 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Porta externa de entrada
 - Peso aproximado: cerca de 0,7 kg (referência de mercado)
 - Preço por medida/opção: Oxidado R$ 129,00; Inox R$ 129,00
+
+#### Lixa para Madeira Grão 150 e 180 (Folha)
+- Página: https://portasejanelasmarilandia.com.br/produtos/lixa-para-madeira-grao-150-e-180/
+- Peso aproximado: cerca de 0,02 kg por folha (estimado)
+- Preço por medida/opção: Grão 150 R$ 2,00; Grão 180 R$ 3,00
+
+#### Puxador Concha de Sobrepor para Porta e Janela de Correr
+- Página: https://portasejanelasmarilandia.com.br/produtos/puxador-concha-de-sobrepor/
+- Peso aproximado: cerca de 0,05 kg (estimado)
+- Preço por medida/opção: Unidade R$ 20,00
+
+#### Puxador Inox para Porta Pivotante 50 cm e 60 cm
+- Página: https://portasejanelasmarilandia.com.br/produtos/puxador-inox-para-porta-pivotante-50-e-60-cm/
+- Material: Inox
+- Peso aproximado: cerca de 1 a 1,2 kg (estimado)
+- Preço por medida/opção: 50cm R$ 179,00; 60cm R$ 189,00
 
 ### Basculantes (3 produtos)
 
