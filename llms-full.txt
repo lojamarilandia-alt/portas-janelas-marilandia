@@ -231,7 +231,7 @@ Escolha o produto no catálogo e envie a medida pelo WhatsApp (31) 97259-2933. P
 
 Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço de cada uma (em reais), a ficha técnica e as dúvidas mais comuns. Os preços acompanham o catálogo do site.
 
-### Acessórios e componentes (37 produtos)
+### Acessórios e componentes (41 produtos)
 
 #### Alisar Madeira Angelim
 - Página: https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/
@@ -463,6 +463,30 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Página: https://portasejanelasmarilandia.com.br/produtos/puxador-alca-oxidado-para-porta/
 - Peso aproximado: cerca de 0,4 kg (estimado)
 - Preço por medida/opção: Unidade R$ 99,00
+
+#### Marco Tauari para Porta (Batente de Madeira)
+- Página: https://portasejanelasmarilandia.com.br/produtos/marco-tauari/
+- Material: Madeira tauari
+- Peso aproximado: cerca de 8 a 12 kg (estimado)
+- Preço por medida/opção: 12cm R$ 259,00; 13cm R$ 259,00; 14cm R$ 259,00; 16cm R$ 299,00; 18cm R$ 339,00
+
+#### Alisar de Madeira Tauari 5 cm e 7 cm (Guarnição)
+- Página: https://portasejanelasmarilandia.com.br/produtos/alisar-tauari/
+- Material: Madeira tauari
+- Peso aproximado: cerca de 1,5 a 2,5 kg (estimado)
+- Preço por medida/opção: 5cm R$ 99,00; 7cm R$ 109,00
+
+#### Alisar de Eucalipto 7 cm (Guarnição para Porta)
+- Página: https://portasejanelasmarilandia.com.br/produtos/alisar-eucalipto-7-cm/
+- Material: Madeira eucalipto
+- Peso aproximado: cerca de 2 kg (estimado)
+- Preço por medida/opção: 7cm R$ 89,00
+
+#### Kit para Porta de Correr Inox (Trilho e Roldanas)
+- Página: https://portasejanelasmarilandia.com.br/produtos/kit-porta-de-correr-inox/
+- Material: Inox
+- Peso aproximado: cerca de 3 kg (estimado)
+- Preço por medida/opção: Unidade R$ 249,00
 
 ### Basculantes (3 produtos)
 
@@ -1288,7 +1312,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 31,1 kg
 - Preço por medida/opção: Modelo único R$ 890,00
 
-### Portas de madeira (25 produtos)
+### Portas de madeira (26 produtos)
 
 #### Kit Porta Ecomadeira Lisa Semioca Mogno
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-c-marco-de-aluminio/
@@ -1464,6 +1488,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 25 kg (estimativa)
 - Ambiente indicado: Cozinha, sala e áreas cobertas
 - Preço por medida/opção: 82x210 R$ 699,00
+
+#### Porta de Madeira Maciça Angelim Mexicana
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-macica-angelim-mexicana/
+- Material: Madeira maciça angelim
+- Peso aproximado: cerca de 25 a 35 kg (estimado)
+- Preço por medida/opção: 62cm R$ 699,00; 72cm R$ 699,00; 82cm R$ 699,00; 92cm R$ 799,00
 
 ## Instalação de portas e janelas (o que o site informa)
 
