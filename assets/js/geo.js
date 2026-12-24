@@ -19,8 +19,8 @@
 
   var CONFIG = {
     params: ['local', 'bairro', 'cidade'],   // ordem de prioridade na URL
-    storageKey: 'geo_local_v3',
-    timeoutMs: 2000,                          // orçamento total das consultas por IP
+    storageKey: 'geo_local_v4',
+    timeoutMs: 4000,                          // limite de cada consulta por IP (4G do interior é lento)
     maxLen: 40,
     fadeMs: 180
   };
@@ -44,7 +44,7 @@
     'uberlandia': 'em', 'juiz de fora': 'em'
   };
 
-  // Por IP, só personaliza para cidades onde a loja atende com retirada/entrega regular (Grande BH).
+  // Grande BH: "Entrega rápida". Qualquer outra cidade de MG detectada por IP: entrega da própria loja.
   // Via URL (?local=) qualquer lugar é aceito, pois quem decide é o anúncio.
   var SERVED = {};
   ['belo horizonte','contagem','betim','nova lima','ibirite','ribeirao das neves','santa luzia','sabara',
@@ -54,11 +54,9 @@
    'nova uniao','rio manso','sao joaquim de bicas','taquaracu de minas'
   ].forEach(function (k) { SERVED[k] = 1; });
 
-  // Interior de MG: a loja leva com transporte próprio, então também é entrega rápida
-  var ENVIO = {};
-  ['uberlandia','uberaba','juiz de fora','montes claros','governador valadares','ipatinga','divinopolis',
-   'itauna','para de minas'
-  ].forEach(function (k) { SERVED[k] = 1; });
+  // Tipo de entrega do lugar aplicado: '' = rápida (Grande BH e bairros),
+  // 'mg' = interior de MG (transporte próprio), 'url' = cidade vinda do ?cidade= (estado desconhecido)
+  var envio = '';
 
   var SMALL = { 'de': 1, 'da': 1, 'do': 1, 'das': 1, 'dos': 1, 'e': 1 };
 
@@ -94,7 +92,8 @@
   var CIDADES_ENTREGA = ['Belo Horizonte', 'Contagem', 'Betim', 'Ibirité', 'Sarzedo'];
   function entregaFrase(place) {
     var key = normalizeKey(place);
-    if (ENVIO[key]) return 'Entrega da própria loja para ' + place;
+    if (envio === 'mg') return 'Entrega da própria loja para ' + place;
+    if (envio === 'url') return 'Entrega para ' + place;
     var outras = CIDADES_ENTREGA.filter(function (c) { return normalizeKey(c) !== key; });
     var lista = outras.length > 1 ? outras.slice(0, -1).join(', ') + ' e ' + outras[outras.length - 1] : outras.join('');
     return 'Entrega rápida ' + withPreposition(place) + ' e região (' + lista + ')';
@@ -129,12 +128,12 @@
     if (code !== 'MG' && region !== 'minas gerais') return '';
     // Essas APIs não entregam bairro; se um dia entregarem, "district" tem prioridade
     var place = formatPlace(d.district || d.neighbourhood || d.city);
-    return place && SERVED[normalizeKey(place)] ? place : '';
+    return place;
   }
 
   /* ---------- Armazenamento ---------- */
-  function store(place, src, br) {
-    try { sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({ p: place, s: src, b: br ? 1 : 0 })); } catch (e) {}
+  function store(place, src, br, tipo) {
+    try { sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({ p: place, s: src, b: br ? 1 : 0, e: tipo || '' })); } catch (e) {}
   }
   function load() {
     try {
@@ -148,18 +147,23 @@
   var ENDPOINTS = ['https://ipwho.is/', 'https://ipapi.co/json/'];
 
   function lookupByIp() {
-    var none = { p: '', b: false };
+    // ok = false: nenhuma consulta respondeu (não grava na sessão, tenta de novo na próxima página)
+    var none = { ok: false, p: '', b: false };
     if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return Promise.resolve(none);
-    var ctl = new AbortController();
-    var timer = setTimeout(function () { ctl.abort(); }, CONFIG.timeoutMs);
     function tryAt(i) {
       if (i >= ENDPOINTS.length) return Promise.resolve(none);
+      var ctl = new AbortController();
+      var timer = setTimeout(function () { ctl.abort(); }, CONFIG.timeoutMs);
       return fetch(ENDPOINTS[i], { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
         .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
-        .then(function (d) { return { p: placeFromIpData(d), b: isBrazilOutsideMG(d) }; })
-        .catch(function () { return ctl.signal.aborted ? none : tryAt(i + 1); });
+        .then(function (d) {
+          if (!d || d.success === false || d.error) throw new Error('sem dados');
+          clearTimeout(timer);
+          return { ok: true, p: placeFromIpData(d), b: isBrazilOutsideMG(d) };
+        })
+        .catch(function () { clearTimeout(timer); return tryAt(i + 1); });
     }
-    return tryAt(0).then(function (r) { clearTimeout(timer); return r; });
+    return tryAt(0);
   }
   function setText(el, text, instant) {
     if (el.textContent === text) return;
@@ -184,7 +188,7 @@
     }
     if (doc.documentElement) {
       // definido antes de data-geo-local: quem observa a cidade já lê o tipo de entrega certo
-      doc.documentElement.setAttribute('data-geo-envio', ENVIO[normalizeKey(place)] ? '1' : '0');
+      doc.documentElement.setAttribute('data-geo-envio', envio ? '1' : '0');
       doc.documentElement.setAttribute('data-geo-local', place);
     }
   }
@@ -199,13 +203,20 @@
   function run() {
     // 1) URL
     var fromUrl = readUrlPlace(root.location && root.location.search);
-    if (fromUrl) { store(fromUrl, 'url'); apply(fromUrl); return; }
+    if (fromUrl) {
+      var q = new URLSearchParams(root.location.search);
+      var soCidade = !formatPlace(q.get('local')) && !formatPlace(q.get('bairro'));
+      envio = soCidade && !SERVED[normalizeKey(fromUrl)] ? 'url' : '';
+      store(fromUrl, 'url', false, envio); apply(fromUrl); return;
+    }
     // 2) Sessão
     var saved = load();
-    if (saved) { if (saved.p) apply(saved.p); else if (saved.b) applyBrazil(); return; }   // p vazio = já tentamos e não era cidade atendida
+    if (saved) { envio = saved.e || ''; if (saved.p) apply(saved.p); else if (saved.b) applyBrazil(); return; }   // p vazio = já tentamos e não era cidade atendida
     // 3) IP
     lookupByIp().then(function (r) {
-      store(r.p || '', 'ip', r.b);
+      if (!r.ok) return;
+      envio = r.p && !SERVED[normalizeKey(r.p)] ? 'mg' : '';
+      store(r.p || '', 'ip', r.b, envio);
       if (r.p) apply(r.p);                                  // 4) sem lugar: mantém o texto padrão
       else if (r.b) applyBrazil();                          //    Brasil fora de MG: "com Envio para Todo o Brasil"
     });
@@ -214,6 +225,7 @@
   // Reaplica o lugar salvo sem animação (para conteúdo redesenhado por outros scripts, ex.: carrossel)
   function reapply() {
     var saved = load();
+    if (saved) envio = saved.e || '';
     if (saved && saved.p) apply(saved.p, document, true);
     else if (saved && saved.b) applyBrazil(document, true);
   }
