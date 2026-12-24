@@ -34,7 +34,6 @@
     '#cz-janela{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:.5rem;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 14px rgba(0,0,0,.15)}' +
     '#cz-janela .cz-zap{flex:1;display:flex;align-items:center;justify-content:center;min-height:3rem;border-radius:.6rem;background:#15803d;color:#fff;font-weight:700;text-decoration:none}' +
     '@media(min-width:768px){#cz-barra{display:none!important}}' +
-    '@media(max-width:767px){#cz-barra{display:flex}body{padding-bottom:4.4rem}}' +
     '#cz-dlg{border:0;border-radius:1.25rem;padding:1.5rem 1.25rem 1rem;width:min(88vw,22rem);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}#cz-dlg::backdrop{background:rgba(0,0,0,.5)}' +
     '#cz-dlg .cz-ic{font-size:2.5rem;line-height:1}' +
     '#cz-dlg h2{font-size:1.25rem;font-weight:800;margin:.5rem 0 .6rem;color:#18181b}' +
@@ -89,20 +88,6 @@
   st2.textContent = '@media(max-width:767px){a.zap.fixed{display:none!important}}';
   document.head.appendChild(st2);
 
-  var barra = document.createElement('div');
-  barra.id = 'cz-barra';
-  barra.innerHTML = '<a class="cz-zap" target="_blank" rel="noopener">💬 Tirar dúvida no WhatsApp</a>' +
-    '<button type="button" class="cz-comp" aria-label="Compartilhar esta página"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>' +
-    '<span id="cz-aviso" role="status" aria-live="polite"></span>';
-  document.body.appendChild(barra);
-  barra.querySelector('.cz-zap').href = link();
-  barra.querySelector('.cz-comp').onclick = function () {
-    var p = atual();
-    if (navigator.share) { navigator.share({ title: p.nome, url: p.url }).catch(function () {}); return; }
-    if (navigator.clipboard) navigator.clipboard.writeText(p.url);
-  };
-  var mostrar = function () { barra.classList.toggle('cz-on', window.scrollY > 150); };
-  addEventListener('scroll', mostrar, { passive: true }); mostrar();
 
   var aberto = false;
   function abrir() {
