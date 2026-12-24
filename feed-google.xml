@@ -9659,5 +9659,53 @@
     <g:adult>no</g:adult>
     <g:item_group_id>p202</g:item_group_id>
   </item>
+  <item>
+    <g:id>MRL-ACE-0203-V01</g:id>
+    <g:title>Alisar de MDF 6 cm para Porta (Guarnição Branca)</g:title>
+    <g:description>Alisar (guarnição) de MDF branco com 6 cm, para acabamento de portas.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/alisar-mdf-6-cm/?v=MRL-ACE-0203-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/alisar-mdf-6-cm-1.webp</g:image_link>
+    <g:price>109.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>2 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
+    <g:product_type>Portas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p203</g:item_group_id>
+  </item>
+  <item>
+    <g:id>MRL-ACE-0204-V01</g:id>
+    <g:title>Janela de Madeira Angelim de Almofada 2 Folhas - 100x120</g:title>
+    <g:description>Janela de madeira angelim com 2 folhas de almofada, nas medidas 1,00x1,20 e 1,00x1,50.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/janela-de-madeira-angelim-almofada-2-folhas/?v=MRL-ACE-0204-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/janela-de-madeira-angelim-almofada-2-folhas-1.webp</g:image_link>
+    <g:price>999.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>22 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
+    <g:product_type>Janelas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p204</g:item_group_id>
+  </item>
+  <item>
+    <g:id>MRL-ACE-0204-V02</g:id>
+    <g:title>Janela de Madeira Angelim de Almofada 2 Folhas - 100x150</g:title>
+    <g:description>Janela de madeira angelim com 2 folhas de almofada, nas medidas 1,00x1,20 e 1,00x1,50.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/janela-de-madeira-angelim-almofada-2-folhas/?v=MRL-ACE-0204-V02</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/feed/janela-de-madeira-angelim-almofada-2-folhas-2.webp</g:image_link>
+    <g:price>1290.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>22 kg</g:shipping_weight>
+    <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
+    <g:product_type>Janelas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:item_group_id>p204</g:item_group_id>
+  </item>
   </channel>
 </rss>

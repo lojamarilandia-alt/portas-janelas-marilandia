@@ -231,7 +231,7 @@ Escolha o produto no catálogo e envie a medida pelo WhatsApp (31) 97259-2933. P
 
 Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço de cada uma (em reais), a ficha técnica e as dúvidas mais comuns. Os preços acompanham o catálogo do site.
 
-### Acessórios e componentes (41 produtos)
+### Acessórios e componentes (42 produtos)
 
 #### Alisar Madeira Angelim
 - Página: https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/
@@ -487,6 +487,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Material: Inox
 - Peso aproximado: cerca de 3 kg (estimado)
 - Preço por medida/opção: Unidade R$ 249,00
+
+#### Alisar de MDF 6 cm para Porta (Guarnição Branca)
+- Página: https://portasejanelasmarilandia.com.br/produtos/alisar-mdf-6-cm/
+- Material: MDF
+- Peso aproximado: cerca de 2 kg (estimado)
+- Preço por medida/opção: 6cm R$ 109,00
 
 ### Basculantes (3 produtos)
 
@@ -822,7 +828,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 22 a 44 kg, conforme a medida (estimado)
 - Preço por medida/opção: 100x100 R$ 749,00; 100x120 R$ 829,00; 100x150 R$ 929,00; 100x200 R$ 1.390,00
 
-### Janelas de madeira (6 produtos)
+### Janelas de madeira (7 produtos)
 
 #### Janela Madeira Eucalipto Veneziana, Quadriculada, 4 Folhas
 - Página: https://portasejanelasmarilandia.com.br/produtos/janela-madeira-eucalipto-veneziana-quadriculada-4-folhas/
@@ -865,6 +871,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Página: https://portasejanelasmarilandia.com.br/produtos/vitro-maxi-ar-eucalipto.html
 - Material: Eucalipto
 - Preço por medida/opção: 50x50 R$ 199,00; 60x40 R$ 199,00; 60x60 R$ 219,00
+
+#### Janela de Madeira Angelim de Almofada 2 Folhas
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-de-madeira-angelim-almofada-2-folhas/
+- Material: Madeira angelim
+- Peso aproximado: cerca de 20 a 30 kg (estimado)
+- Preço por medida/opção: 100x120 R$ 999,00; 100x150 R$ 1.290,00
 
 ### Outros (5 produtos)
 
