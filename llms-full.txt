@@ -841,7 +841,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Quarto e sala
 - Preço por medida/opção: 120x100 R$ 0,00
 
-### Portas de alumínio / outras (41 produtos)
+### Portas de alumínio / outras (42 produtos)
 
 #### Porta Laminada Preta
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-laminada-preta/
@@ -1137,6 +1137,14 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - O que acompanha: 1 porta de correr de 2 folhas com quadro, vidro e fecho.
 - Peso aproximado: 38,2 a 54,6 kg, conforme a medida (estimado)
 - Preço por medida/opção: 210x140 R$ 1.890,00; 210x160 R$ 1.590,00; 210x180 R$ 2.100,00; 210x200 R$ 2.190,00
+
+#### Porta Sanfonada de PVC Branca
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-sanfonada-de-pvc-branca/
+- Material: PVC branco
+- Ambiente indicado: Ambientes internos: banheiro, lavanderia, cozinha, closet
+- O que acompanha: 1 porta sanfonada de PVC. Confirme com a equipe a altura, o fecho e o que vem para instalar.
+- Peso aproximado: 3 a 4,5 kg, conforme a medida (estimado)
+- Preço por medida/opção: 60cm R$ 139,00; 70cm R$ 159,00; 80cm R$ 189,00; 90cm R$ 209,00
 
 ### Portas de aço (13 produtos)
 
