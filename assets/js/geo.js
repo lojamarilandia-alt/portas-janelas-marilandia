@@ -5,6 +5,7 @@
  * Ordem de decisão (cascata):
  *   1) Parâmetro de URL  ?local= | ?bairro= | ?cidade=   -> salvo no sessionStorage
  *   2) Valor já salvo na sessão
+ *   2b) Lugar confirmado pela pessoa (GPS ou cidade digitada), guardado por 30 dias no aparelho; coordenadas nunca são guardadas
  *   3) Geolocalização por IP (ipwho.is, depois ipapi.co): em MG mostra a cidade; nos outros estados, o nome do estado
  *   4) Fallback: textos padrão do HTML; os selos de entrega viram "Envio para todo o Brasil"
  *
@@ -20,6 +21,8 @@
   var CONFIG = {
     params: ['local', 'bairro', 'cidade'],   // ordem de prioridade na URL
     storageKey: 'geo_local_v5',
+    chaveCerta: 'geo_confirmado_v1',
+    diasCerta: 30,
     timeoutMs: 4000,                          // limite de cada consulta por IP (4G do interior é lento)
     maxLen: 40,
     fadeMs: 180
@@ -57,6 +60,7 @@
   // Tipo de entrega do lugar aplicado: '' = rápida (Minas Gerais, veículos da loja),
   // 'uf' = outro estado (transportadora), 'url' = cidade vinda do ?cidade= que não é de MG
   var envio = '';
+  var certo = false;   // true quando a própria pessoa confirmou o lugar (GPS ou digitando)
 
   // Outros estados: [nome, artigo]
   var UF = { AC: ['Acre', 'o'], AL: ['Alagoas', ''], AP: ['Amapá', 'o'], AM: ['Amazonas', 'o'], BA: ['Bahia', 'a'], CE: ['Ceará', 'o'], DF: ['Distrito Federal', 'o'], ES: ['Espírito Santo', 'o'], GO: ['Goiás', ''], MA: ['Maranhão', 'o'], MT: ['Mato Grosso', ''], MS: ['Mato Grosso do Sul', ''], PA: ['Pará', 'o'], PB: ['Paraíba', 'a'], PR: ['Paraná', 'o'], PE: ['Pernambuco', ''], PI: ['Piauí', 'o'], RJ: ['Rio de Janeiro', 'o'], RN: ['Rio Grande do Norte', 'o'], RS: ['Rio Grande do Sul', 'o'], RO: ['Rondônia', ''], RR: ['Roraima', ''], SC: ['Santa Catarina', ''], SP: ['São Paulo', ''], SE: ['Sergipe', ''], TO: ['Tocantins', 'o'] };
@@ -141,7 +145,19 @@
   function store(place, src, tipo) {
     try { sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({ p: place, s: src, e: tipo || '' })); } catch (e) {}
   }
+  function storeCerto(place, tipo) {
+    try { localStorage.setItem(CONFIG.chaveCerta, JSON.stringify({ p: place, e: tipo || '', t: Date.now() })); } catch (e) {}
+  }
+  function loadCerto() {
+    try {
+      var o = JSON.parse(localStorage.getItem(CONFIG.chaveCerta) || 'null');
+      if (o && typeof o.p === 'string' && o.p && Date.now() - o.t < CONFIG.diasCerta * 864e5) return { p: o.p, e: o.e, certo: true };
+    } catch (e) {}
+    return null;
+  }
   function load() {
+    var c = loadCerto();
+    if (c) return c;
     try {
       var o = JSON.parse(sessionStorage.getItem(CONFIG.storageKey) || 'null');
       if (o && typeof o.p === 'string') return o;
@@ -185,6 +201,8 @@
 
   function apply(place, doc, instant) {
     doc = doc || document;
+    if (certo) doc.documentElement.setAttribute('data-geo-certo', '1');
+    else doc.documentElement.removeAttribute('data-geo-certo');
     var nodes = doc.querySelectorAll('[data-geo]');
     for (var i = 0; i < nodes.length; i++) {
       var kind = nodes[i].getAttribute('data-geo');
@@ -205,17 +223,126 @@
   // Faixa do topo, presente em todas as páginas
   function applyTopo(place, doc) {
     var texto = '📍 ' + (envio ? 'Envio para ' + comArtigo(place) : 'Entrega rápida ' + withPreposition(place));
-    var p = doc.querySelector('.bg-grafite > .wrap > #chamadaTopo + p');
-    if (p) setText(p, texto, true);
+    topo(texto, 'trocar', doc);
     var r = doc.querySelector('.rg-topo .rg-regiao');   // páginas de cidade
     if (r) setText(r, '📍 ' + place + ' ▾', true);
   }
 
+  function topo(texto, acao, doc) {
+    var p = doc.querySelector('.bg-grafite > .wrap > #chamadaTopo + p');
+    if (!p) return;
+    p.textContent = texto + ' ';
+    var b = doc.createElement('button');
+    b.type = 'button'; b.textContent = acao; b.setAttribute('aria-haspopup', 'dialog');
+    b.style.cssText = 'cursor:pointer;text-decoration:underline;font-weight:700;padding:4px 2px';
+    b.addEventListener('click', abrirPainel);
+    p.appendChild(b);
+  }
+
+  /* ---------- Lugar exato: GPS (só quando a pessoa toca) ou cidade digitada ---------- */
+  function confirmar(l) {
+    envio = l.e; certo = true;
+    storeCerto(l.p, l.e);
+    apply(l.p, document, true);
+  }
+  function lugarDigitado(txt) {
+    var c = formatPlace(txt), k = normalizeKey(c);
+    if (!c) return null;
+    if (CIDADES_MG[k]) return { p: CIDADES_MG[k], e: '' };
+    for (var u in UF) if (normalizeKey(UF[u][0]) === k) return { p: UF[u][0], e: 'uf' };
+    return { p: c, e: 'url' };
+  }
+  function buscarJson(url) {
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 7000);
+    return fetch(url, { signal: ctl.signal, credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (d) { clearTimeout(t); return d; }, function (e) { clearTimeout(t); throw e; });
+  }
+  // Só aceita a resposta se o município de MG existir na lista (evita distrito ou bairro)
+  function lugarValido(cidade, codigo) {
+    var l = placeFromIpData({ country_code: 'BR', region_code: codigo, city: cidade });
+    if (!l.p || (!l.e && !CIDADES_MG[normalizeKey(l.p)])) throw new Error('sem cidade');
+    return l;
+  }
+  function cidadeDoGps(lat, lon) {
+    // ~100 m de precisão: basta para a cidade e não expõe o endereço
+    lat = lat.toFixed(3); lon = lon.toFixed(3);
+    return buscarJson('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=pt')
+      .then(function (d) {
+        var adm = (d.localityInfo && d.localityInfo.administrative) || [];
+        var m = adm.filter(function (x) { return x.adminLevel === 8; })[0];
+        return lugarValido(m ? m.name : d.city, d.principalSubdivisionCode);
+      })
+      .catch(function () {
+        return buscarJson('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=pt-BR&lat=' + lat + '&lon=' + lon)
+          .then(function (d) {
+            var a = d.address || {};
+            return lugarValido(a.municipality || a.city || a.town || a.village, a['ISO3166-2-lvl4']);
+          });
+      });
+  }
+  function usarGps() {
+    return new Promise(function (ok, erro) {
+      if (!navigator.geolocation) { erro(new Error('gps')); return; }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        // computador sem GPS pode errar por dezenas de km: melhor pedir a cidade
+        if (pos.coords.accuracy > 10000) { erro(new Error('impreciso')); return; }
+        cidadeDoGps(pos.coords.latitude, pos.coords.longitude).then(ok, erro);
+      }, function (e) { erro(new Error(e.code === 1 ? 'negado' : 'gps')); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 });
+    });
+  }
+  function abrirPainel(ev) {
+    if (ev) ev.preventDefault();
+    if (document.getElementById('geoPainel')) return;
+    var antes = document.activeElement, d = document.createElement('div');
+    d.id = 'geoPainel';
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="geoT" style="background:#fff;color:#18181b;border-radius:16px;padding:20px;width:100%;max-width:340px;font-size:15px;line-height:1.4">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b id="geoT" style="font-size:17px">Onde você está?</b><button type="button" data-x aria-label="Fechar" style="cursor:pointer;font-size:24px;line-height:1;padding:4px 8px">×</button></div>' +
+      '<button type="button" data-gps style="cursor:pointer;width:100%;background:#15803d;color:#fff;font-weight:700;border-radius:12px;padding:13px">📍 Usar minha localização</button>' +
+      '<form style="display:flex;gap:8px;margin-top:12px"><input list="geoLista" aria-label="Sua cidade" placeholder="Ou digite sua cidade" autocomplete="off" maxlength="40" style="flex:1;min-width:0;border:1px solid #d4d4d8;border-radius:12px;padding:11px 12px;font-size:16px"><datalist id="geoLista"></datalist><button style="cursor:pointer;background:#18181b;color:#fff;font-weight:700;border-radius:12px;padding:0 16px">OK</button></form>' +
+      '<p data-m role="status" style="margin-top:10px;font-size:13px;color:#52525b"></p></div>';
+    var q = function (x) { return d.querySelector(x); }, msg = q('[data-m]'), gps = q('[data-gps]'), campo = q('input');
+    Object.keys(CIDADES_MG).forEach(function (k) { var o = document.createElement('option'); o.value = CIDADES_MG[k]; q('datalist').appendChild(o); });
+    function fechar() { d.remove(); document.removeEventListener('keydown', tecla); if (antes && antes.isConnected) antes.focus(); }
+    function tecla(e) { if (e.key === 'Escape') fechar(); }
+    document.addEventListener('keydown', tecla);
+    d.addEventListener('click', function (e) { if (e.target === d) fechar(); });
+    q('[data-x]').addEventListener('click', fechar);
+    gps.addEventListener('click', function () {
+      gps.disabled = true; msg.textContent = 'Localizando...';
+      usarGps().then(function (l) { confirmar(l); fechar(); }, function (e) {
+        gps.disabled = false;
+        msg.textContent = e.message === 'negado' ? 'A localização está bloqueada no navegador. Digite sua cidade.'
+          : 'Não deu para achar o local exato. Digite sua cidade.';
+        campo.focus();
+      });
+    });
+    q('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var l = lugarDigitado(campo.value);
+      if (!l) { msg.textContent = 'Digite o nome da cidade.'; return; }
+      confirmar(l); fechar();
+    });
+    document.body.appendChild(d);
+    gps.focus();
+  }
+  // Quem já permitiu a localização antes: confere em silêncio, sem abrir aviso
+  function gpsSePermitido() {
+    if (!navigator.permissions || !navigator.permissions.query) return;
+    navigator.permissions.query({ name: 'geolocation' }).then(function (s) {
+      if (s.state === 'granted') usarGps().then(confirmar, function () {});
+    }, function () {});
+  }
+
   // Local desconhecido: os selos de entrega mostram "Envio para todo o Brasil"
   function applyDesconhecido() {
+    topo('📍 Entrega na sua cidade?', 'informar', document);
     document.documentElement.setAttribute('data-geo-local', 'brasil');
   }
   function run() {
+    var rg = document.querySelector('.rg-topo .rg-regiao');
+    if (rg) rg.addEventListener('click', abrirPainel);
     // 1) URL
     var fromUrl = readUrlPlace(root.location && root.location.search);
     if (fromUrl) {
@@ -225,11 +352,14 @@
       envio = soCidade && !CIDADES_MG[normalizeKey(fromUrl)] ? 'url' : '';
       store(fromUrl, 'url', envio); apply(fromUrl); return;
     }
-    // 2) Sessão
+    // 2) Confirmado pela pessoa ou já visto na sessão
     var saved = load();
+    certo = !!(saved && saved.certo);
+    if (!certo) gpsSePermitido();
     if (saved) { envio = saved.e || ''; if (saved.p) apply(saved.p); else applyDesconhecido(); return; }   // p vazio = já tentamos e não era cidade atendida
     // 3) IP
     lookupByIp().then(function (r) {
+      if (certo) return;   // a pessoa confirmou enquanto o IP era consultado
       if (!r.ok) { applyDesconhecido(); return; }
       envio = r.e;
       store(r.p, 'ip', envio);
@@ -240,7 +370,7 @@
   // Reaplica o lugar salvo sem animação (para conteúdo redesenhado por outros scripts, ex.: carrossel)
   function reapply() {
     var saved = load();
-    if (saved) envio = saved.e || '';
+    if (saved) { envio = saved.e || ''; certo = !!saved.certo; }
     if (saved && saved.p) apply(saved.p, document, true);
   }
 

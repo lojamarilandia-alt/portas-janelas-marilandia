@@ -44,6 +44,8 @@
 
   function local() {
     var v = document.documentElement.getAttribute('data-geo-local') || '';
+    // só cidade confirmada pela pessoa; a do IP pode estar errada
+    if (document.documentElement.getAttribute('data-geo-certo') !== '1') return '';
     return v && v !== 'brasil' ? v : '';
   }
 
@@ -77,7 +79,7 @@
     aplicar();
     // geo.js grava data-geo-local quando detecta a localização
     if (typeof MutationObserver === 'function') {
-      new MutationObserver(aplicar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-geo-local'] });
+      new MutationObserver(aplicar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-geo-local', 'data-geo-certo'] });
       // se outro script reescrever o href dos botões, volta para a mensagem contextual
       new MutationObserver(aplicar).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['href'] });
     }
