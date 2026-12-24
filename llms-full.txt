@@ -231,7 +231,7 @@ Escolha o produto no catálogo e envie a medida pelo WhatsApp (31) 97259-2933. P
 
 Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço de cada uma (em reais), a ficha técnica e as dúvidas mais comuns. Os preços acompanham o catálogo do site.
 
-### Acessórios e componentes (42 produtos)
+### Acessórios e componentes (43 produtos)
 
 #### Alisar Madeira Angelim
 - Página: https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/
@@ -494,6 +494,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: cerca de 2 kg (estimado)
 - Preço por medida/opção: 6cm R$ 109,00
 
+#### Alisar de Madeira Angelim 10 cm (Guarnição para Porta)
+- Página: https://portasejanelasmarilandia.com.br/produtos/alisar-de-angelim-10-cm/
+- Material: Madeira angelim
+- Peso aproximado: cerca de 3 kg (estimado)
+- Preço por medida/opção: 10cm R$ 279,00
+
 ### Basculantes (3 produtos)
 
 #### Basculante 1 Seção 2 Vidros: 1 Fixo 1 Móvel
@@ -517,7 +523,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Material: Alumínio
 - Preço por medida/opção: 80x60 R$ 179,00
 
-### Janelas de alumínio (29 produtos)
+### Janelas de alumínio (30 produtos)
 
 #### Janela com 2 Folhas Vidro Liso Branco Slim
 - Página: https://portasejanelasmarilandia.com.br/produtos/janela-e-aluminio-c-vidro-duas-folhas/
@@ -742,6 +748,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: cerca de 12 a 18 kg (estimado)
 - Preço por medida/opção: 100x120 R$ 549,00; 100x150 R$ 649,00
 
+#### Janela Seteira de Alumínio Branca 30x80 e 30x120 cm
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-seteira-de-aluminio-branco-30x80-e-30x120/
+- Material: Alumínio branco com vidro
+- Peso aproximado: cerca de 3 a 5 kg (estimado)
+- Preço por medida/opção: 30x80 R$ 159,00; 30x120 R$ 239,00
+
 ### Janelas de aço (12 produtos)
 
 #### Janela de Aço Veneziana com Grade Central
@@ -834,7 +846,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 22 a 44 kg, conforme a medida (estimado)
 - Preço por medida/opção: 100x100 R$ 749,00; 100x120 R$ 829,00; 100x150 R$ 929,00; 100x200 R$ 1.390,00
 
-### Janelas de madeira (7 produtos)
+### Janelas de madeira (8 produtos)
 
 #### Janela Madeira Eucalipto Veneziana, Quadriculada, 4 Folhas
 - Página: https://portasejanelasmarilandia.com.br/produtos/janela-madeira-eucalipto-veneziana-quadriculada-4-folhas/
@@ -884,6 +896,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: cerca de 20 a 30 kg (estimado)
 - Preço por medida/opção: 100x120 R$ 999,00; 100x150 R$ 1.290,00
 
+#### Janela Veneziana de Madeira Eucalipto 2 Folhas de Abrir com Vidro (JR 40)
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-de-madeira-eucalipto-2-folhas-de-abrir-com-vidro/
+- Material: Madeira eucalipto
+- Peso aproximado: cerca de 20 a 30 kg (estimado)
+- Preço por medida/opção: 100x120 R$ 749,00; 100x150 R$ 899,00
+
 ### Outros (5 produtos)
 
 #### Conjunto Mesa 3m e 2 Bancos sem Encosto Madeira Maciça Angelim
@@ -919,7 +937,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Quarto e sala
 - Preço por medida/opção: 120x100 R$ 0,00
 
-### Portas de alumínio / outras (43 produtos)
+### Portas de alumínio / outras (44 produtos)
 
 #### Porta Laminada Preta
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-laminada-preta/
@@ -1229,6 +1247,12 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Material: Alumínio branco com vidro
 - Peso aproximado: cerca de 14 a 20 kg (estimado)
 - Preço por medida/opção: 210x80 R$ 699,00
+
+#### Porta Pivotante de Alumínio Lambril 1,25 m com Chapa Reforçada
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-pivotante-lambril-aluminio-125-cm-chapa-reforcada/
+- Material: Alumínio lambril com chapa reforçada
+- Peso aproximado: cerca de 50 a 70 kg (estimado)
+- Preço por medida/opção: 210x125 R$ 4.990,00
 
 ### Portas de aço (13 produtos)
 
