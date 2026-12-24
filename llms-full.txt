@@ -937,7 +937,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Quarto e sala
 - Preço por medida/opção: 120x100 R$ 0,00
 
-### Portas de alumínio / outras (44 produtos)
+### Portas de alumínio / outras (46 produtos)
 
 #### Porta Laminada Preta
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-laminada-preta/
@@ -1253,6 +1253,18 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Material: Alumínio lambril com chapa reforçada
 - Peso aproximado: cerca de 50 a 70 kg (estimado)
 - Preço por medida/opção: 210x125 R$ 4.990,00
+
+#### Porta Social de Alumínio Branca 80, 86, 90 cm e 1,00 m
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-social-de-aluminio-branca-80-86-90-100-cm/
+- Material: Alumínio branco
+- Peso aproximado: cerca de 20 a 30 kg (estimado)
+- Preço por medida/opção: 80cm R$ 1.090,00; 86cm R$ 1.140,00; 90cm R$ 1.190,00; 100cm R$ 1.240,00
+
+#### Porta Social de Alumínio Preta 80, 86, 90 cm e 1,00 m
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-social-de-aluminio-preta-80-86-90-100-cm/
+- Material: Alumínio preto
+- Peso aproximado: cerca de 20 a 30 kg (estimado)
+- Preço por medida/opção: 80cm R$ 1.140,00; 86cm R$ 1.190,00; 90cm R$ 1.240,00; 100cm R$ 1.290,00
 
 ### Portas de aço (13 produtos)
 
