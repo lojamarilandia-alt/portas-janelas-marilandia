@@ -231,7 +231,7 @@ Escolha o produto no catálogo e envie a medida pelo WhatsApp (31) 97259-2933. P
 
 Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço de cada uma (em reais), a ficha técnica e as dúvidas mais comuns. Os preços acompanham o catálogo do site.
 
-### Acessórios e componentes (45 produtos)
+### Acessórios e componentes (49 produtos)
 
 #### Alisar Madeira Angelim
 - Página: https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/
@@ -510,6 +510,27 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 1 kg
 - Preço por medida/opção: 15x15 R$ 25,00
 
+#### Kit para Porta de Correr de Alumínio Meu Lar
+- Página: https://portasejanelasmarilandia.com.br/produtos/kit-para-porta-de-correr-de-aluminio-meu-lar/
+- Peso aproximado: cerca de 8 kg (estimado)
+- Preço por medida/opção: 70cm R$ 499,00; 80cm R$ 499,00; 90cm R$ 599,00; 100cm R$ 599,00
+
+#### Fechadura Stam Chave Tetra para Porta Externa
+- Página: https://portasejanelasmarilandia.com.br/produtos/fechadura-stam-chave-tetra-para-porta-externa/
+- Peso aproximado: cerca de 1 kg (estimado)
+- Preço por medida/opção: Tetra R$ 199,00
+
+#### Dobradiça Inox para Porta
+- Página: https://portasejanelasmarilandia.com.br/produtos/dobradica-inox-para-porta/
+- Material: Inox
+- Peso aproximado: cerca de 0,3 kg (estimado)
+- Preço por medida/opção: Simples R$ 30,00; Com anel R$ 35,00; Com anel reforçada R$ 49,00
+
+#### Dobradiça Oxidada para Porta e Janela
+- Página: https://portasejanelasmarilandia.com.br/produtos/dobradica-oxidada-para-porta-e-janela/
+- Peso aproximado: cerca de 0,3 kg (estimado)
+- Preço por medida/opção: Simples R$ 30,00; Com anel R$ 35,00; Com anel reforçada R$ 59,00; Para janela R$ 39,00
+
 ### Basculantes (3 produtos)
 
 #### Basculante 1 Seção 2 Vidros: 1 Fixo 1 Móvel
@@ -770,7 +791,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: cerca de 4 a 8 kg (estimado)
 - Preço por medida/opção: 40x40 R$ 209,00; 50x50 R$ 239,00; 60x60 R$ 259,00
 
-### Janelas de aço (12 produtos)
+### Janelas de aço (15 produtos)
 
 #### Janela de Aço Veneziana com Grade Central
 - Página: https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-preto-com-grade-central/
@@ -862,7 +883,25 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 22 a 44 kg, conforme a medida (estimado)
 - Preço por medida/opção: 100x100 R$ 749,00; 100x120 R$ 829,00; 100x150 R$ 929,00; 100x200 R$ 1.390,00
 
-### Janelas de madeira (8 produtos)
+#### Janela de Aço com Grade Total sem Vidro
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-de-aco-preta-com-grade-total-sem-vidro/
+- Material: Aço
+- Peso aproximado: cerca de 25 kg (estimado)
+- Preço por medida/opção: 100x120 R$ 449,00; 100x150 R$ 499,00; 100x200 R$ 649,00
+
+#### Vitrô Maxim-Ar de Aço Preto com Grade para Banheiro
+- Página: https://portasejanelasmarilandia.com.br/produtos/vitro-maxim-ar-de-aco-preto-com-grade-50x50-60x60/
+- Material: Aço preto
+- Peso aproximado: cerca de 6 kg (estimado)
+- Preço por medida/opção: 50x50 R$ 189,00; 60x60 R$ 209,00
+
+#### Vitrô Maxim-Ar de Aço Preto com Grade Elo
+- Página: https://portasejanelasmarilandia.com.br/produtos/vitro-maxim-ar-de-aco-preto-grade-elo-50x100-50x150/
+- Material: Aço preto
+- Peso aproximado: cerca de 10 kg (estimado)
+- Preço por medida/opção: 50x100 R$ 309,00; 50x150 R$ 389,00
+
+### Janelas de madeira (11 produtos)
 
 #### Janela Madeira Eucalipto Veneziana, Quadriculada, 4 Folhas
 - Página: https://portasejanelasmarilandia.com.br/produtos/janela-madeira-eucalipto-veneziana-quadriculada-4-folhas/
@@ -918,6 +957,24 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: cerca de 20 a 30 kg (estimado)
 - Preço por medida/opção: 100x120 R$ 749,00; 100x150 R$ 899,00
 
+#### Janela de Madeira Eucalipto 2 Folhas de Abrir Almofadada
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-de-madeira-eucalipto-2-folhas-de-abrir-almofadada/
+- Material: Eucalipto
+- Peso aproximado: cerca de 22 kg (estimado)
+- Preço por medida/opção: 100x120 R$ 599,00; 100x150 R$ 799,00
+
+#### Janela de Madeira Eucalipto 2 Folhas de Abrir com Vidro
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-de-madeira-eucalipto-2-folhas-de-abrir-com-vidro/
+- Material: Eucalipto com vidro
+- Peso aproximado: cerca de 25 kg (estimado)
+- Preço por medida/opção: 100x120 R$ 699,00; 100x150 R$ 849,00
+
+#### Janela de Madeira Angelim 2 Folhas de Abrir com Ripas Horizontais
+- Página: https://portasejanelasmarilandia.com.br/produtos/janela-de-madeira-angelim-2-folhas-horizontais-de-abrir/
+- Material: Angelim
+- Peso aproximado: cerca de 25 kg (estimado)
+- Preço por medida/opção: 100x100 R$ 679,00; 100x120 R$ 829,00; 100x150 R$ 900,00
+
 ### Outros (5 produtos)
 
 #### Conjunto Mesa 3m e 2 Bancos sem Encosto Madeira Maciça Angelim
@@ -953,7 +1010,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Quarto e sala
 - Preço por medida/opção: 120x100 R$ 0,00
 
-### Portas de alumínio / outras (46 produtos)
+### Portas de alumínio / outras (50 produtos)
 
 #### Porta Laminada Preta
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-laminada-preta/
@@ -1282,7 +1339,31 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: cerca de 20 a 30 kg (estimado)
 - Preço por medida/opção: 80cm R$ 1.140,00; 86cm R$ 1.190,00; 90cm R$ 1.240,00; 100cm R$ 1.290,00
 
-### Portas de aço (13 produtos)
+#### Porta de Correr de Alumínio Branca Lambril
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-correr-de-aluminio-branca-lambril/
+- Material: Alumínio branco
+- Peso aproximado: cerca de 18 kg (estimado)
+- Preço por medida/opção: 70cm R$ 1.590,00; 90cm R$ 1.990,00
+
+#### Porta de Alumínio Preta Lambril com Maçaneta
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-preta-lambril-com-macaneta/
+- Material: Alumínio preto
+- Peso aproximado: cerca de 15 kg (estimado)
+- Preço por medida/opção: 70cm R$ 1.290,00; 80cm R$ 1.390,00
+
+#### Porta de Alumínio Branca Lambril 1,00 m com Dobradiça
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-branca-lambril-1-metro/
+- Material: Alumínio branco
+- Peso aproximado: cerca de 18 kg (estimado)
+- Preço por medida/opção: 1,00m R$ 1.990,00
+
+#### Porta para Vestiário de Alumínio Branca 1,60x0,60
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-vestiario-de-aluminio-branca-160x60/
+- Material: Alumínio branco
+- Peso aproximado: cerca de 7 kg (estimado)
+- Preço por medida/opção: 160x60 R$ 599,00
+
+### Portas de aço (15 produtos)
 
 #### Porta Veneziana Pop
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-aco-veneziana/
@@ -1388,7 +1469,19 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Peso aproximado: 31,1 kg
 - Preço por medida/opção: Modelo único R$ 890,00
 
-### Portas de madeira (26 produtos)
+#### Porta Veneziana de Aço Premium 60, 70 e 80 cm
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-veneziana-de-aco-premium-60-70-80cm/
+- Material: Aço
+- Peso aproximado: cerca de 25 kg (estimado)
+- Preço por medida/opção: 60cm R$ 599,00; 70cm R$ 599,00; 80cm R$ 599,00
+
+#### Porta Social de Aço Preta com Vidro 2,15x0,85
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-social-de-aco-preta-com-vidro-215x85/
+- Material: Aço com vidro
+- Peso aproximado: cerca de 35 kg (estimado)
+- Preço por medida/opção: 215x85 R$ 890,00
+
+### Portas de madeira (29 produtos)
 
 #### Kit Porta Ecomadeira Lisa Semioca Mogno
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-madeira-c-marco-de-aluminio/
@@ -1570,6 +1663,24 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Material: Madeira maciça angelim
 - Peso aproximado: cerca de 25 a 35 kg (estimado)
 - Preço por medida/opção: 62cm R$ 699,00; 72cm R$ 699,00; 82cm R$ 699,00; 92cm R$ 799,00
+
+#### Porta de Madeira Maciça Angelim com Friso Horizontal
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-macica-de-angelim-friso-horizontal/
+- Material: Angelim maciço
+- Peso aproximado: cerca de 40 kg (estimado)
+- Preço por medida/opção: 62cm R$ 1.090,00; 72cm R$ 1.090,00; 82cm R$ 1.090,00; 92cm R$ 1.290,00; 1,00m R$ 1.590,00; 1,10m R$ 1.690,00; 1,20m R$ 1.890,00
+
+#### Porta Prancheta Angelim Sólida 82 cm
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-prancheta-angelim-solida-82cm/
+- Material: Angelim, miolo sólido
+- Peso aproximado: cerca de 30 kg (estimado)
+- Preço por medida/opção: 82cm R$ 499,00
+
+#### Kit Porta de Correr de Madeira Angelim
+- Página: https://portasejanelasmarilandia.com.br/produtos/kit-porta-de-correr-de-madeira-angelim/
+- Material: Angelim
+- Peso aproximado: cerca de 35 kg (estimado)
+- Preço por medida/opção: 72cm R$ 699,00; 82cm R$ 699,00; 92cm R$ 799,00; 100cm R$ 799,00
 
 ## Instalação de portas e janelas (o que o site informa)
 
