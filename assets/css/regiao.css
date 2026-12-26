@@ -1,6 +1,6 @@
 /* Layout das páginas regionais (Ibirité, Mário Campos, Betim, Contagem).
    Estilo clean/bento inspirado no UI Kit Paperpillar. Tudo escopado em body.reg. */
-body.reg{--rg-ink:#111113;--rg-ice:#f4f5f6;--rg-line:#d9dbde;--rg-r:24px;--rg-r2:20px;background:var(--rg-ice);color:var(--rg-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+body.reg{--rg-ink:#111113;--rg-ice:#f4f5f6;--rg-line:#d9dbde;--rg-r:24px;--rg-r2:20px;background:var(--rg-ice);color:var(--rg-ink);font-family:"Plus Jakarta Sans","PJS Reserva",system-ui,sans-serif}
 
 /* Botões pílula */
 body.reg .rg-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;padding:.85rem 1.6rem;font-weight:700;font-size:.95rem;line-height:1;border:1.5px solid var(--rg-ink);transition:background .15s,color .15s,transform .15s;text-align:center}

@@ -190,6 +190,9 @@
   }
   function setText(el, text, instant) {
     if (el.textContent === text) return;
+    // o nome da cidade muda a quantidade de linhas: guarda a altura atual para a página não pular
+    var bloco = el.closest && el.closest('h1,h2,h3,p');
+    if (bloco && bloco.offsetHeight) bloco.style.minHeight = bloco.offsetHeight + 'px';
     if (instant) { el.textContent = text; return; }
     el.style.transition = 'opacity ' + CONFIG.fadeMs + 'ms ease';
     el.style.opacity = '0';
