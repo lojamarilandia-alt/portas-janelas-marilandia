@@ -68,6 +68,12 @@ def slug_do_href(href):
     return h.rsplit('/', 1)[-1]
 
 
+def redireciona(antigo, atual):
+    """O endereço antigo já é uma página-atalho para o atual (páginas repetidas que foram juntadas)?"""
+    rel = f'produtos/{antigo}/index.html'
+    return os.path.exists(os.path.join(RAIZ, rel)) and f'url=https://portasejanelasmarilandia.com.br/produtos/{atual}/"' in ler(rel)
+
+
 # ---------- comparação ----------
 def comparar(P, snap):
     """Devolve (mudancas_de_preco_por_produto, lista_de_avisos_do_que_nao_e_publicado)."""
@@ -110,7 +116,7 @@ def comparar(P, snap):
         if [f['caminho'] for f in n['fotos']] != list(p['i']): outros.append('fotos')
         nf = len(n['fotos'])
         if [f['legenda'] or '' for f in n['fotos']] != ((list(p['l'] or []) + [''] * nf)[:nf]) and nf == len(p['i']): outros.append('legendas')
-        if n['slug'] != p['h']: outros.append('endereço da página')
+        if n['slug'] != p['h'] and not redireciona(n['slug'], p['h']): outros.append('endereço da página')
         if outros:
             avisos.append(f'"{p["t"]}": {", ".join(outros)} alterado(s): ainda não vai ao site.')
     return precos, avisos
