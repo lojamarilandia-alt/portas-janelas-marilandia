@@ -13,7 +13,7 @@ Versão completa, com preço de cada medida de todos os produtos, fretes, cidade
 - E-mail: lojamarilandia@gmail.com
 - Horário: segunda a sexta, 8h às 18h; sábado, 8h às 13h
 - Entrega: em Minas Gerais a loja entrega com veículo próprio; para outros estados, o envio é somente por transportadora.
-- Frete: retirada grátis na loja; frete grátis em compras acima de R$ 600 para Barreiro, Belo Horizonte, Ibirité e Sarzedo; abaixo disso, frete fixo de R$ 45 na Grande BH; demais cidades de MG com entrega da própria loja e outros estados por transportadora, com frete por faixa de peso.
+- Frete: retirada grátis na loja; na Grande BH, frete combinado pelo WhatsApp; demais cidades de MG com entrega da própria loja e outros estados por transportadora, com frete por faixa de peso.
 - Instalação: a loja tem montador próprio para todo o estado de Minas Gerais, com mais segurança e garantia do serviço; também é possível contratar outro profissional. O prazo de instalação varia e pode chegar a 7 dias. Detalhes: https://portasejanelasmarilandia.com.br/instalacao/
 - Prazo de entrega: 2 a 3 dias.
 - Trocas: 7 dias corridos para arrependimento (CDC) e 30 dias corridos para defeito de fabricação.
@@ -199,7 +199,7 @@ A loja fica na R. Júlio Mesquita, 193, Região do Barreiro, Belo Horizonte (MG)
 Atendemos Barreiro, Belo Horizonte, Contagem, Betim, Ibirité, Sarzedo, Igarapé e região metropolitana. A lista de cidades de Minas Gerais está na página de cidades atendidas.
 
 ### Vocês entregam em Ibirité e Sarzedo?
-Sim. Entregamos com frete grátis em compras acima de R$ 600 para Barreiro, Belo Horizonte, Ibirité e Sarzedo. Abaixo desse valor, o frete fixo na Grande BH é de R$ 45.
+Sim. Entregamos em Ibirité, Sarzedo e em toda a Grande BH, com frete combinado pelo WhatsApp.
 
 ### Vocês enviam para outras cidades ou estados?
 Sim. Enviamos para todo o Brasil por transportadora, em 3 a 7 dias úteis, com frete calculado por faixa de peso. Para outras cidades de Minas Gerais, o frete é combinado pelo WhatsApp.
@@ -1783,7 +1783,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
   - Você pode retirar o pedido sem custo na loja física: R. Júlio Mesquita, 193 - Tirol, Belo Horizonte - MG, CEP 30692-460 . A retirada vale em todo o horário de funcionamento da loja: de segunda a sexta, das 08h às 18h, e aos sábados, das 08h às 13h. Domingo a loja fica fechada. Combine a data e o horário pelo WhatsApp antes de buscar, para a equipe separar o pedido.
 - **Entrega e frete**
   - Retirada: gratuita na loja física, no Barreiro (Belo Horizonte).
-  - Barreiro, Belo Horizonte, Ibirité e Sarzedo: frete grátis em compras acima de R$ 600,00. Em compras abaixo de R$ 600,00 na Grande BH, o frete fixo é de R$ 45,00.
+  - Belo Horizonte e Grande BH: entrega da própria loja, com frete combinado pelo WhatsApp.
   - Demais cidades de Minas Gerais (veículo próprio da loja) e outros estados (somente transportadora): frete pela tabela de peso abaixo.
   - Peso | Demais cidades de MG | Sudeste, Sul e Centro-Oeste | Nordeste e Norte
   - até 5 kg | R$ 35,00 | R$ 45,00 | R$ 65,00
@@ -1810,7 +1810,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
   - Confira a mercadoria na entrega ou na retirada. Compare as medidas com o que foi pedido, verifique se há amassados, riscos ou peças faltando e avise a loja logo em seguida. Antes de comprar, confirme com a equipe as medidas do vão e os itens que acompanham o modelo.
 - **Perguntas frequentes**
   - Posso retirar o pedido na loja? Sim. A retirada é gratuita na loja da R. Júlio Mesquita, 193, no Tirol, em Belo Horizonte. Combine a data e o horário pelo WhatsApp antes de buscar.
-  - A loja entrega? Sim. Frete grátis em compras acima de R$ 600,00 para Barreiro, Belo Horizonte, Ibirité e Sarzedo; abaixo disso, frete fixo de R$ 45,00 na Grande BH. Na Grande BH, o prazo de entrega é de 2 a 3 dias. Para o resto de Minas Gerais a entrega é da própria loja; para outros estados, o envio é por transportadora, com frete pela tabela de peso desta página e prazo…
+  - A loja entrega? Sim. Na Grande BH, o frete é combinado pelo WhatsApp. Na Grande BH, o prazo de entrega é de 2 a 3 dias. Para o resto de Minas Gerais a entrega é da própria loja; para outros estados, o envio é por transportadora, com frete pela tabela de peso desta página e prazo…
   - Qual é o horário de atendimento e de retirada? De segunda a sexta, das 08h às 18h, e aos sábados, das 08h às 13h. A retirada vale em todo esse horário.
   - Posso trocar ou devolver? Sim. O prazo é de 7 dias corridos após o recebimento, conforme o art. 49 do Código de Defesa do Consumidor. O frete da devolução é gratuito, e o reembolso sai em até 7 dias úteis após a conferência do produto na loja.
   - E se o produto chegar com defeito ou avaria? Avise a loja pelo WhatsApp o quanto antes, com fotos. Para defeito de fabricação, a troca pode ser pedida em até 30 dias corridos após o recebimento. A loja avalia o caso e combina a solução conforme o Código de Defesa do Consumidor.
