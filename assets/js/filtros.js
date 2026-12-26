@@ -148,7 +148,7 @@
 
   /* páginas /categorias/ */
   const cartoes = [...document.querySelectorAll("main article")].filter(a => a.querySelector("[data-modal]"));
-  if (!cartoes.length || !location.pathname.includes("/categorias/") || typeof P === "undefined") return;
+  if (!cartoes.length || !/\/(categorias|porta-de-aluminio|basculantes)\//.test(location.pathname) || typeof P === "undefined") return;
   const grade = cartoes[0].parentElement, prod = new Map(cartoes.map(c => [c, P.find(p => p.f === c.querySelector("[data-modal]").dataset.modal)]));
   zerar();
   itens = [...prod.values()].filter(Boolean);
