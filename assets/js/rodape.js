@@ -161,7 +161,6 @@
     barra.dataset.nova = '1';
     var zap = barra.querySelector('a'), comp = barra.querySelector('button');
     zap.className = 'nf-zap';
-    zap.href = '#consultar'; zap.removeAttribute('target');
     zap.innerHTML = nav.querySelector('.nf-zap svg').outerHTML + '<span>Consultar medida e frete</span>';
     comp.innerHTML = nav.querySelector('button svg').outerHTML;
     var casa = nav.querySelector('.nf-casa').cloneNode(true);
@@ -191,7 +190,7 @@
   css.textContent = '@media(max-width:767px){' +
     '#navFlut.nf-limpo>a,#navFlut.nf-limpo>button{width:2.6rem;height:2.6rem;border-radius:.85rem}' +
     '#navFlut.nf-limpo svg{width:1.25rem;height:1.25rem}' +
-    '#navFlut.nf-limpo>a.nf-zap{flex:none;width:2.6rem;padding:0;background:#fff;color:#16a34a}' +
+    '#navFlut.nf-limpo>a.nf-zap{flex:none;width:2.6rem;padding:0;background:#16a34a;color:#fff}' +
     '#navFlut.nf-limpo>a.nf-zap svg{width:1.4rem;height:1.4rem}' +
     '#navFlut.nf-limpo>a.nf-zap span{display:none}}';
   document.head.appendChild(css);
@@ -376,20 +375,10 @@
   else document.addEventListener('DOMContentLoaded', iniciar);
 })();
 
-// Celular: "Consultar medida e frete" leva o produto, o nome e a cidade/estado do cliente
+// Celular: o botão de WhatsApp abre a conversa direto, já com a ficha do produto (sem formulário antes)
 (function () {
   if (!matchMedia('(max-width: 767px)').matches) return;
-  var dlg = null, produto = null;
-
-  function preparar() {
-    var z = document.querySelector('#navFlut .nf-zap');
-    if (!z) return;
-    if (document.body.getAttribute('data-produto')) {
-      z.dataset.form = '1'; z.setAttribute('href', '#consultar'); z.removeAttribute('target');
-    } else if (window.ZapContexto) {
-      z.setAttribute('href', window.ZapContexto.link()); // a mensagem já fica no botão, antes do toque
-    }
-  }
+  var ehProduto = /^\/produtos\//.test(location.pathname);
 
   function dados(botao) {
     var modal = botao.closest('#modal'), h, url;
@@ -417,86 +406,36 @@
       falta: !!(comprar && comprar.disabled) };
   }
 
-  function campo(n) { return dlg.querySelector('[name=' + n + ']'); }
-  function faltando() { return ['nome', 'cidade'].map(campo).filter(function (c) { return !c.value.trim(); })[0]; }
-
-  function retira() { var r = dlg.querySelector('[name=receber]:checked'); return !!r && r.value === 'retirada'; }
-
-  function mensagem() {
-    var n = campo('nome').value.trim(), c = campo('cidade').value.trim();
-    return ['Olá! Quero consultar medida e frete.', '',
-      '*Produto:* ' + produto.nome].concat(produto.ficha,
-      produto.sku ? ['Código: ' + produto.sku] : [],
-      ['Quantidade: ' + produto.qtd],
-      produto.falta ? ['Disponibilidade: consultar'] : [],
-      ['Link: ' + produto.url],
-      produto.junto.length ? ['Levar junto: ' + produto.junto.join(', ')] : [],
-      ['', '*Entrega:* ' + (retira() ? 'Frete por conta do cliente (retira na loja)' : 'Frete pela loja (consultar valor)'), '*Cliente:* ' + n, '*Cidade/Estado:* ' + c],
-      produto.valor ? ['', '*Valor:* ' + produto.valor + (retira() ? '' : ' (sem frete)')] : []).join('\n');
+  function cidade() {
+    var h = document.documentElement, c = h.getAttribute('data-geo-local');
+    // só a cidade confirmada pelo GPS ou digitada; a estimada pela internet pode estar errada
+    return h.getAttribute('data-geo-certo') === '1' && c && c !== 'brasil' ? c : '';
   }
-
-  function enviar() { dlg.querySelector('a').href = 'https://wa.me/5531972592933?text=' + encodeURIComponent(mensagem()); }
-
-  function cria() {
-    var css = 'width:100%;margin-top:.25rem;border:1px solid #d4d4d8;border-radius:.6rem;padding:.6rem .75rem;font-size:1rem';
-    var rotulo = 'display:block;margin-top:.7rem;font-size:.8125rem;font-weight:700';
-    dlg = document.createElement('dialog'); dlg.id = 'consultaDlg'; dlg.setAttribute('aria-label', 'Consultar medida e frete');
-    dlg.style.cssText = 'width:calc(100% - 24px);max-width:26rem;border:0;border-radius:1.1rem;padding:1rem;margin:auto auto 12px;max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3)';
-    dlg.innerHTML = '<form novalidate><div style="display:flex;justify-content:space-between;align-items:center"><b>Consultar medida e frete</b><button type="button" aria-label="Fechar" style="border:0;background:none;font-size:1.2rem;padding:0 .25rem">✕</button></div>' +
-      '<p data-produto-nome style="font-size:.8125rem;color:#52525b;margin-top:.2rem"></p>' +
-      '<fieldset style="border:0;padding:0;margin-top:.7rem"><legend style="font-size:.8125rem;font-weight:700">Como quer receber?</legend>' +
-      [['entrega', 'Frete pela loja', 'A loja entrega e informa o valor'], ['retirada', 'Frete por minha conta', 'Busco ou mando buscar: R. Júlio Mesquita, 193 - Tirol, BH']].map(function (o, i) {
-        return '<label style="display:flex;gap:.55rem;align-items:center;margin-top:.35rem;border:1px solid #d4d4d8;border-radius:.6rem;padding:.45rem .7rem;font-size:.8125rem"><input type="radio" name="receber" value="' + o[0] + '"' + (i ? '' : ' checked') + ' style="accent-color:#128c4b"><span><b>' + o[1] + '</b><br><span style="font-size:.75rem;color:#52525b">' + o[2] + '</span></span></label>';
-      }).join('') + '</fieldset>' +
-      '<label style="' + rotulo + '">Seu nome<input name="nome" autocomplete="name" style="' + css + '"></label>' +
-      '<label style="' + rotulo + '">Cidade e estado<input name="cidade" autocomplete="address-level2" placeholder="Ex.: Betim - MG" style="' + css + '"></label>' +
-      '<p data-aviso hidden style="color:#b91c1c;font-size:.8125rem;margin-top:.4rem">Preencha o nome, a cidade e o estado.</p>' +
-      '<a target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:.9rem;background:#128c4b;color:#fff;font-weight:700;padding:.75rem;border-radius:999px;text-decoration:none">Enviar no WhatsApp</a></form>';
-    document.body.appendChild(dlg);
-    var a = dlg.querySelector('a'), f = dlg.querySelector('form');
-    dlg.querySelector('button').onclick = function () { dlg.close(); };
-    f.addEventListener('change', enviar);
-    f.addEventListener('input', function () { dlg.querySelector('[data-aviso]').hidden = true; enviar(); });
-    f.addEventListener('submit', function (e) { e.preventDefault(); a.click(); });
-    a.addEventListener('click', function () {
-      try { localStorage.setItem('mrl-cliente', JSON.stringify(['nome', 'cidade'].map(function (n) { return campo(n).value.trim(); }))); } catch (x) {}
-      setTimeout(function () { dlg.close(); }, 100);
-    });
+  function link(botao) {
+    if (!ehProduto && !botao.closest('#modal') && window.ZapContexto) return window.ZapContexto.link();
+    var p = dados(botao), c = cidade();
+    return 'https://wa.me/5531972592933?text=' + encodeURIComponent(['Olá! Quero consultar medida e frete.', '',
+      '*Produto:* ' + p.nome].concat(p.ficha,
+      p.sku ? ['Código: ' + p.sku] : [],
+      ['Quantidade: ' + p.qtd],
+      p.falta ? ['Disponibilidade: consultar'] : [],
+      ['Link: ' + p.url],
+      p.junto.length ? ['Levar junto: ' + p.junto.join(', ')] : [],
+      p.valor ? ['*Valor:* ' + p.valor + ' (sem frete)'] : [],
+      c ? ['*Cidade:* ' + c] : []).join('\n'));
   }
-
-  // registrado na janela antes da medição: sem preencher, o WhatsApp não abre
+  function arrumar(b) {
+    b.setAttribute('href', link(b)); b.target = '_blank'; b.rel = 'noopener';
+  }
+  function preparar() {
+    var z = document.querySelector('#navFlut .nf-zap');
+    if (z) { z.dataset.form = '1'; arrumar(z); }
+  }
+  // antes da medição e dos outros scripts: o link já sai com a opção e a quantidade escolhidas agora
   window.addEventListener('click', function (e) {
-    var outro = e.target.closest && e.target.closest('.pp-duvida, .pp-seguro-zap');
-    if (outro) { e.preventDefault(); e.stopImmediatePropagation(); abrir(outro); return; }
-    var t = e.target.closest && e.target.closest('#consultaDlg a');
-    if (!t) return;
-    enviar(); // monta a mensagem com o que está nos campos agora (inclusive preenchimento automático)
-    var vazio = faltando();
-    if (vazio) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      dlg.querySelector('[data-aviso]').hidden = false; vazio.focus();
-    }
+    var b = e.target.closest && e.target.closest('#navFlut .nf-zap, #modal #czJanela>a.nf-zap, .pp-duvida, .pp-seguro-zap');
+    if (b) arrumar(b);
   }, true);
-
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('#navFlut .nf-zap[data-form], #modal #czJanela>a.nf-zap');
-    if (!b) return;
-    e.preventDefault(); e.stopPropagation(); // senão o site trata o "#consultar" como link e troca de página
-    abrir(b);
-  }, true);
-
-  function abrir(b) {
-    if (!dlg) cria();
-    produto = dados(b);
-    dlg.querySelector('[data-produto-nome]').textContent = produto.nome;
-    try {
-      var g = JSON.parse(localStorage.getItem('mrl-cliente'));
-      if (g) ['nome', 'cidade'].forEach(function (n, i) { campo(n).value = g[i]; });
-    } catch (x) {}
-    dlg.querySelector('[data-aviso]').hidden = true;
-    enviar();
-    dlg.showModal();
-  }
 
   if (document.readyState === 'complete') preparar();
   else { document.addEventListener('DOMContentLoaded', preparar); window.addEventListener('load', preparar); }
