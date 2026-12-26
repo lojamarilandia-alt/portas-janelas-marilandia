@@ -10,6 +10,8 @@ Trava de segurança: se a publicação tirar mais de 60% do catálogo de uma vez
 """
 import glob, json, os, re, shutil
 
+from paginas import Paginas, _nome, endereco
+
 LIMITE_REMOCAO = 0.60
 PASTAS_IGNORADAS = ('.git/', 'node_modules/', 'ferramentas/', 'scripts/', 'painel/', 'admin/', '.github/')
 
@@ -40,14 +42,14 @@ def paginas_do_produto(raiz, slug):
         if rel not in alvo:
             alvo.append(rel)
     ref = _ref(slug)
-    for arq in glob.glob(os.path.join(raiz, 'produtos', '*.html')):
+    for arq in glob.glob(os.path.join(raiz, 'produtos', '*.html')) + glob.glob(os.path.join(raiz, 'produtos', '*', 'index.html')):
         rel = os.path.relpath(arq, raiz)
         if rel in alvo or rel == 'produtos/index.html':
             continue
         t = _ler(raiz, rel)
         # página-atalho: pequena e cuja página canônica/redirecionamento é a do produto
-        if len(t) < 6000 and ref.search(t):
-            alvo.append(rel)
+        if len(t) < 6000 and 'http-equiv="refresh"' in t and ref.search(t):
+            alvo.append(rel[:-len('/index.html')] if rel.endswith('/index.html') else rel)
     return alvo
 
 
@@ -111,7 +113,14 @@ def aplicar(raiz, P, inativos, dry=False):
     if len(inativos) > LIMITE_REMOCAO * len(P):
         avisos.append(f'TRAVA: a publicação tiraria {len(inativos)} de {len(P)} produtos do ar; nada foi removido. Confira o painel.')
         return [], avisos
-    slugs = [p['h'] for p in inativos]
+    pags = Paginas(P)
+    for p in [p for p in inativos if pags.ambiguo(p)]:
+        avisos.append(f'"{p["t"]}": divide o endereço com outro produto; não foi tirado do ar para não derrubar o outro. Peça para tirar à mão.')
+    inativos = [p for p in inativos if not pags.ambiguo(p)]
+    if not inativos:
+        return [], avisos
+    # a página de verdade e, se for diferente, o endereço antigo que só redireciona
+    slugs = sorted({s for p in inativos for s in (_nome(endereco(p)), p['h']) if s not in pags.repetidos})
     codigos = {p['f'] for p in inativos}
     skus = {v['s'] for p in inativos for v in p['v']}
 

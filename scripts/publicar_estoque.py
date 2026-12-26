@@ -2,6 +2,8 @@
 dados.js ganha "e":0 nas variações esgotadas; JSON-LD, meta e feed acompanham."""
 import json, os, re
 
+from paginas import id_no_feed, pagina
+
 
 def estado_atual(P):
     return {v['s']: (v.get('e') != 0) for p in P for v in p['v']}
@@ -25,19 +27,24 @@ def mudancas(P, snap):
 
 def patch_dados(texto, mud):
     for sku, em in mud.items():
-        pad = re.compile(r'("s":"' + re.escape(sku) + r'","a":\{[^}]*\},"n":"[^"]*","p":[0-9.]+,"o":[0-9.]+)(,"e":0)?')
+        pad = re.compile(r'("s":"' + re.escape(sku) + r'","a":\{[^}]*\},"n":"(?:[^"\\]|\\.)*","p":[0-9.]+,"o":[0-9.]+)(,"e":0)?')
         texto, n = pad.subn(lambda m: m.group(1) + ('' if em else ',"e":0'), texto)
         if n != 1:
             raise RuntimeError(f'dados.js: não achei a variação {sku} (achei {n}).')
     return texto
 
 
-def patch_feed(texto, mud, avisos):
-    for sku, em in mud.items():
-        pad = re.compile(r'(<g:id>' + re.escape(sku) + r'</g:id>.*?<g:availability>)(?:in_stock|out_of_stock)(</g:availability>)', re.S)
-        texto, n = pad.subn(lambda m: m.group(1) + ('in_stock' if em else 'out_of_stock') + m.group(2), texto, count=1)
-        if n != 1:
-            avisos.append(f'feed-google.xml: variação {sku} não está no feed (estoque não atualizado lá).')
+def patch_feed(texto, mud_por_prod, novos, por_cod, avisos=None):
+    for cod, mud in mud_por_prod.items():
+        for sku, em in mud.items():
+            i = id_no_feed(texto, por_cod[cod], sku)
+            if i is None:
+                if avisos is not None: avisos.append(f'feed-google.xml: variação {sku} não está no feed (estoque não atualizado lá).')
+                continue
+            if i != sku:   # um item só para o produto inteiro: disponível se houver alguma opção
+                em = any(v.get('em_estoque', True) for v in novos[cod]['variacoes'])
+            pad = re.compile(r'(<g:id>' + re.escape(i) + r'</g:id>(?:(?!</item>).)*?<g:availability>)(?:in_stock|out_of_stock)(</g:availability>)', re.S)
+            texto = pad.sub(lambda m: m.group(1) + ('in_stock' if em else 'out_of_stock') + m.group(2), texto, count=1)
     return texto
 
 
@@ -70,11 +77,11 @@ def aplicar(raiz, P, snap, dry=False):
         todos[cod] = all(not v.get('em_estoque', True) for v in novos[cod]['variacoes'])
     d = ler('assets/js/dados.js'); nd = patch_dados(d, mud_total)
     if nd != d: gravar('assets/js/dados.js', nd)
-    f = ler('feed-google.xml'); nf = patch_feed(f, mud_total, avisos)
-    if nf != f: gravar('feed-google.xml', nf)
+    for arq, av in (('feed-google.xml', avisos), ('feed-local.xml', None)):
+        f = ler(arq); nf = patch_feed(f, mud_por_prod, novos, por_cod, av)
+        if nf != f: gravar(arq, nf)
     for cod, mud in mud_por_prod.items():
-        h = por_cod[cod]['h']
-        for rel in (f'produtos/{h}/index.html', f'produtos/{h}.html'):
+        for rel in (pagina(por_cod[cod]),):
             if os.path.exists(os.path.join(raiz, rel)):
                 t = ler(rel); n = patch_pagina(t, mud, todos[cod])
                 if n != t: gravar(rel, n)

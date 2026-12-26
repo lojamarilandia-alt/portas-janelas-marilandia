@@ -17,6 +17,9 @@ Uso:
 """
 import argparse, glob, json, os, re, sys, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paginas import Paginas, endereco, id_no_feed, pagina
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NBSP = '\u00a0'
 
@@ -60,13 +63,6 @@ def carregar_dados():
     texto = ler('assets/js/dados.js')
     m = re.search(r'const P = (\[.*?\]);\n', texto, re.S)
     return texto, json.loads(m.group(1))
-
-def slug_do_href(href):
-    h = href.split('#')[0].split('?')[0].rstrip('/')
-    h = re.sub(r'/index\.html$', '', h)
-    h = re.sub(r'\.html$', '', h)
-    return h.rsplit('/', 1)[-1]
-
 
 def redireciona(antigo, atual):
     """O endereço antigo já é uma página-atalho para o atual (páginas repetidas que foram juntadas)?"""
@@ -126,7 +122,7 @@ def comparar(P, snap):
 def patch_dados(texto, precos):
     for cod, mud in precos.items():
         for sku, (_, _, np_, no_) in mud.items():
-            padrao = re.compile(r'("s":"' + re.escape(sku) + r'","a":\{[^}]*\},"n":"[^"]*","p":)([0-9.]+)(,"o":)([0-9.]+)')
+            padrao = re.compile(r'("s":"' + re.escape(sku) + r'","a":\{[^}]*\},"n":"(?:[^"\\]|\\.)*","p":)([0-9.]+)(,"o":)([0-9.]+)')
             def sub(m):
                 f = lambda x: str(int(x)) if float(x).is_integer() else repr(round(x, 2))
                 return m.group(1) + f(np_) + m.group(3) + f(no_)
@@ -135,13 +131,23 @@ def patch_dados(texto, precos):
                 raise RuntimeError(f'dados.js: não achei a variação {sku} (achei {n}).')
     return texto
 
-def patch_feed(texto, precos):
+def patch_feed(texto, precos, por_cod, avisar=True):
+    """Preço nos arquivos do Google (feed-google.xml e feed-local.xml)."""
     for cod, mud in precos.items():
+        p, alvos = por_cod[cod], {}
         for sku, (_, _, np_, _) in mud.items():
-            padrao = re.compile(r'(<g:id>' + re.escape(sku) + r'</g:id>.*?<g:price>)[0-9.]+( BRL</g:price>)', re.S)
-            texto, n = padrao.subn(lambda m: m.group(1) + dec(np_) + m.group(2), texto, count=1)
-            if n != 1:
-                yield_aviso(f'feed-google.xml: variação {sku} não está no feed (preço não atualizado lá).')
+            i = id_no_feed(texto, p, sku)
+            if i is None:
+                if avisar: yield_aviso(f'feed-google.xml: variação {sku} não está no feed (preço não atualizado lá).')
+            elif i == sku:
+                alvos[i] = np_
+            else:   # um item só para o produto inteiro: vale o menor preço
+                alvos[i] = min(mud[v['s']][2] if v['s'] in mud else v['p'] for v in p['v'])
+        for i, preco in alvos.items():
+            padrao = re.compile(r'(<g:id>' + re.escape(i) + r'</g:id>(?:(?!</item>).)*?<g:price>)[0-9.]+( BRL</g:price>)', re.S)
+            texto, n = padrao.subn(lambda m: m.group(1) + dec(preco) + m.group(2), texto, count=1)
+            if n != 1 and avisar:
+                yield_aviso(f'feed-google.xml: não achei o preço de {i}.')
     return texto
 
 AVISOS_EXTRA = []
@@ -186,12 +192,12 @@ def patch_pagina_produto(texto, p_antigo, novos_precos):
             texto = re.sub(r'(<th scope="row" class="py-2 pr-3">' + rot + r'</th><td class="py-2 font-bold">)R\$ [0-9.,]+(</td>)', lambda m: m.group(1) + brl(nov) + m.group(2), texto)
     return texto
 
-def ancoras(texto, slugs):
-    """Lista (inicio, fim, slug): do href até o </a> correspondente."""
+def ancoras(texto, pags):
+    """Lista (inicio, fim, código do produto): do href até o </a> correspondente."""
     res = []
     for m in re.finditer(r'<a [^>]*href="([^"]*)"[^>]*>', texto):
-        s = slug_do_href(m.group(1))
-        if s in slugs:
+        s = pags.codigo(m.group(1)) if 'produto' in m.group(1) or '/' not in m.group(1).strip('./') else None
+        if s:
             fim = texto.find('</a>', m.end())
             res.append((m.start(), (fim + 4) if fim >= 0 else m.end(), s))
     return res
@@ -204,10 +210,10 @@ def mais_proximo(ancs, pos, maximo=450):
             melhor = (d, s)
     return melhor
 
-def patch_cartoes(texto, trocas, slugs):
+def patch_cartoes(texto, trocas, pags):
     """Troca o preço mínimo antigo pelo novo onde o link mais próximo é do produto alterado.
-    trocas: {slug: (old_min, new_min)}"""
-    links = ancoras(texto, slugs)
+    trocas: {código: (old_min, new_min)}"""
+    links = ancoras(texto, pags)
     if not links:
         return texto, 0
     saida, ultimo, feitos = [], 0, 0
@@ -222,9 +228,9 @@ def patch_cartoes(texto, trocas, slugs):
     saida.append(texto[ultimo:])
     return ''.join(saida), feitos
 
-def patch_llms(texto, trocas):
-    for s, (om, nm) in trocas.items():
-        texto = re.sub(r'(/produtos/' + re.escape(s) + r'/\)[^\n]*?a partir de R\$ )[0-9.,]+( \()', lambda m: m.group(1) + apartir(nm) + m.group(2), texto)
+def patch_llms(texto, trocas, por_cod):
+    for cod, (om, nm) in trocas.items():
+        texto = re.sub(r'(/' + re.escape(endereco(por_cod[cod])) + r'\)[^\n]*?a partir de R\$ )[0-9.,]+( \()', lambda m: m.group(1) + apartir(nm) + m.group(2), texto)
     return texto
 
 def patch_stub(texto, nm):
@@ -241,20 +247,24 @@ def verificar(P_novo, precos, trocas):
             v = mapa.get(sku)
             if not v or abs(v['p'] - np_) > 0.001 or abs(float(v['o'] or 0) - no_) > 0.001:
                 erros.append(f'dados.js não ficou com o preço novo de {sku}.')
-    feed = ler('feed-google.xml')
-    for cod, mud in precos.items():
-        for sku, (_, _, np_, _) in mud.items():
-            m = re.search(r'<g:id>' + re.escape(sku) + r'</g:id>.*?<g:price>([0-9.]+) BRL', feed, re.S)
-            if m and abs(float(m.group(1)) - np_) > 0.001:
-                erros.append(f'feed-google.xml não ficou com o preço novo de {sku}.')
+    por_cod2 = {p['f']: p for p in P2}
+    for arq in ('feed-google.xml', 'feed-local.xml'):
+        feed = ler(arq)
+        for cod, mud in precos.items():
+            for sku, (_, _, np_, _) in mud.items():
+                i = id_no_feed(feed, por_cod2[cod], sku)
+                certo = np_ if i == sku else min(v['p'] for v in por_cod2[cod]['v'])
+                m = i and re.search(r'<g:id>' + re.escape(i) + r'</g:id>.*?<g:price>([0-9.]+) BRL', feed, re.S)
+                if m and abs(float(m.group(1)) - certo) > 0.001:
+                    erros.append(f'{arq} não ficou com o preço novo de {sku}.')
     # sobras: preço antigo ainda ao lado de link do produto
-    slugs = {p['h'] for p in P2}
+    pags = Paginas(P2)
     for arq in glob.glob(os.path.join(RAIZ, '**', '*.html'), recursive=True):
         rel = os.path.relpath(arq, RAIZ)
         if rel.startswith(('.git', 'us/', 'node_modules')):
             continue
         t = ler(rel)
-        links = ancoras(t, slugs)
+        links = ancoras(t, pags)
         if not any(x[2] in trocas for x in links):
             continue
         for m in re.finditer(r'R\$[ \u00a0]?([0-9]{1,3}(?:\.[0-9]{3})*,[0-9]{2})', t):
@@ -262,7 +272,7 @@ def verificar(P_novo, precos, trocas):
             if achado:
                 s = achado[1]
                 if s in trocas and abs(num(m.group(1)) - trocas[s][0]) < 0.001 and trocas[s][0] != trocas[s][1]:
-                    msg = f'{rel}: ainda mostra o preço antigo R$ {m.group(1)} perto do link de "{s}".'
+                    msg = f'{rel}: ainda mostra o preço antigo R$ {m.group(1)} perto do link de "{por_cod2[s]["t"]}".'
                     if msg not in avisos: avisos.append(msg)
     return erros, avisos
 
@@ -306,15 +316,16 @@ def main():
             novos_por_cod = {p['codigo']: p for p in snap['produtos']}
             # arquivos: dados.js e feed
             dados_novo = patch_dados(dados_txt, precos)
-            feed_novo = patch_feed(ler('feed-google.xml'), precos)
+            feed_novo = patch_feed(ler('feed-google.xml'), precos, por_cod)
+            local_novo = patch_feed(ler('feed-local.xml'), precos, por_cod, avisar=False)
             for cod, mud in precos.items():
                 p = por_cod[cod]
                 novos = {v['sku']: (float(v['preco']), float(v['preco_de'] or 0)) for v in novos_por_cod[cod]['variacoes']}
                 for v in p['v']:
                     novos.setdefault(v['s'], (v['p'], v['o']))
                 om = min(v['p'] for v in p['v']); nm = min(novos[v['s']][0] for v in p['v'])
-                trocas[p['h']] = (om, nm)
-            slugs = {p['h'] for p in P}
+                trocas[cod] = (om, nm)
+            pags = Paginas(P)
             tocados = {}
             for arq in sorted(glob.glob(os.path.join(RAIZ, '**', '*'), recursive=True)):
                 rel = os.path.relpath(arq, RAIZ)
@@ -322,26 +333,28 @@ def main():
                     continue
                 t = ler(rel); novo = t
                 if rel == 'llms.txt':
-                    novo = patch_llms(novo, {s: v for s, v in trocas.items() if v[0] != v[1]})
+                    novo = patch_llms(novo, {s: v for s, v in trocas.items() if v[0] != v[1]}, por_cod)
                 else:
                     for cod, mud in precos.items():
                         p = por_cod[cod]
-                        if rel in (f'produtos/{p["h"]}/index.html', f'produtos/{p["h"]}.html'):
+                        if rel == pagina(p):
                             novos = {v['sku']: (float(v['preco']), float(v['preco_de'] or 0)) for v in novos_por_cod[cod]['variacoes']}
                             for v in p['v']: novos.setdefault(v['s'], (v['p'], v['o']))
-                            if rel.endswith('/index.html'):
-                                novo = patch_pagina_produto(novo, p, novos)
-                            elif trocas[p['h']][0] != trocas[p['h']][1]:
-                                novo = patch_stub(novo, trocas[p['h']][1])
+                            novo = patch_pagina_produto(novo, p, novos)
+                    # páginas-atalho (redirecionam para a do produto): preço no título
+                    atalho = len(novo) < 6000 and re.search(r'http-equiv="refresh" content="0; url=[^"]*?/(produtos/[^"]+)"', novo)
+                    cod = atalho and pags.codigo(atalho.group(1))
+                    if cod in trocas and trocas[cod][0] != trocas[cod][1]:
+                        novo = patch_stub(novo, trocas[cod][1])
                     mudou = {s: v for s, v in trocas.items() if v[0] != v[1]}
                     if mudou:
-                        novo, _ = patch_cartoes(novo, mudou, slugs)
+                        novo, _ = patch_cartoes(novo, mudou, pags)
                 if novo != t:
                     tocados[rel] = novo
             if not a.dry_run:
-                gravar('assets/js/dados.js', dados_novo); gravar('feed-google.xml', feed_novo)
+                gravar('assets/js/dados.js', dados_novo); gravar('feed-google.xml', feed_novo); gravar('feed-local.xml', local_novo)
                 for rel, novo in tocados.items(): gravar(rel, novo)
-            alterados = ['assets/js/dados.js', 'feed-google.xml'] + sorted(tocados)
+            alterados = ['assets/js/dados.js', 'feed-google.xml', 'feed-local.xml'] + sorted(tocados)
             erros, sobras = verificar(None, precos, {s: v for s, v in trocas.items() if v[0] != v[1]}) if not a.dry_run else ([], [])
             if erros:
                 raise RuntimeError('Conferência falhou: ' + ' | '.join(erros))

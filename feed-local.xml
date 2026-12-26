@@ -271,13 +271,13 @@
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0008-94X214-DIR-V07</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>439.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0008-94X214-ESQ-V08</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>439.00 BRL</g:price>
   </item>
   <item>
@@ -379,31 +379,31 @@
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0011-V01</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>219.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0011-V02</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>299.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0011-V03</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>279.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0011-V04</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>319.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0011-V05</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>419.00 BRL</g:price>
   </item>
   <item>
@@ -421,13 +421,13 @@
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0011-V08</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>189.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PMD-0011-V09</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>259.00 BRL</g:price>
   </item>
   <item>
@@ -1129,13 +1129,13 @@
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-ACE-0041-13CM-V01</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>259.00 BRL</g:price>
   </item>
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-ACE-0041-12CM-V07</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>259.00 BRL</g:price>
   </item>
   <item>
@@ -1381,7 +1381,7 @@
   <item>
     <g:store_code>04203847500375120729</g:store_code>
     <g:id>MRL-PAL-0049-210X150-V03</g:id>
-    <g:availability>in_stock</g:availability>
+    <g:availability>out_of_stock</g:availability>
     <g:price>1340.00 BRL</g:price>
   </item>
   <item>
