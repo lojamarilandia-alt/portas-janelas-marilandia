@@ -4,7 +4,7 @@ Sem isso o navegador do cliente continua com a cópia antiga (preço, estoque, m
 import glob, hashlib, os, re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ARQUIVOS = ['dados', 'loja', 'filtros', 'beneficios']
+ARQUIVOS = ['dados', 'loja', 'filtros', 'beneficios', 'geo', 'convite-zap']
 
 
 def versionar(raiz=RAIZ):

@@ -294,30 +294,24 @@
       }, function (e) { erro(new Error(e.code === 1 ? 'negado' : 'gps')); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 });
     });
   }
-  // auto = convite na entrada: cartão no alto, sem escurecer nem travar a página
-  function abrirPainel(ev, auto) {
+  function abrirPainel(ev) {
     if (ev) ev.preventDefault();
-    var aberto = document.getElementById('geoPainel');
-    if (aberto) { if (auto || !aberto.hasAttribute('data-auto')) return; aberto.remove(); }
+    if (document.getElementById('geoPainel')) return;
     var antes = document.activeElement, d = document.createElement('div');
     d.id = 'geoPainel';
     d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px';
-    if (auto) {
-      d.setAttribute('data-auto', '');
-      d.style.cssText = 'position:fixed;top:12px;left:0;right:0;z-index:95;display:flex;justify-content:center;padding:0 12px;pointer-events:none';
-    }
-    d.innerHTML = '<div role="dialog"' + (auto ? '' : ' aria-modal="true"') + ' aria-labelledby="geoT" style="pointer-events:auto;box-shadow:0 12px 40px rgba(0,0,0,.35);background:#fff;color:#18181b;border-radius:16px;padding:20px;width:100%;max-width:340px;font-size:15px;line-height:1.4">' +
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="geoT" style="pointer-events:auto;box-shadow:0 12px 40px rgba(0,0,0,.35);background:#fff;color:#18181b;border-radius:16px;padding:20px;width:100%;max-width:340px;font-size:15px;line-height:1.4">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b id="geoT" style="font-size:17px">Veja a entrega na sua cidade</b><button type="button" data-x aria-label="Fechar" style="cursor:pointer;font-size:24px;line-height:1;padding:4px 8px">×</button></div>' +
       '<button type="button" data-gps style="cursor:pointer;width:100%;background:#15803d;color:#fff;font-weight:700;border-radius:12px;padding:13px">📍 Usar minha localização</button>' +
       '<form style="display:flex;gap:8px;margin-top:12px"><input list="geoLista" aria-label="Sua cidade" placeholder="Ou digite sua cidade" autocomplete="off" maxlength="40" style="flex:1;min-width:0;border:1px solid #d4d4d8;border-radius:12px;padding:11px 12px;font-size:16px"><datalist id="geoLista"></datalist><button style="cursor:pointer;background:#18181b;color:#fff;font-weight:700;border-radius:12px;padding:0 16px">OK</button></form>' +
       '<p data-m role="status" style="margin-top:10px;font-size:13px;color:#52525b"></p></div>';
     var q = function (x) { return d.querySelector(x); }, msg = q('[data-m]'), gps = q('[data-gps]'), campo = q('input');
     Object.keys(CIDADES_MG).forEach(function (k) { var o = document.createElement('option'); o.value = CIDADES_MG[k]; q('datalist').appendChild(o); });
-    function fechar() { d.remove(); document.removeEventListener('keydown', tecla); if (!auto && antes && antes.isConnected) antes.focus(); }
-    function tecla(e) { if (e.key === 'Escape') { if (auto) dispensar(); fechar(); } }
+    function fechar() { d.remove(); document.removeEventListener('keydown', tecla); if (antes && antes.isConnected) antes.focus(); }
+    function tecla(e) { if (e.key === 'Escape') { fechar(); } }
     document.addEventListener('keydown', tecla);
     d.addEventListener('click', function (e) { if (e.target === d) fechar(); });
-    q('[data-x]').addEventListener('click', function () { if (auto) dispensar(); fechar(); });
+    q('[data-x]').addEventListener('click', function () { fechar(); });
     gps.addEventListener('click', function () {
       gps.disabled = true; msg.textContent = 'Localizando...';
       usarGps().then(function (l) { confirmar(l); fechar(); }, function (e) {
@@ -334,29 +328,15 @@
       confirmar(l); fechar();
     });
     document.body.appendChild(d);
-    if (!auto) gps.focus();
+    gps.focus();
   }
-  // Convite na entrada: uma vez por visita; quem fecha no X só vê de novo depois de 7 dias
-  var CHAVE_CONVITE = 'geo_convite_v1';
-  function dispensar() { try { localStorage.setItem(CHAVE_CONVITE, String(Date.now())); } catch (e) {} }
-  function convidar() {
-    try {
-      if (sessionStorage.getItem(CHAVE_CONVITE)) return;
-      if (Date.now() - Number(localStorage.getItem(CHAVE_CONVITE) || 0) < 7 * 864e5) return;
-    } catch (e) { return; }
-    setTimeout(function () {
-      if (certo || document.getElementById('geoPainel')) return;
-      try { sessionStorage.setItem(CHAVE_CONVITE, '1'); } catch (e) {}
-      abrirPainel(null, true);
-    }, 1000);
-  }
-  // Quem já permitiu a localização antes: confere em silêncio; os demais recebem o convite
-  function localizarOuConvidar() {
-    if (!navigator.permissions || !navigator.permissions.query) { convidar(); return; }
+  // Sem convite automático na entrada: a cidade só é pedida quando a pessoa clica em "informar".
+  // Quem já permitiu a localização antes: confere em silêncio.
+  function localizarSePermitido() {
+    if (!navigator.permissions || !navigator.permissions.query) return;
     navigator.permissions.query({ name: 'geolocation' }).then(function (s) {
-      if (s.state === 'granted') usarGps().then(confirmar, convidar);
-      else convidar();
-    }, convidar);
+      if (s.state === 'granted') usarGps().then(confirmar, function () {});
+    }, function () {});
   }
 
   // Local desconhecido: os selos de entrega mostram "Envio para todo o Brasil"
@@ -379,7 +359,7 @@
     // 2) Confirmado pela pessoa ou já visto na sessão
     var saved = load();
     certo = !!(saved && saved.certo);
-    if (!certo) localizarOuConvidar();
+    if (!certo) localizarSePermitido();
     if (saved) { envio = saved.e || ''; if (saved.p) apply(saved.p); else applyDesconhecido(); return; }   // p vazio = já tentamos e não era cidade atendida
     // 3) IP
     lookupByIp().then(function (r) {
