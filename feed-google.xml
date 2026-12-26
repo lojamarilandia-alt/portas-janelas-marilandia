@@ -11290,5 +11290,81 @@
     <g:adult>no</g:adult>
     <g:item_group_id>p242</g:item_group_id>
   </item>
-  </channel>
+    <item>
+    <g:id>MRL-POR-P179-210X86-V01</g:id>
+    <g:title>Porta de Alumínio Branca com Postigo e Grade 86x210</g:title>
+    <g:description>Porta de alumínio branca com 86 cm de largura por 210 cm de altura, postigo de vidro liso, grade e lambril embaixo. Abertura para o lado direito. Para entrada, cozinha e área de serviço.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-branca-210x86-com-postigo-vidro-e-grade/?v=MRL-POR-P179-210X86-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/porta-aluminio-branca-grade-lambril-ref.webp</g:image_link>
+    <g:price>990.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:brand>SMG</g:brand>
+    <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
+    <g:product_type>Portas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:material>Alumínio</g:material>
+    <g:color>Branco</g:color>
+    <g:item_group_id>p179</g:item_group_id>
+    <g:size>210x86</g:size>
+  </item>
+  <item>
+    <g:id>MRL-POR-P182-120X100-V01</g:id>
+    <g:title>Janela Veneziana Preta com Grade 120x100 Slim Black</g:title>
+    <g:description>Janela veneziana preta com grade elo, 1,20 m de largura por 1,00 m de altura e 12 cm de profundidade, linha Slim Black da Metalúrgica Zarpa. Para quarto e sala.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/janela-veneziana-preta-120x100-com-grade/?v=MRL-POR-P182-120X100-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/veneziana-preta-grade-elo-ref.webp</g:image_link>
+    <g:price>599.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>25 kg</g:shipping_weight>
+    <g:brand>Metalúrgica Zarpa</g:brand>
+    <g:google_product_category>Hardware > Building Materials > Windows</g:google_product_category>
+    <g:product_type>Janelas e basculantes</g:product_type>
+    <g:adult>no</g:adult>
+    <g:color>Preto</g:color>
+    <g:item_group_id>p182</g:item_group_id>
+    <g:size>120x100</g:size>
+  </item>
+  <item>
+    <g:id>MRL-POR-P183-210X80-V01</g:id>
+    <g:title>Porta de Alumínio Preta com Vidro 80x210</g:title>
+    <g:description>Porta de alumínio preta com vidro incolor em 2 partes, 80 cm de largura por 2,10 m de altura, abertura para a direita, da Máxima Esquadrias. Para entrada, varanda e cozinha.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-preta-210x80-com-2-vidros/?v=MRL-POR-P183-210X80-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/porta-aluminio-preta-2-vidros-ref.webp</g:image_link>
+    <g:price>949.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:shipping_weight>25 kg</g:shipping_weight>
+    <g:brand>Máxima Esquadrias</g:brand>
+    <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
+    <g:product_type>Portas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:material>Alumínio</g:material>
+    <g:color>Preto</g:color>
+    <g:item_group_id>p183</g:item_group_id>
+    <g:size>210x80</g:size>
+  </item>
+  <item>
+    <g:id>MRL-POR-P184-210-V01</g:id>
+    <g:title>Porta de Alumínio com Vidro, Grade e Veneziana Natural</g:title>
+    <g:description>Porta de alumínio natural com vidro e grade em cima e veneziana embaixo, 2,10 m de altura, da Esquadrolar. Confirme a largura disponível com a loja.</g:description>
+    <g:link>https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-natural-com-grade-e-veneziana-210/?v=MRL-POR-P184-210-V01</g:link>
+    <g:image_link>https://portasejanelasmarilandia.com.br/assets/img/porta-aluminio-natural-grade-veneziana-ref.webp</g:image_link>
+    <g:price>699.00 BRL</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:condition>new</g:condition>
+    <g:brand>Esquadrolar</g:brand>
+    <g:google_product_category>Hardware > Building Materials > Doors</g:google_product_category>
+    <g:product_type>Portas</g:product_type>
+    <g:adult>no</g:adult>
+    <g:material>Alumínio</g:material>
+    <g:color>Natural</g:color>
+    <g:item_group_id>p184</g:item_group_id>
+  </item>
+</channel>
 </rss>

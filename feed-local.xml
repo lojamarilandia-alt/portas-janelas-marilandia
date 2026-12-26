@@ -2716,5 +2716,29 @@
     <g:availability>in_stock</g:availability>
     <g:price>179.00 BRL</g:price>
   </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-POR-P179-210X86-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>990.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-POR-P182-120X100-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>599.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-POR-P183-210X80-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>949.00 BRL</g:price>
+  </item>
+  <item>
+    <g:store_code>04203847500375120729</g:store_code>
+    <g:id>MRL-POR-P184-210-V01</g:id>
+    <g:availability>in_stock</g:availability>
+    <g:price>699.00 BRL</g:price>
+  </item>
 </channel>
 </rss>
