@@ -28,6 +28,19 @@ Versão completa, com preço de cada medida de todos os produtos, fretes, cidade
 - [Kits porta pronta com marco de PVC e kit com batente de alumínio](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-pvc-branca/)
 - [Janelas e portas de alumínio](https://portasejanelasmarilandia.com.br/categorias/janelas-de-aluminio.html)
 - [Portas de aço e basculantes](https://portasejanelasmarilandia.com.br/categorias/portas-de-aco-e-basculantes.html)
+- [Porta de alumínio branca, preta e com vidro](https://portasejanelasmarilandia.com.br/porta-de-aluminio/)
+- [Vitrô basculante para banheiro e cozinha](https://portasejanelasmarilandia.com.br/basculantes/)
+- [Vitrô maxim-ar para banheiro e cozinha](https://portasejanelasmarilandia.com.br/categorias/vitro-maxim-ar.html)
+- [Porta de correr de alumínio, aço e madeira](https://portasejanelasmarilandia.com.br/categorias/portas-de-correr.html)
+- [Porta de entrada para casa em alumínio e madeira](https://portasejanelasmarilandia.com.br/categorias/portas-de-entrada.html)
+- [Porta para banheiro de alumínio, PVC e de correr](https://portasejanelasmarilandia.com.br/categorias/portas-para-banheiro.html)
+- [Kit porta pronta com batente](https://portasejanelasmarilandia.com.br/categorias/kit-porta-pronta.html)
+- [Janela com grade de alumínio e aço](https://portasejanelasmarilandia.com.br/categorias/janelas-com-grade.html)
+- [Janela de aço veneziana, com grade e com vidro](https://portasejanelasmarilandia.com.br/categorias/janelas-de-aco.html)
+- [Fechadura para porta e portão](https://portasejanelasmarilandia.com.br/categorias/fechaduras.html)
+- [Batente de porta e alisar de madeira](https://portasejanelasmarilandia.com.br/categorias/batentes-e-alisares.html)
+- [Puxador para porta, dobradiça e pivô](https://portasejanelasmarilandia.com.br/categorias/puxadores-e-dobradicas.html)
+- [Verniz para madeira, seladora e acabamento](https://portasejanelasmarilandia.com.br/categorias/verniz-para-madeira.html)
 - [Orçamento para obras e construtoras](https://portasejanelasmarilandia.com.br/orcamento-obra-construtoras/)
 - [Envio de portas e janelas para todo o Brasil](https://portasejanelasmarilandia.com.br/envio-para-todo-brasil.html)
 - [Instalação de portas e janelas com montador da loja em MG](https://portasejanelasmarilandia.com.br/instalacao/)
@@ -1737,13 +1750,17 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 
 ### Perguntas e respostas sobre instalação
 
+- **Como medir o vão do basculante?** Meça a largura e a altura do vão em três pontos e considere sempre a menor medida. Mande as medidas e uma foto pelo WhatsApp que a loja confere antes da compra.
+- **Vocês entregam e instalam?** Sim. Em Minas Gerais a entrega é feita com veículos da própria loja; para outros estados, por transportadora. O frete é informado pelo WhatsApp. A loja também tem montador próprio, que atende todo o estado de Minas Gerais.
 - **Janela de correr abre o vão inteiro?** Não. Nesse sistema as folhas deslizam no trilho e só parte do vão fica aberta por vez.
 - **Posso fazer o vão antes de escolher o produto?** O mais seguro é escolher o modelo antes e preparar o vão conforme a ficha dele.
 - **E se o vão não for de medida padrão?** Envie as medidas pelo WhatsApp. A loja informa se há modelo compatível ou se será necessário ajustar a obra.
 - **Preciso medir o vão mesmo comprando o conjunto?** Sim. Meça largura e altura em três pontos, use a menor medida e confira a espessura da parede para escolher o modelo certo.
+- **Como medir o vão?** Meça a largura e a altura em três pontos e use sempre a menor medida. Confira também o prumo da parede e a espessura dela. Mande as medidas e uma foto pelo WhatsApp, que a equipe confere antes de você comprar.
 - **Batente e marco são a mesma coisa?** No uso comum, sim: é a estrutura fixada na parede que recebe a folha. Aduela também é usada como sinônimo.
 - **Quanto custa uma porta com batente de alumínio?** No nosso catálogo, a Porta Batente em Alumínio custa R$ 285 (64x214, 74x214 e 84x214 cm) e a Porta e Marco de Alumínio custa R$ 399 (60, 70 ou 80 cm).
 - **Porta com batente de alumínio serve para banheiro?** O alumínio não apodrece com a umidade, por isso é uma escolha comum em banheiro e lavanderia. Confirme o modelo e a medida do vão.
+- **Precisa quebrar a parede para instalar trilho invisível?** Em geral, não. O trilho é fixado por fora e fica escondido atrás da folha. Quem exige obra na parede é a porta embutida.
 - **Como saber se a janela cabe no meu vão?** Meça a largura e a altura do vão pronto em três pontos, use a menor medida e confirme com a loja.
 - **Qual medida do vão devo informar?** A menor de três medidas: largura embaixo, no meio e em cima; altura à esquerda, no centro e à direita. Veja o passo a passo em como medir o vão.
 - **A loja instala a porta?** Sim, em toda Minas Gerais, com montador próprio, segurança e garantia. Peça o orçamento da instalação pelo WhatsApp. Veja como funciona em /instalacao/.
@@ -1751,13 +1768,14 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - **Qual é o prazo de entrega e de instalação?** O prazo de entrega é de 2 a 3 dias. O prazo de instalação varia e pode chegar a 7 dias. A equipe confirma os dias pelo WhatsApp antes de agendar.
 - **O vão deve ter o mesmo tamanho da porta?** Depende de o conjunto incluir marco e da folga pedida pelo fabricante. Confirme antes de fazer o vão.
 - **Batente e fechadura acompanham a porta?** Depende do modelo. Folha de porta é só a folha. Em kits e portas prontas, confirme quais ferragens, batente e alisar fazem parte antes de pagar.
-- **Como medir o vão?** Meça largura e altura em três pontos e use a menor medida. Informe também a espessura da parede e confirme com a loja a folga de instalação.
 - **A porta vem com marco (batente) e fechadura ou é vendida separado?** Depende do modelo. Kits e portas prontas incluem o conjunto: o Kit Porta Ecomadeira Lisa Semioca Mogno traz folha, batente de alumínio, fechadura com trinco, kit maçaneta e 3 dobradiças, e a Porta Pronta com Marco de PVC vem com folha e marco. A Porta Prancheta é só a folha; marco, alisar, dobradiças e fechadura são vendidos à parte. Confira a lista de itens inclusos na página de cada produto.
 - **A loja instala portas e janelas?** Sim. A Marilândia tem montador próprio, que faz a instalação com mais segurança e com garantia do serviço. Você também pode contratar outro profissional de sua confiança, se preferir.
 - **Qual o prazo para instalar?** O prazo de instalação varia conforme o produto, a obra e a cidade, e pode chegar a 7 dias. A equipe confirma os dias pelo WhatsApp antes de agendar.
 - **Preciso medir o vão antes?** Sim. Meça largura e altura do vão e envie as medidas e uma foto pelo WhatsApp. A equipe confere a medida antes de fechar o pedido, para evitar erro na obra. Veja o guia Como medir o vão antes de comprar.
 - **Quanto custa a instalação?** O valor depende do produto, da quantidade e do local da obra. Envie as medidas e a cidade pelo WhatsApp (31) 97259-2933 para receber o orçamento da instalação.
 - **Posso comprar só o produto e instalar por conta própria?** Pode. A instalação pelo montador da loja é opcional: você escolhe se quer montar com a loja ou com outro profissional.
+- **A porta de alumínio já vem com batente e fechadura?** Os itens inclusos mudam de um modelo para outro. Confira a lista na página do produto ou pergunte pelo WhatsApp antes de fechar o pedido.
+- **Como medir o vão da porta?** Meça a largura e a altura do vão em três pontos e considere sempre a menor medida. Mande as medidas e uma foto pelo WhatsApp que a loja confere antes da compra.
 - **Vocês instalam a porta ou a janela?** Sim, em toda Minas Gerais. A loja tem montador próprio, com mais segurança e garantia na instalação. Peça o orçamento da instalação pelo WhatsApp junto com o da porta ou janela. Saiba mais em portasejanelasmarilandia.com.br/instalacao/.
 - **Como medir o vão de porta e janela para uma obra inteira?** Meça largura e altura de cada vão em três pontos e use sempre a menor medida. Anote por cômodo, com a espessura da parede, e mande a lista com fotos pelo WhatsApp; a equipe confere modelo por modelo antes do pagamento.
 - **A loja entrega e instala em condomínio fechado e zona rural de Brumadinho?** Sim. A entrega é feita com veículo próprio, e o frete e o prazo são confirmados pelo WhatsApp conforme a localização. Para condomínio, informe o nome e as regras de acesso; para a zona rural, mande a localização e uma referência do caminho.
@@ -1810,7 +1828,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
   - Confira a mercadoria na entrega ou na retirada. Compare as medidas com o que foi pedido, verifique se há amassados, riscos ou peças faltando e avise a loja logo em seguida. Antes de comprar, confirme com a equipe as medidas do vão e os itens que acompanham o modelo.
 - **Perguntas frequentes**
   - Posso retirar o pedido na loja? Sim. A retirada é gratuita na loja da R. Júlio Mesquita, 193, no Tirol, em Belo Horizonte. Combine a data e o horário pelo WhatsApp antes de buscar.
-  - A loja entrega? Sim. Na Grande BH, o frete é combinado pelo WhatsApp. Na Grande BH, o prazo de entrega é de 2 a 3 dias. Para o resto de Minas Gerais a entrega é da própria loja; para outros estados, o envio é por transportadora, com frete pela tabela de peso desta página e prazo…
+  - A loja entrega? Sim. Na Grande BH, o frete é combinado pelo WhatsApp. Na Grande BH, o prazo de entrega é de 2 a 3 dias. Para o resto de Minas Gerais a entrega é da própria loja; para outros estados, o envio é por transportadora, com frete pela tabela de peso desta página e prazo de 3 a 7 dias úteis.
   - Qual é o horário de atendimento e de retirada? De segunda a sexta, das 08h às 18h, e aos sábados, das 08h às 13h. A retirada vale em todo esse horário.
   - Posso trocar ou devolver? Sim. O prazo é de 7 dias corridos após o recebimento, conforme o art. 49 do Código de Defesa do Consumidor. O frete da devolução é gratuito, e o reembolso sai em até 7 dias úteis após a conferência do produto na loja.
   - E se o produto chegar com defeito ou avaria? Avise a loja pelo WhatsApp o quanto antes, com fotos. Para defeito de fabricação, a troca pode ser pedida em até 30 dias corridos após o recebimento. A loja avalia o caso e combina a solução conforme o Código de Defesa do Consumidor.
@@ -2128,6 +2146,42 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Posso fazer o vão antes de escolher o produto? O mais seguro é escolher o modelo antes e preparar o vão conforme a ficha dele.
   - E se o vão não for de medida padrão? Envie as medidas pelo WhatsApp. A loja informa se há modelo compatível ou se será necessário ajustar a obra.
 
+### Dobradiça pivotante (pivô) para porta de madeira: como escolher pelo peso
+- Página: https://portasejanelasmarilandia.com.br/blog/dobradica-pivotante-pivo-porta-de-madeira/
+- Resumo: Dobradiça pivotante ou pino pivotante para porta de madeira: como calcular o peso da folha, onde fica o eixo e o que conferir antes de instalar.
+- **O que é o pivô da porta?**
+  - Na porta comum, as dobradiças ficam na lateral e o batente carrega o peso. Na pivotante, o conjunto tem um pino em cima e outro embaixo, e a folha gira em torno desse eixo vertical . Quem segura o peso é o ponto de baixo, apoiado no piso. Por isso ela permite folhas mais largas…
+- **Como calcular o peso da porta**
+  - Multiplique as medidas em metros e depois pela densidade da madeira:
+  - Folha maciça de 3,5 cm | Conta | Peso aproximado
+  - 0,90 × 2,10 m | 0,90 × 2,10 × 0,035 × 800 | 53 kg
+  - 1,00 × 2,10 m | 1,00 × 2,10 × 0,035 × 800 | 59 kg
+  - 1,20 × 2,10 m | 1,20 × 2,10 × 0,035 × 800 | 71 kg
+- **Qual capacidade escolher?**
+  - A diferença entre modelos é enorme. Há dobradiça pivotante para portas de até 100 kg e conjunto para até 350 kg, em madeira de 35 a 80 mm de espessura . Escolha com sobra: porta de entrada bate com o vento e é usada o dia todo.
+- **Onde fica o eixo?**
+  - O pivô não vai na ponta da folha, e sim um pouco para dentro. Isso muda a passagem: a parte que fica atrás do eixo não abre. Quanto mais para dentro ele estiver, mais equilibrada fica a porta e menor fica a passagem. Siga a distância indicada pelo fabricante e calcule a passagem…
+- **Perguntas frequentes**
+  - Dobradiça pivotante e pivô são a mesma coisa? Na prática, sim. Dobradiça pivotante, pivô e pino pivotante são nomes usados para a ferragem que faz a porta girar em um eixo, em cima e embaixo.
+  - Quantos pivôs uma porta usa? Um conjunto por folha: um ponto em cima e outro embaixo. Confira na embalagem se vêm as duas partes.
+  - A porta pivotante está raspando no piso. O que fazer? Veja se o pivô tem regulagem de altura e ajuste. Se não tiver ou se a peça gastou, troque por uma de capacidade maior que o peso da folha.
+
+### Fechadura bico de papagaio para porta de correr: como funciona e como escolher
+- Página: https://portasejanelasmarilandia.com.br/blog/fechadura-bico-de-papagaio-porta-de-correr/
+- Resumo: Fechadura bico de papagaio para porta de correr: como trava, o que é distância de broca, como medir para trocar e quando reforçar com a tetra.
+- **Por que tem esse nome?**
+  - Por causa da lingueta curva, que lembra um bico. Ao girar a chave, ela sai e engata na contratesta, a chapa fixada no batente. É esse gancho que segura a folha no lugar.
+- **Por que não usar uma fechadura comum?**
+  - A lingueta da fechadura comum é reta e foi feita para porta que gira. Na porta de correr, a folha se move na mesma direção da lingueta. Se você puxar, ela simplesmente sai do furo. Só o gancho resolve.
+- **As 3 medidas para comprar a certa**
+  - Distância de broca: da borda da porta até o centro do cilindro, onde entra a chave. Varia bastante: há modelos de 13 mm , 24 mm e 29 mm .
+- **Como trocar: passo a passo**
+  - Tire os parafusos do espelho e o parafuso do cilindro, na lateral da porta.
+- **Perguntas frequentes**
+  - Fechadura bico de papagaio serve em porta de abrir? Não. O gancho foi feito para porta que desliza. Para porta de abrir, use fechadura externa, interna ou de banheiro.
+  - Qual fechadura usar em porta de correr de alumínio? Uma bico de papagaio com distância de broca pequena, que caiba no perfil lateral. Meça a largura do perfil antes de comprar.
+  - Posso trocar só o cilindro? Se a máquina está boa e o problema é a chave, sim, desde que o cilindro novo tenha o mesmo formato e o mesmo comprimento.
+
 ### Janela de Alumínio 4 Folhas 120x150: Preço, Modelos e Onde Comprar em BH
 - Página: https://portasejanelasmarilandia.com.br/blog/janela-de-aluminio-4-folhas-120x150-preco-e-onde-comprar/
 - Resumo: Janela de alumínio 120x150: preços por modelo (2 folhas, 4 folhas, com grade), como escolher e onde comprar em Belo Horizonte e Minas Gerais. Retirada grátis em BH.
@@ -2292,6 +2346,25 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Como escolher a largura do marco? Pela espessura da parede já com o reboco. Há marcos de 13 a 20 cm, conforme o material.
   - Preciso de alisar nos dois lados? Normalmente sim, para cobrir a junção entre marco e parede. Confirme se o preço do alisar é por peça ou por jogo.
 
+### Qual a melhor porta para banheiro: alumínio, PVC ou madeira?
+- Página: https://portasejanelasmarilandia.com.br/blog/melhor-porta-para-banheiro-aluminio-pvc-madeira/
+- Resumo: Qual a melhor porta para banheiro? Compare alumínio, PVC e madeira, veja a largura certa, o que fazer em banheiro pequeno e o que evita porta inchada.
+- **Alumínio, PVC ou madeira: comparação rápida**
+  - Material | Umidade | Firmeza | Melhor uso
+  - Alumínio | Não enferruja, não incha | Alta | Banheiro com chuveiro, uso diário
+  - PVC sanfonado | Não apodrece | Baixa | Orçamento curto e pouco espaço
+  - Madeira com marco de PVC | O marco resiste; a folha precisa de cuidado | Média a alta | Lavabo e banheiro ventilado
+- **Qual a largura da porta de banheiro?**
+  - As mais usadas são 60 e 70 cm. Se puder escolher, vá de 70 ou 80 cm: facilita entrar com máquina, móvel ou andador. Em banheiro usado por pessoa em cadeira de rodas, a norma de acessibilidade NBR 9050 pede 80 cm de passagem livre , e isso é medido com a porta aberta. Ou seja, a…
+- **Banheiro pequeno: resolva a abertura primeiro**
+  - A porta pode abrir para fora? É a solução mais simples. E ajuda em uma emergência: se alguém cair lá dentro, não trava a porta.
+- **Fechada, com vidro ou veneziana?**
+  - Lambril fechado: mais privacidade.
+- **Perguntas frequentes**
+  - Qual porta não incha no banheiro? As de alumínio e de PVC. A madeira pode inchar se a água chegar na base sem proteção.
+  - Qual a porta mais barata para banheiro? Compare os preços atuais na página de portas para banheiro. As de PVC sanfonadas e os modelos simples de alumínio costumam ser os mais em conta.
+  - A porta do banheiro deve abrir para dentro ou para fora? As duas formas são usadas. Para fora economiza espaço e facilita o socorro. Só confira se não atrapalha o corredor.
+
 ### O Que Vem na Compra de uma Porta? Guia de Folha, Batente, Guarnição e Dobradiças
 - Página: https://portasejanelasmarilandia.com.br/blog/o-que-vem-na-compra-de-uma-porta/
 - Resumo: Entenda folha, batente ou marco, guarnição, dobradiças e fechadura e confira o que cada porta inclui antes de comprar em Ibirité e Grande BH. Retirada grátis em BH.
@@ -2331,6 +2404,22 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Vocês entregam em Ibirité e Sarzedo? Sim. O frete e o prazo são combinados pelo WhatsApp conforme o endereço.
   - Vocês atendem o interior de Minas Gerais? Sim, com entrega da própria loja e frete combinado pelo WhatsApp.
 
+### Porta camarão completa com batente: o que vem, medidas e onde usar
+- Página: https://portasejanelasmarilandia.com.br/blog/porta-camarao-completa-com-batente/
+- Resumo: Porta camarão completa com batente: o que vem no conjunto, espaço para dobrar, lado de abertura, medidas de 60 a 80 cm e diferença para a sanfonada.
+- **O que é uma porta camarão?**
+  - É uma porta dividida em folhas ligadas por dobradiças. Ao abrir, uma folha dobra sobre a outra e o conjunto fica encostado na lateral do vão. Por isso ela é tão usada em banheiro pequeno, lavanderia e varanda.
+- **O que vem na porta camarão completa?**
+  - “Completa” deve significar folhas articuladas, batente e fecho. Mas não existe um padrão obrigatório, e cada loja usa a palavra de um jeito. Antes de pagar, pergunte:
+- **Quanto espaço ela ocupa ao abrir?**
+  - Cada folha tem metade da largura da porta. Em uma camarão de 70 cm com duas folhas, a dobra avança cerca de 35 cm para dentro do cômodo, contra 70 cm de uma porta comum. É aí que está o ganho.
+- **Camarão ou sanfonada: não é a mesma coisa**
+  - A sanfonada tem várias lâminas finas de PVC, é mais leve e mais barata. A camarão tem folhas largas, batente e aparência de porta de verdade. Se o preço manda, veja o guia da porta sanfonada de PVC . Se você quer firmeza e durabilidade em lugar úmido, a camarão de alumínio leva…
+- **Perguntas frequentes**
+  - Porta camarão serve para banheiro pequeno? Sim. Ela avança cerca de metade do que uma porta comum avança ao abrir. Só confira se a dobra não bate no vaso ou na pia.
+  - Porta camarão pode ser usada na entrada da casa? Não é a melhor escolha. Para entrada, prefira uma porta de folha inteira, com fechadura externa. A camarão funciona melhor em ambientes internos, varandas e áreas de serviço.
+  - Qual a diferença entre porta camarão e sanfonada? A camarão tem poucas folhas largas e batente. A sanfonada tem várias lâminas finas de PVC, é mais leve e mais barata.
+
 ### Porta com Batente de Alumínio (Caixonete): Medidas, Preços e Onde Comprar em BH
 - Página: https://portasejanelasmarilandia.com.br/blog/porta-com-batente-de-aluminio-caixonete-medidas-e-precos/
 - Resumo: Porta com batente de alumínio (caixonete): medidas 64x214, 74x214 e 84x214, preços do catálogo, como medir e onde comprar em Belo Horizonte e MG. Retirada grátis em BH.
@@ -2350,6 +2439,26 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - O que é caixonete de alumínio? É um nome usado em algumas obras e lojas para o batente (marco) de alumínio, a moldura fixa em que a porta é instalada.
   - Quanto custa uma porta com batente de alumínio? No nosso catálogo, a Porta Batente em Alumínio custa R$ 285 (64x214, 74x214 e 84x214 cm) e a Porta e Marco de Alumínio custa R$ 399 (60, 70 ou 80 cm).
   - Porta com batente de alumínio serve para banheiro? O alumínio não apodrece com a umidade, por isso é uma escolha comum em banheiro e lavanderia. Confirme o modelo e a medida do vão.
+
+### Trilho invisível para porta de correr: como funciona e quando vale a pena
+- Página: https://portasejanelasmarilandia.com.br/blog/porta-de-correr-trilho-invisivel-como-funciona/
+- Resumo: Trilho invisível para porta de correr: diferença para o embutido e o aparente, espaço que precisa na parede, erros comuns e como escolher o kit.
+- **O que é o trilho invisível?**
+  - É um sistema de porta de correr em que o trilho e as roldanas ficam presos entre a parede e a folha. De frente, você só vê a porta. É por isso que muita gente procura por “porta de correr invisível”: o que some é a ferragem, não a porta.
+- **Invisível, embutido ou aparente: qual a diferença?**
+  - Sistema | O que aparece | Precisa de obra? | Bom para
+  - Trilho invisível | Só a folha, correndo rente à parede | Pouca: fixação na parede | Quarto, closet e sala com visual limpo
+  - Trilho aparente | A folha e o trilho, que vira parte da decoração | Pouca: fixação na parede | Reforma rápida e estilo rústico ou industrial
+  - Porta embutida | Nada: a folha entra na parede | Sim: a parede precisa ter um espaço interno próprio | Obra nova ou parede que será refeita
+  - Na porta embutida, a parede não é só um buraco. Ela recebe uma estrutura que mantém a cavidade firme e o trilho alinhado . Por isso, decida por ela antes de levantar ou fechar a parede.
+- **Quanto espaço precisa ao lado do vão?**
+  - A regra é simples: a parede ao lado precisa ter, livre, pelo menos a largura da folha. E a folha deve ser um pouco maior que o vão, para cobrir as laterais e não deixar fresta.
+- **Confira isto antes de comprar o kit**
+  - Peso da porta: todo kit tem limite. Informe a largura, a altura, a espessura e o material da folha.
+- **Perguntas frequentes**
+  - Trilho invisível serve para qualquer porta? Não. A folha precisa ter espessura para receber a ferragem e peso dentro do limite do kit. Informe largura, altura, espessura e material antes de comprar.
+  - Precisa quebrar a parede para instalar trilho invisível? Em geral, não. O trilho é fixado por fora e fica escondido atrás da folha. Quem exige obra na parede é a porta embutida.
+  - Posso usar em parede de drywall? Só com reforço interno na linha de fixação. Sem reforço, o peso da porta pode soltar o trilho.
 
 ### Porta de Madeira Empena na Chuva? Como Escolher a Madeira Certa e Evitar que Trave
 - Página: https://portasejanelasmarilandia.com.br/blog/porta-de-madeira-empena-na-chuva/
@@ -2431,6 +2540,41 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Tauari pode ser usado em porta pivotante de entrada? Em entrada coberta, sim, com acabamento mantido. Em exposição direta ao sol e à chuva, o tauari não é a melhor escolha, pela baixa durabilidade natural segundo o IPT.
   - A porta pivotante precisa de muito espaço? Ela precisa de espaço livre para o giro da folha e funciona melhor em vãos amplos. Meça o vão e confirme o espaço antes de pedir.
 
+### Porta sanfonada de PVC: medidas, passagem livre e quando vale a pena
+- Página: https://portasejanelasmarilandia.com.br/blog/porta-sanfonada-pvc-medidas-e-quando-usar/
+- Resumo: Porta sanfonada de PVC 60, 70, 80 e 90 cm: quanto sobra de passagem, se pode cortar, onde usar e a diferença para a porta camarão e a de correr.
+- **Quais as medidas da porta sanfonada?**
+  - No Brasil, a altura mais comum é de 2,10 m, e as larguras vão de 60 a 90 cm . Quem busca “porta sanfonada 70 x 210” ou “210x70” está falando da mesma porta: 70 cm de largura por 2,10 m de altura.
+- **Quanto sobra de passagem com ela aberta?**
+  - Esta é a conta que quase ninguém faz. As lâminas dobradas continuam dentro do vão. Um fabricante informa, por exemplo, que a porta de 70 cm deixa cerca de 54 cm livres . O número muda de marca para marca, mas o recado é o mesmo: a passagem real é menor que a medida da porta.
+- **Pode cortar a porta sanfonada?**
+  - Na altura, geralmente sim. As lâminas de PVC podem ser serradas para ajustar ao vão , com corte reto para não travar. Siga a instrução do fabricante e corte sempre do lado indicado. Se o vão for mais alto que a porta, o caminho é baixar o vão, porque a porta não estica.
+- **Sanfonada, camarão ou de correr?**
+  - Porta | Ponto forte | Ponto fraco
+  - Sanfonada de PVC | Preço baixo, leve e não enferruja nem apodrece | Menos firme e veda pouco som
+  - Camarão de alumínio | Mais firme, com batente e aparência de porta | Custa mais e precisa de um pouco de espaço para dobrar
+  - De correr | Não ocupa a passagem | Precisa de parede livre ao lado
+- **Perguntas frequentes**
+  - Qual o tamanho da porta sanfonada para banheiro? Depende do vão. As larguras mais usadas são 60, 70 e 80 cm, com 2,10 m de altura. Lembre que a passagem livre fica menor que a largura da porta.
+  - Porta sanfonada de PVC estraga com água? O PVC não enferruja nem apodrece, por isso vai bem em banheiro e lavanderia. Evite só solvente e produto abrasivo na limpeza.
+  - A porta sanfonada tem chave? Alguns modelos têm trinco ou fecho simples. Confirme o fecho do modelo antes de comprar. Ela não é indicada para segurança de entrada.
+
+### Salva-porta: o que é e como proteger a porta de madeira da água
+- Página: https://portasejanelasmarilandia.com.br/blog/salva-porta-como-proteger-porta-de-madeira-da-agua/
+- Resumo: Salva-porta é o protetor da parte de baixo da porta de madeira. Veja se funciona, como instalar sem prender umidade e quando é hora de trocar a porta.
+- **O que é o salva-porta?**
+  - É um protetor que se encaixa ou se fixa na base da folha. Também aparece à venda como protetor de porta, saia de porta ou proteção contra umidade. Existem modelos em PVC e em chapa galvanizada pintada , em larguras de 60 a 100 cm.
+- **Por que a porta estraga sempre embaixo?**
+  - A base da porta é a parte onde a madeira foi cortada e quase nunca recebe verniz ou tinta, porque ninguém vê. Quando você lava o piso, a água encosta ali e sobe pela madeira. Aí a folha incha, a pintura estufa e a porta começa a arrastar.
+- **O salva-porta funciona?**
+  - Funciona para evitar o respingo e a água do rodo. Mas tem um detalhe: se a água entrar por trás da capa, ela fica presa e piora o problema. O que decide o resultado é a instalação.
+- **Como instalar sem prender umidade**
+  - Seque bem a porta. Se ela tomou água há pouco, espere alguns dias.
+- **Perguntas frequentes**
+  - Salva-porta serve para porta de banheiro? Sim, é o uso mais comum. Só não esqueça de selar a base da madeira antes de fixar e de vedar a borda de cima da capa.
+  - Porta inchada volta ao normal? Às vezes ela reduz depois de secar bem, longe do sol forte. Se a madeira ficou mole ou as camadas abriram, não volta, e o melhor é trocar.
+  - Posso só passar verniz na parte de baixo? Pode, e já ajuda muito. Selar e envernizar o corte de baixo é a proteção principal. A capa é um reforço contra batida e água.
+
 ### Tabela de Medidas de Janela Padrão: 100x100, 100x120, 100x150 e 120x150 por Cômodo
 - Página: https://portasejanelasmarilandia.com.br/blog/tabela-medidas-de-janela-padrao-100x100-100x120-100x150-120x150/
 - Resumo: Tabela de medidas de janela padrão: 100x100, 100x120, 100x150, 120x150 e 120x200, com preços do catálogo e a janela certa para quarto, sala, cozinha e banheiro.
@@ -2450,6 +2594,26 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Qual a medida padrão de janela? Não há medida única. No nosso catálogo, as mais comuns são 100x100, 100x120, 100x150 e 120x150 cm.
   - Qual o tamanho padrão de janela de quarto? 100x120 e 100x150 cm são as medidas que mais aparecem nos modelos para quarto do catálogo.
   - Qual o tamanho de janela de banheiro? Para banheiro, o vitrô maxi-ar nas medidas 40x40, 50x50 e 60x60 cm costuma atender.
+
+### Verga e contraverga de janela: para que servem e qual medida usar
+- Página: https://portasejanelasmarilandia.com.br/blog/verga-e-contraverga-janela-medidas/
+- Resumo: Verga e contraverga de janela: para que servem, quanto passar de cada lado do vão, exemplos por tamanho de janela e o que conferir antes de instalar.
+- **Qual a diferença entre verga e contraverga?**
+  - Verga: fica em cima da porta ou da janela. Recebe o peso da parede e joga para os lados.
+- **Quanto a verga deve passar de cada lado?**
+  - A norma brasileira de alvenaria NBR 8545 é a referência mais citada: altura mínima de 10 cm e pelo menos 20 cm além do vão, de cada lado . Para vãos maiores, usa-se na prática cerca de 20% da largura: 40 cm de cada lado em um vão de 2 m e 30 cm em um de 1,5 m .
+  - Largura da janela | Passar de cada lado | Comprimento total da peça
+  - 60 cm | 20 cm | 1,00 m
+  - 1,00 m | 20 cm | 1,40 m
+  - 1,20 m | 24 cm | 1,68 m
+- **O que acontece se não fizer?**
+  - O sinal clássico é a trinca inclinada que sai do canto da janela. Ela costuma voltar mesmo depois de tapada com massa, porque a causa continua ali. E a parede que se mexe também atrapalha a esquadria: a folha emperra, o trilho desalinha e abre fresta por onde entra água.
+- **Confira antes de instalar a janela**
+  - A verga e a contraverga passam do vão dos dois lados?
+- **Perguntas frequentes**
+  - Porta precisa de contraverga? Não. A porta vai até o piso, então leva só a verga, em cima. A contraverga é para janelas.
+  - Janela pequena de banheiro precisa de verga e contraverga? Sim. O vão é menor, mas os cantos também concentram esforço. A referência de pelo menos 20 cm de cada lado continua valendo.
+  - Dá para fazer verga em casa pronta? Dá, mas é preciso escorar a parede e abrir com cuidado. É serviço para profissional, porque há peso em cima do vão.
 
 ## Guias de escolha: resumo de cada guia
 

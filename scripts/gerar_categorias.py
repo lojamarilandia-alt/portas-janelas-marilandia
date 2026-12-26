@@ -95,13 +95,15 @@ def main():
         cab = cab.replace(velho_t, e(titulo)).replace(velha_d, e(desc)).replace(velha_f, foto).replace(SITE + 'categorias/portas-pivotantes.html', url)
         vant = ''.join(f'<div><span class="bx-bola">{icos[i]}</span><div class="min-w-0"><h2>{e(a)}</h2><p>{e(b)}</p></div></div>' for i, (a, b) in enumerate(c['vant']))
         pills = ''.join(f'<a class="pill" href="../{u}">{e(m)}</a>' for m, u in nav if m != c['nome'])
+        ico_guia = re.search(r'bx-contorno"[^>]*>(<svg.*?</svg>)', T, re.S)[1]
+        guia = f'<a class="bx-btn bx-contorno" href="../{c["guia"][0]}">{ico_guia}{e(c["guia"][1])}</a>' if c.get('guia') else ''
         miolo = f'''<main>
 <div class="wrap py-6"><nav class="mb-3 text-xs text-zinc-500" aria-label="Trilha"><a class="underline" href="../">Início</a> › {e(c["nome"])}</nav>
 <section class="bx-cat" aria-labelledby="tit-cat"><div class="bx-cat-topo"><div class="min-w-0"><span class="bx-selo bx-selo-ouro">{e(c["nome"])} • {n} opções</span><h1 id="tit-cat">{e(c["h1"])} <span data-geo="frase-com-preposicao">em BH</span></h1>
 <p>{e(c["intro"])}</p></div>
 {endereco}</div>
 <div class="bx-vantagens">{vant}</div>
-<div class="bx-acoes"><a class="bx-btn bx-verde" href="{zap("Olá! Quero ajuda para escolher: " + c["nome"])}" target="_blank" rel="noopener">{ico_zap}Pedir ajuda no WhatsApp</a></div></section>
+<div class="bx-acoes"><a class="bx-btn bx-verde" href="{zap("Olá! Quero ajuda para escolher: " + c["nome"])}" target="_blank" rel="noopener">{ico_zap}Pedir ajuda no WhatsApp</a>{guia}</div></section>
 <h2 class="mb-3 text-lg font-extrabold">Produtos: {e(c["nome"])}</h2><div class="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">{"".join(card(p, w) for p in itens)}</div>
 <h2 class="mb-3 mt-8 text-lg font-extrabold">Outras categorias</h2><div class="flex flex-wrap gap-2">{pills}</div></div>
 <section class="wrap pb-8 guia texto" aria-labelledby="faq-cat"><h2 id="faq-cat">Perguntas frequentes</h2><div class="gv-faq">{"".join(f"<details{' open' if i == 0 else ''}><summary>{e(q)}</summary><p>{e(a)}</p></details>" for i, (q, a) in enumerate(faq))}</div></section>
