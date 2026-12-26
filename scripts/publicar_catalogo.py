@@ -400,6 +400,10 @@ def main():
             resumo.append(f'{len(inativos)} produto(s) inativo(s) tirado(s) do ar ({len(al_i)} arquivo(s) alterado(s)).')
             alterados = sorted(set(alterados) | set(al_i))
         avisos += av_i
+        # o navegador só busca o catálogo novo se o endereço dele mudar
+        if alterados and not a.dry_run:
+            import versionar
+            versionar.versionar(RAIZ)
         texto = ' '.join(resumo)
         if avisos:
             texto += '\nNÃO publicado nesta fase (continua como estava no site):\n- ' + '\n- '.join(avisos[:40]) + ('\n- ...' if len(avisos) > 40 else '')
