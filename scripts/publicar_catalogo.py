@@ -404,6 +404,12 @@ def main():
         if alterados and not a.dry_run:
             import versionar
             versionar.versionar(RAIZ)
+            # tabela de preços e "Quanto custa?" das categorias; se falhar, não impede a publicação
+            try:
+                import resumo_ia
+                alterados = sorted(set(alterados) | set(resumo_ia.aplicar(P_atual())))
+            except Exception as x:
+                avisos.append(f'Tabela de preços das categorias não atualizada: {x}')
         texto = ' '.join(resumo)
         if avisos:
             texto += '\nNÃO publicado nesta fase (continua como estava no site):\n- ' + '\n- '.join(avisos[:40]) + ('\n- ...' if len(avisos) > 40 else '')

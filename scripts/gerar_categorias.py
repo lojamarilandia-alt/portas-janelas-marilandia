@@ -120,6 +120,8 @@ def main():
     with open('sitemap.xml', 'w', encoding='utf-8', newline='') as f:
         f.write(mapa)
 
+    import resumo_ia
+    resumo_ia.aplicar()
 
 if __name__ == '__main__':
     main()
