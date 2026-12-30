@@ -1,8 +1,9 @@
 /* Vitrine "Mais Acessados" da página inicial. Nomes, fotos, medidas e preços vêm de dados.js.
    ACESSADOS = produtos com mais visualizações no Google Analytics (Páginas e telas), de 02/09 a 30/11/2026, em ordem. Os dois que saíram do ar foram trocados por p044 e p019.
+   Em 29/12/2026 a loja pediu p014 (porta pronta com marco de PVC) no lugar de p019.
    Para atualizar a vitrine, troque os códigos nas listas abaixo. */
 (() => {
-  const ACESSADOS = ["p002", "p026", "p009", "p077", "p110", "p020", "p004", "p025", "p044", "p019"];
+  const ACESSADOS = ["p014", "p002", "p026", "p009", "p077", "p110", "p020", "p004", "p025", "p044"];
   const GRUPOS = {
     madeira: { ids: ["p032", "p108", "p045", "p011", "p051"], link: "#lista-m0", ver: "Ver todas as portas de madeira" },
     janelas: { ids: ["p044", "p002", "p013", "p022", "p064"], link: "categorias/janelas-de-aluminio.html", ver: "Ver todas as janelas de alumínio" },

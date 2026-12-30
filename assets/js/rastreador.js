@@ -30,6 +30,9 @@
       p_ref: interno ? '' : host, p_utm: q.get('utm_source') || '', p_medium: q.get('utm_medium') || '',
       p_ads: q.has('gclid') || q.has('gbraid') || q.has('wbraid')
     };
+    // só o ChatGPT marca os próprios links; as outras IAs são reconhecidas pelo endereço de onde a pessoa veio
+    var ia = !interno && !o.p_utm && !o.p_ads && host.match(/(?:^|\.)(chatgpt\.com|gemini\.google\.com|perplexity\.ai|copilot\.microsoft\.com|claude\.ai|grok\.com|deepseek\.com|meta\.ai)$/);
+    if (ia) o.p_utm = ia[1];
     var chegouDeFora = o.p_ref || o.p_utm || o.p_ads;
     if (chegouDeFora || (!origem && !interno)) {
       origem = o;
