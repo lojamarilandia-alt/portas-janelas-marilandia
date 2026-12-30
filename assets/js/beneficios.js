@@ -182,7 +182,7 @@ window.DIFERENCIAIS = {
   p042: "✓ Acompanha batente e maçaneta", // Porta Alumínio Palheta Branca e Preta
   p043: "✓ Já vai com vidro e grade", // Janela de Alumínio com Vidro e Grade 2 Folhas
   p044: "✓ Quadro e fecho central inclusos", // Janela de Alumínio 4 Folhas Branca s/Grade 4 Folhas
-  p045: "✓ Folha frisada avulsa de 90 cm", // Porta Frisada G008 Angelim 90 cm
+  p045: "✓ Folha frisada avulsa, na medida escolhida", // Porta Frisada G008 Angelim 90 cm
   p046: "✓ Largura de 14, 16 ou 18 cm", // Marco Sucupira
   p047: "✓ Com contratesta, cilindro e chaves", // Fechadura de Sobrepor
   p048: "✓ Já vai com vidro e grade", // Janela Branca Elo 4 Folhas-Vitralfer
