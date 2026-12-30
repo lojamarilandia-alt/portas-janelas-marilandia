@@ -126,7 +126,7 @@ window.BENEFICIOS = {
   p122: "Ótima opção para banheiro e lavabo · Alumínio que não enferruja · Cabe em vão estreito", // Porta Lambril 60 e 70
   p123: "Pensando em entrada e área de serviço · Alumínio fechado · Total privacidade", // Porta Lambril Black Fechada sem Vidro
   p124: "Uma solução para entrada e área de serviço · Alumínio com postigo · Ventila sem abrir", // Porta Lambril Branca com Postigo
-  p125: "Opção certeira para fachada e entrada · Frisos em inox · Visual moderno", // Porta Lambril Branca MHD com Puxador
+  p125: "Opção certeira para fachada e entrada · Pequenos frisos no alumínio · Visual limpo", // Porta de Entrada de Alumínio Branca Lambril com Fechadura Simples
   p243: "Opção certeira para fachada e entrada · Folha lisa, sem frisos · Visual moderno", // Porta de Entrada de Alumínio Branca Lisa com Puxador Inox
   p126: "Para fachada e comércio · Alumínio pivotante · Passagem ampla", // Porta Pivotante Lambril Branca com Puxador
   p127: "Boa escolha para fachada e entrada · Vidro fumê vertical · Luz com privacidade", // Porta Lambril com Vidro Fumê
@@ -261,7 +261,7 @@ window.DIFERENCIAIS = {
   p122: "✓ Batente, visores e fechadura inclusos", // Porta Lambril 60 e 70
   p123: "✓ Acompanha batente e fechadura", // Porta Lambril Black Fechada sem Vidro
   p124: "✓ Batente, postigo e fechadura inclusos", // Porta Lambril Branca com Postigo
-  p125: "✓ Batente, puxador e fechadura inclusos", // Porta Lambril Branca MHD com Puxador
+  p125: "✓ Batente e fechadura inclusos", // Porta de Entrada de Alumínio Branca Lambril com Fechadura Simples
   p243: "✓ Batente, puxador e fechadura inclusos", // Porta de Entrada de Alumínio Branca Lisa com Puxador Inox
   p126: "✓ Batente, puxador e fechadura com chave", // Porta Pivotante Lambril Branca com Puxador
   p127: "✓ Batente, puxador e fechadura inclusos", // Porta Lambril com Vidro Fumê
