@@ -169,7 +169,8 @@ Versão completa, com preço de cada medida de todos os produtos, fretes, cidade
 - [Porta de Alumínio Lambril para Banheiro 60 e 70 cm](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-60-e-70.html): a partir de R$ 990 (2 opções). Porta estreita para banheiro, lavanderia ou corredor, que não apodrece.
 - [Porta de Alumínio Preta Lambril sem Vidro 90 cm](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-black-fechada-sem-vidro/): a partir de R$ 1.690. Porta preta sem vidro para quem quer privacidade total na entrada ou nos fundos.
 - [Porta de Alumínio Branca Lambril com Postigo 80 cm](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-branca-com-postigo.html): a partir de R$ 890. Porta branca com janelinha para cozinha ou fundos, que ventila com segurança.
-- [Porta de Entrada de Alumínio Branca Lambril com Puxador MHD](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-branca-mhd-com-puxador.html): a partir de R$ 1.590 (2 opções). Porta branca lisa com puxador de inox, para uma entrada limpa e moderna.
+- [Porta de Entrada de Alumínio Branca Lambril com Puxador MHD](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-branca-mhd-com-puxador.html): a partir de R$ 1.040 (2 opções). Porta branca com puxador para entrada moderna gastando menos.
+- [Porta de Entrada de Alumínio Branca Lisa com Puxador Inox](https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-branca-lisa-com-puxador.html): R$ 1.590 (2 opções). Porta branca lisa com puxador de inox, para uma entrada limpa e moderna.
 - [Porta Pivotante de Alumínio Branca Lambril com Puxador](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-branca-c-macaneta/): a partir de R$ 2.890 (2 opções). Porta grande de entrada que gira no eixo, branca e com fechadura com chave.
 - [Porta de Entrada Lambril com Visor de Vidro Fumê](https://portasejanelasmarilandia.com.br/produtos/porta-lambril-com-vidro-fume/): a partir de R$ 1.290 (2 opções). Porta de entrada com visor fumê: claridade sem expor o interior da casa.
 - [Porta de Entrada Mista com Postigo e Grade](https://portasejanelasmarilandia.com.br/produtos/porta-de-abrir-mista-com-postigo-grade-linha-universal-brasil/): a partir de R$ 890. Porta de entrada com postigo e grade para atender com mais segurança.
@@ -1041,7 +1042,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Quarto e sala
 - Preço por medida/opção: 120x100 R$ 599,00
 
-### Portas de alumínio / outras (54 produtos)
+### Portas de alumínio / outras (55 produtos)
 
 #### Porta Veneziana Laminada Preta para Área de Serviço
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-laminada-preta/
@@ -1246,6 +1247,11 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 
 #### Porta de Entrada de Alumínio Branca Lambril com Puxador MHD
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-lambril-branca-mhd-com-puxador.html
+- Material: Alumínio, Lambril
+- Preço por medida/opção: 210x80 R$ 1.040,00; 210x90 R$ 1.190,00
+
+#### Porta de Entrada de Alumínio Branca Lisa com Puxador Inox
+- Página: https://portasejanelasmarilandia.com.br/produtos/porta-de-aluminio-branca-lisa-com-puxador.html
 - Material: Alumínio, Lambril
 - Preço por medida/opção: 210x80 R$ 1.590,00; 210x90 R$ 1.590,00
 
