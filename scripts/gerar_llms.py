@@ -18,6 +18,8 @@ Uso:  python3 scripts/gerar_llms.py            (grava llms.txt)
 O publicar_catalogo.py chama esta rotina depois de mudar preços, para o llms.txt nunca ficar com preço velho.
 """
 import glob, json, os, re, sys
+
+from paginas import endereco
 from bs4 import BeautifulSoup
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -197,8 +199,7 @@ def secao_produtos(max_faq=0, base=''):
         for p in por_cat[cat]:
             url = oficiais.get(p['t'])
             if not url:
-                d = f'produtos/{p["h"]}/index.html'
-                url = f'{SITE}/produtos/{p["h"]}/' if os.path.exists(os.path.join(RAIZ, d)) else f'{SITE}/produtos/{p["h"]}.html'
+                url = f'{SITE}/{endereco(p)}'   # página de verdade, nunca a página-atalho
             rel_dir = arquivo_da_url(url)
             out.append(f'#### {p["t"]}')
             out.append(f'- Página: {url}')
