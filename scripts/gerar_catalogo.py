@@ -21,17 +21,25 @@ CATS = [
     ('janelas-de-madeira', 'Janelas de madeira', 'Angelim e eucalipto, de abrir ou de correr.', '../janelas-de-madeira/'),
     ('vitros', 'Vitrôs, basculantes e seteiras', 'Para banheiro, cozinha e vãos pequenos.', '../categorias/vitro-maxim-ar.html'),
     ('batentes', 'Batentes, alisares e filetes', 'Acabamento da porta em angelim, tauari, sucupira e MDF.', '../categorias/batentes-e-alisares.html'),
-    ('ferragens', 'Fechaduras, dobradiças e puxadores', 'Para portas de abrir, de correr e pivotantes.', '../categorias/fechaduras.html'),
+    ('fechaduras', 'Fechaduras', 'Para porta interna, externa, de correr e portão.', '../categorias/fechaduras.html'),
+    ('puxadores', 'Puxadores e dobradiças', 'Puxador, dobradiça, pivô e cremona.', '../categorias/puxadores-e-dobradicas.html'),
     ('acabamento', 'Verniz, cola e material de acabamento', 'Para instalar e proteger a madeira.', '../categorias/verniz-para-madeira.html'),
     ('outros', 'Escadas, alçapão e mesa', 'Outros itens da loja.', ''),
 ]
 
 
+# categorias de cada página numerada do catálogo (o cliente vê uma por vez; a busca olha todas)
+PAGINAS = [('janelas-de-aluminio', 'portas-prontas', 'portas-de-madeira'), ('portas-de-aluminio', 'portas-de-correr', 'portas-pivotantes'),
+           ('portas-de-aco', 'janelas-de-aco', 'janelas-de-madeira'), ('vitros', 'batentes', 'fechaduras', 'puxadores', 'acabamento', 'outros')]
+
+# acessórios: só o banner, com link para a página da categoria
+MINI = ('batentes', 'fechaduras', 'puxadores', 'acabamento')
+
 # cor do banner e posição da foto de cada categoria (fotos em assets/img/catalogo/)
 BANNER = {'janelas-de-aluminio': ('preto', '60% 40%'), 'portas-prontas': ('vermelho', '60% 60%'), 'portas-de-madeira': ('amarelo', '30% 30%'), 'portas-de-aluminio': ('preto', '40% 50%'),
           'portas-de-correr': ('vermelho', '60% 60%'), 'portas-pivotantes': ('amarelo', '50% 40%'), 'portas-de-aco': ('preto', '50% 50%'), 'janelas-de-aco': ('vermelho', '50% 35%'),
-          'janelas-de-madeira': ('amarelo', '50% 40%'), 'vitros': ('preto', '60% 20%'), 'batentes': ('vermelho', '60% 70%'), 'ferragens': ('amarelo', '50% 50%'),
-          'acabamento': ('preto', '50% 40%'), 'outros': ('vermelho', '50% 30%')}
+          'janelas-de-madeira': ('amarelo', '50% 40%'), 'vitros': ('preto', '60% 20%'), 'batentes': ('vermelho', '60% 70%'), 'fechaduras': ('amarelo', '50% 50%'), 'puxadores': ('preto', '50% 50%'),
+          'acabamento': ('vermelho', '50% 40%'), 'outros': ('amarelo', '50% 30%')}
 
 
 def ler(c):
@@ -45,7 +53,8 @@ def norm(t):
 
 def grupo(p):
     t = norm(p['t']); tem = lambda r: re.search(r, t)
-    if tem(r'^(fechadura|dobradica|puxador|pivo |cremona|vara )'): return 'ferragens'
+    if tem(r'^fechadura'): return 'fechaduras'
+    if tem(r'^(dobradica|puxador|pivo |cremona|vara )'): return 'puxadores'
     if tem(r'^(batente|alisar|filete|marco)'): return 'batentes'
     if tem(r'^(verniz|seladora|trincha|rolo|lixa|cola|espuma|prego)'): return 'acabamento'
     if tem(r'^vitro|basculante|seteira'): return 'vitros'
@@ -115,6 +124,38 @@ def card(p):
             f'<b>{e(p["t"])}</b><span class="ct-med">{e(medidas(p))}</span><em>{valor}</em><span class="ct-ver">Ver medidas</span></a></li>')
 
 
+def completar_paginas(G):
+    """Põe na página de cada categoria os produtos do grupo que ainda não estão lá."""
+    import gerar_categorias as gc
+    w = gc.catalogo()[1]
+    for k, _, _, url in CATS:
+        if not url: continue
+        arq = os.path.normpath('produtos/' + url); arq += '/index.html' if os.path.isdir(os.path.join(RAIZ, arq)) else ''
+        t = ler(arq); i, j = t.index('<main'), t.index('</main>'); m = t[i:j]
+        tem = lambda p: re.search(r'href="\.\./' + re.escape(p['u']) + r'"', m)
+        falta = [p for p in G[k] if not tem(p)]
+        pos = m.rfind('</article>')
+        if not falta or pos < 0:
+            if falta: print('sem grade de produtos:', arq)
+            continue
+        pos += len('</article>')
+        m = m[:pos] + ''.join(gc.card(p, w) for p in falta) + m[pos:]
+        n = m.count('<article')
+        m = re.sub(r'\b\d+ opções', f'{n} opções', m)
+        def ld(mm):
+            try: g = json.loads(mm[1])
+            except ValueError: return mm[0]
+            for x in g.get('@graph', []):
+                if x.get('@type') == 'ItemList' and x.get('itemListElement'):
+                    l = x['itemListElement']
+                    l += [{'@type': 'ListItem', 'position': len(l) + q, 'name': p['t'], 'url': SITE + p['u']} for q, p in enumerate(falta, 1)]
+                    x['numberOfItems'] = len(l)
+            return '<script type="application/ld+json">' + json.dumps(g, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+        t = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, t[:i], flags=re.S) + m + t[j:]
+        with open(os.path.join(RAIZ, arq), 'w', encoding='utf-8', newline='') as f: f.write(t)
+        print(f'{arq}: +{len(falta)}, agora {n}')
+
+
 def main():
     P = json.loads(re.search(r'const P = (\[.*?\]);\s*\n', ler('assets/js/dados.js'), re.S)[1])
     P = [p for p in P if p.get('i') and os.path.exists(os.path.join(RAIZ, p['u'] + ('index.html' if p['u'].endswith('/') else '')))]
@@ -123,6 +164,7 @@ def main():
     for p in P: G[grupo(p)].append(p)
     for l in G.values(): l.sort(key=lambda p: (ordem.get(p['f'], 999), menor(p) or 1e9))
     cats = [c for c in CATS if G[c[0]]]
+    completar_paginas(G)
     n = len(P); num = lambda k: len(G[k]); base = {k: min((menor(p) for p in l if menor(p)), default=0) for k, l in G.items()}
     topo = {k: max((menor(p) for p in l), default=0) for k, l in G.items()}
     por = {p['f']: p for p in P}; vitrine = {'portas-de-aluminio': por.get('p039'), 'vitros': por.get('p019'), 'portas-de-correr': por.get('p030')}
@@ -130,13 +172,17 @@ def main():
     menu = ''.join(f'<a href="#{k}">{nome} <span>{num(k)}</span></a>' for k, nome, _, _ in cats)
     secs = ''
     for k, nome, txt, url in cats:
-        mais = f'<button type="button" class="ct-mais" aria-expanded="false">Ver os {num(k)} modelos</button>' if num(k) > 8 else ''
-        guia = f'<a class="ct-guia" href="{url}">Comparar {nome.split(" (")[0].split(",")[0].lower()}</a>' if url else ''
+        mini = k in MINI; pg = next(i for i, l in enumerate(PAGINAS, 1) if k in l)
+        mais = f'<a class="ct-mais" href="{url}">Ver os {num(k)} modelos</a>' if url and not mini else ''
+        guia = f'<a class="ct-guia" href="{url}">Ver os {num(k)} modelos</a>' if url else ''
+        if k == MINI[0]: secs += '<div class="ct-minis">'
         cor, foco = BANNER[k]
-        secs += (f'<section id="{k}" class="ct-sec" aria-labelledby="t-{k}"><div class="ct-ban {cor}"><div class="ct-btx"><h2 id="t-{k}">{nome}</h2><p>{txt}</p>'
+        secs += (f'<section id="{k}" data-pg="{pg}" class="ct-sec{" ct-mini" if mini else ""}" aria-labelledby="t-{k}"><div class="ct-ban {cor}"><div class="ct-btx"><h2 id="t-{k}">{nome}</h2><p>{txt}</p>'
                  f'<p class="ct-selo"><small>a partir de</small> <b>{curto(base[k])}</b></p>{guia}</div>'
                  f'<img src="../assets/img/catalogo/{k}.webp" alt="" width="900" height="900" loading="lazy" decoding="async" style="object-position:{foco}"></div>'
                  f'<ul>{"".join(card(p) for p in G[k])}</ul>{mais}</section>')
+        if k == MINI[-1]: secs += '</div>'
+    pags = ''.join(f'<a href="?pagina={i}" data-num="{i}">{i}</a>' for i in range(1, len(PAGINAS) + 1)) + '<a href="?pagina=2" data-num="mais" aria-label="Próxima página">Próxima</a>'
     linhas = ''.join(f'<tr><td><a href="#{k}">{nome}</a></td><td>{num(k)}</td><td>{brl(base[k])}</td><td>{brl(topo[k])}</td></tr>' for k, nome, _, _ in cats[:10])
     faq = [
         ('De qual loja é este catálogo?', f'Da Portas e Janelas Marilândia, loja física em Belo Horizonte, na R. Júlio Mesquita, 193. São {n} produtos com foto, medida e preço. Atendimento de segunda a sexta, das 8h às 18h, e sábado, das 8h às 13h.'),
@@ -159,7 +205,7 @@ def main():
 <aside class="ct-lado"><form id="ctFiltro" role="search"><label for="ctQ">Procurar no catálogo</label><input id="ctQ" type="search" placeholder="Ex.: 100x120" autocomplete="off">
 <label for="ctMax">Preço</label><select id="ctMax"><option value="">Todos</option><option value="300">Até R$ 300</option><option value="500">Até R$ 500</option><option value="1000">Até R$ 1.000</option><option value="2000">Até R$ 2.000</option></select></form>
 <nav aria-label="Categorias">{menu}</nav></aside>
-<div class="ct-lista"><p id="ctAviso" role="status" hidden></p>{secs}</div></div>
+<div class="ct-lista"><p id="ctAviso" role="status" hidden></p>{secs}<nav class="ct-pags" aria-label="Páginas do catálogo">{pags}</nav></div></div>
 <div class="wrap ct-info"><section aria-labelledby="t-precos"><h2 id="t-precos">Quanto custam portas e janelas</h2><p>Preço inicial de cada modelo, na menor medida. Frete e instalação à parte.</p>
 <div class="ct-rola"><table><thead><tr><th>Tipo</th><th>Modelos</th><th>Mais barato</th><th>Mais caro</th></tr></thead><tbody>{linhas}</tbody></table></div>
 <p>Não sabe a medida? Veja a <a href="../guias/medidas-padrao-portas-janelas.html">tabela de medidas padrão</a> ou <a href="../blog/como-medir-o-vao-antes-de-comprar/">como medir o vão</a>.</p></section>
@@ -189,9 +235,9 @@ def main():
         cab = re.sub(r'(<meta ' + a + r' content=")[^"]*', lambda m: m[1] + e(desc), cab)
     for a in ('property="og:title"', 'name="twitter:title"', 'name="twitter:image:alt"'):
         cab = re.sub(r'(<meta ' + a + r' content=")[^"]*', lambda m: m[1] + titulo, cab)
-    cab = re.sub(r'catalogo\.css\?v=\d+', 'catalogo.css?v=2', cab)
+    cab = re.sub(r'catalogo\.css\?v=\d+', 'catalogo.css?v=4', cab); cab = re.sub(r'catalogo\.js\?v=\d+', 'catalogo.js?v=4', cab)
     if 'catalogo.css' not in cab:
-        cab = cab.replace('</head>', '<link rel="stylesheet" href="../assets/css/catalogo.css?v=2"><script defer src="../assets/js/catalogo.js?v=1"></script></head>')
+        cab = cab.replace('</head>', '<link rel="stylesheet" href="../assets/css/catalogo.css?v=3"><script defer src="../assets/js/catalogo.js?v=3"></script></head>')
     cab = cab.replace('</head>', '<script type="application/ld+json">' + json.dumps(g, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script></head>')
     t = cab + principal + t[j:]
     if t != antes:
