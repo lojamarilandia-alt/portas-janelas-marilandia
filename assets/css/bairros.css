@@ -1,0 +1,68 @@
+/* Páginas de região de BH: cada tema tem cor, letra e capa próprias. Base: regiao.css */
+@font-face{font-family:Marcellus;src:url(../fonts/marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;font-weight:600;src:url(../fonts/jost-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:300 800;src:url(../fonts/outfit.woff2) format("woff2");font-display:swap}
+body.reg.bx{--rg-r:var(--bx-r);--rg-r2:min(var(--bx-r),16px)}
+body.bx h1,body.bx main h2{font-family:var(--bx-f)!important;font-weight:var(--bx-w)!important;letter-spacing:var(--bx-ls,-.01em)!important;text-wrap:balance}
+body.bx .bx-capa{position:relative;display:grid;overflow:hidden;border-radius:var(--bx-r);background:var(--bx-escuro);color:#fff}
+body.bx .bx-capa h1{margin:0;font-size:clamp(2.2rem,5vw,4.1rem);line-height:1.05}
+body.bx .bx-capa p{margin:1rem 0 0;font-size:1.05rem;line-height:1.5;max-width:36ch}
+body.bx .bx-capa figure{margin:0;position:relative;min-height:300px}
+body.bx .bx-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.bx .bx-capa figcaption{position:absolute;right:.75rem;bottom:.6rem;font-size:.68rem;background:rgba(0,0,0,.6);color:#fff;padding:.2rem .5rem;border-radius:4px}
+body.bx .bx-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1.75rem,5vw,4rem)}
+body.bx .bx-ir{display:inline-block;margin-top:1.75rem;padding:.95rem 1.7rem;border-radius:var(--bx-rb,9999px);background:var(--bx-cor);color:var(--bx-na-cor);font-weight:700}
+body.bx .bx-ir:hover{filter:brightness(1.08)}
+body.bx .bx-atalhos{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+body.bx .bx-atalhos a{padding:.7rem 1.15rem;border:1.5px solid var(--bx-linha);border-radius:var(--bx-rb,9999px);background:#fff;color:var(--bx-escuro);font-weight:600;font-size:.92rem}
+body.bx .bx-atalhos a:hover{background:var(--bx-escuro);color:#fff}
+body.bx .rg-vitrine-topo h2{color:var(--bx-escuro);font-size:clamp(1.7rem,3.4vw,2.6rem)}
+body.bx .rg-vitrine-topo .d{max-width:60ch;margin-top:.35rem;color:#494b50}
+body.bx section[id]{scroll-margin-top:130px}
+body.bx .bx-texto{display:grid;gap:1.25rem 3rem;padding:clamp(1.5rem,4vw,3rem);border-radius:var(--bx-r);background:var(--bx-claro)}
+body.bx .bx-texto h2{margin:0;color:var(--bx-escuro);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.12}
+body.bx .bx-texto p{margin:0 0 .9rem;line-height:1.65;max-width:66ch}
+body.bx .bx-texto a{text-decoration:underline}
+body.bx .bx-tab{overflow-x:auto}
+body.bx table{width:100%;border-collapse:collapse;font-size:.95rem}
+body.bx th,body.bx td{text-align:left;padding:.8rem .9rem .8rem 0;border-bottom:1px solid var(--bx-linha);vertical-align:top}
+body.bx .bx-passos{display:grid;gap:1.25rem;margin:0;padding:0;list-style:none}
+body.bx .bx-passos b{display:block;color:var(--bx-escuro);font-size:1.05rem;margin-bottom:.2rem}
+body.bx .bx-passos li{line-height:1.6}
+body.reg.bx .rg-cot{background:var(--bx-escuro);border-radius:var(--bx-r)}
+body.reg.bx .rg-cot form .btn{background:var(--bx-cor)!important;color:var(--bx-na-cor)!important;border-radius:var(--bx-rb,9999px)}
+body.reg.bx .rg-cot select{border-radius:min(var(--bx-r),14px)}
+body.reg.bx .rg-grade>article .btn.border-grafite{background:var(--bx-escuro);border-color:var(--bx-escuro)!important;color:#fff;border-radius:var(--bx-rb,9999px)!important}
+body.bx .bx-outras{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.95rem}
+body.bx .bx-outras a{text-decoration:underline}
+@media(min-width:900px){
+ body.bx .bx-texto{grid-template-columns:1fr 1.7fr}
+ body.bx .bx-passos{grid-template-columns:1fr 1fr}
+}
+/* Belvedere, Mangabeiras e São Bento: verde-noite e latão, cantos retos */
+body.bx-belvedere{--bx-f:Marcellus,Georgia,serif;--bx-w:400;--bx-r:0px;--bx-rb:0px;--bx-escuro:#17251f;--bx-cor:#d0a762;--bx-na-cor:#17251f;--bx-claro:#e9ece6;--bx-linha:#c3cbc3;--rg-ice:#f6f7f4!important}
+@media(min-width:900px){body.bx-belvedere .bx-capa{grid-template-columns:1.15fr 1fr;min-height:min(600px,calc(100svh - 190px))}}
+/* Lourdes, Savassi e Sion: revista, branco e vinho, foto em moldura */
+body.bx-lourdes{--bx-f:"Instrument Serif",Georgia,serif;--bx-w:400;--bx-r:6px;--bx-rb:6px;--bx-escuro:#5b1526;--bx-cor:#5b1526;--bx-na-cor:#fff;--bx-claro:#f6ecee;--bx-linha:#e0c9ce;--rg-ice:#fff!important}
+body.bx-lourdes .bx-capa{background:#fff;color:#2a1017;overflow:visible}
+body.bx-lourdes .bx-capa h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;color:var(--bx-escuro)}
+body.bx-lourdes .bx-capa figure{min-height:380px;border-radius:6px;overflow:hidden}
+body.bx-lourdes .bx-txt{padding:1.5rem 0}
+body.bx-lourdes main h2{font-size:clamp(2rem,4vw,3.1rem)!important}
+body.bx-lourdes .rg-q summary::after{color:var(--bx-escuro)}
+@media(min-width:900px){body.bx-lourdes .bx-capa{grid-template-columns:.8fr 1.2fr;min-height:min(580px,calc(100svh - 190px))}body.bx-lourdes .bx-txt{padding:1rem 0 1rem 4rem}}
+/* Buritis e Estoril: varanda, foto inteira com painel claro */
+body.bx-buritis{--bx-f:Outfit,system-ui,sans-serif;--bx-w:600;--bx-ls:-.025em;--bx-r:28px;--bx-escuro:#0b4a52;--bx-cor:#ff8a4c;--bx-na-cor:#2b1204;--bx-claro:#dff0ef;--bx-linha:#afd3d1;--rg-ice:#f3faf9!important}
+body.bx-buritis .bx-capa{background:var(--bx-claro);color:#0b4a52}
+@media(min-width:900px){body.bx-buritis .bx-capa{min-height:min(580px,calc(100svh - 190px));align-items:end}body.bx-buritis .bx-capa figure{position:absolute;inset:0}body.bx-buritis .bx-capa img{object-position:50% 45%}body.bx-buritis .bx-txt{position:relative;z-index:1;max-width:540px;margin:2rem;padding:2.5rem;background:#fff;border-radius:24px}body.bx-buritis .bx-capa h1{font-size:3.1rem}}
+/* Pampulha: azul de azulejo e branco, foto em arco */
+body.bx-pampulha{--bx-f:Jost,"Century Gothic",sans-serif;--bx-w:600;--bx-ls:-.02em;--bx-r:22px;--bx-escuro:#163f86;--bx-cor:#ffd100;--bx-na-cor:#18181b;--bx-claro:#e4ecf8;--bx-linha:#b9cbe8;--rg-ice:#f6f9fe!important}
+body.bx-pampulha .bx-capa figure{min-height:340px;margin:0 1.5rem}
+body.bx-pampulha .bx-capa img{border-radius:999px 999px 0 0}
+@media(min-width:900px){body.bx-pampulha .bx-capa{grid-template-columns:1.25fr 1fr;min-height:min(580px,calc(100svh - 190px))}body.bx-pampulha .bx-capa figure{margin:2.5rem 4rem 0 0}}
+body.bx main h2{line-height:1.14!important}
+body.reg.bx .rg-grade>article{border-radius:min(var(--bx-r),16px)!important}
+body.reg.bx .rg-grade>article .text-2xl{white-space:nowrap}
+@media(max-width:480px){body.reg.bx .rg-grade>article .text-2xl{font-size:1.25rem}}
+body.reg.bx-lourdes .rg-cot form .btn{background:#fff!important;color:#5b1526!important}
