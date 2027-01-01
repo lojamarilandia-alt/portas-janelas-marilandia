@@ -120,8 +120,8 @@ Catálogo com foto, medida e preço de todos os produtos: https://portasejanelas
 
 ### Acessórios e componentes
 - [Alisar de Madeira Angelim para Porta 5 cm e 7 cm](https://portasejanelasmarilandia.com.br/produtos/alisar-madeira-angelim/): a partir de R$ 89 (2 opções). Guarnição de madeira para dar acabamento entre o batente da porta e a parede.
-- [Porta Pronta de Madeira Branca para Banheiro com Marco de PVC](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-pvc-branca/): a partir de R$ 439 (8 opções). Porta pronta para banheiro com marco de PVC, que não apodrece com a umidade.
-- [Porta Pronta Amadeirada com Marco de PVC para Banheiro e Quarto](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-marco-pvc-amadeirado/): a partir de R$ 439 (8 opções). Porta pronta amadeirada para quarto ou banheiro, com marco que resiste à umidade.
+- [Porta Pronta de Madeira Branca para Banheiro com Marco de PVC](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-pvc-branca/): a partir de R$ 339 (8 opções). Porta pronta para banheiro com marco de PVC, que não apodrece com a umidade.
+- [Porta Pronta Amadeirada com Marco de PVC para Banheiro e Quarto](https://portasejanelasmarilandia.com.br/produtos/porta-pronta-marco-pvc-amadeirado/): a partir de R$ 339 (8 opções). Porta pronta amadeirada para quarto ou banheiro, com marco que resiste à umidade.
 - [Alisar de Madeira Sucupira para Porta 5 cm e 7 cm](https://portasejanelasmarilandia.com.br/produtos/alisar-sucupira/): a partir de R$ 119 (2 opções). Acabamento de madeira de lei para esconder a emenda entre o batente e a parede.
 - [Janela Seteira de Alumínio Natural Horizontal](https://portasejanelasmarilandia.com.br/produtos/seteira-aluminio-natural/): a partir de R$ 129 (3 opções). Janela estreita e horizontal para banheiro, escada ou parede alta, com luz e privacidade.
 - [Batente de Porta de Madeira Angelim (Marco)](https://portasejanelasmarilandia.com.br/produtos/marco-angelim/): a partir de R$ 219 (5 opções). Batente de madeira (portal) para assentar porta, em várias larguras de parede.
@@ -263,7 +263,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Uso interno: quartos, salas, escritórios e banheiros sem contato direto com água
 - O que acompanha: 1 porta pronta: folha de porta e marco de PVC branco.
 - Peso aproximado: 15,1 a 22,1 kg, conforme a medida
-- Preço por medida/opção: 64x214 - Direito R$ 439,00; 64x214 - Esquerdo R$ 439,00; 74x214 - Direito R$ 439,00; 74x214 - Esquerdo R$ 439,00; 84x214 - Direito R$ 439,00; 84x214 - Esquerdo R$ 439,00; 94x214 - Direito R$ 439,00; 94x214 - Esquerdo R$ 439,00
+- Preço por medida/opção: 64x214 - Direito R$ 339,00; 64x214 - Esquerdo R$ 339,00; 74x214 - Direito R$ 339,00; 74x214 - Esquerdo R$ 339,00; 84x214 - Direito R$ 339,00; 84x214 - Esquerdo R$ 339,00; 94x214 - Direito R$ 339,00; 94x214 - Esquerdo R$ 339,00
 
 #### Porta Pronta Amadeirada com Marco de PVC para Banheiro e Quarto
 - Página: https://portasejanelasmarilandia.com.br/produtos/porta-pronta-marco-pvc-amadeirado/
@@ -271,7 +271,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - Ambiente indicado: Uso interno: quartos, salas, escritórios e banheiros sem contato direto com água
 - O que acompanha: 1 porta pronta: folha de porta e marco de PVC.
 - Peso aproximado: 15,1 a 22,1 kg, conforme a medida
-- Preço por medida/opção: 64x214 - Direito R$ 439,00; 64x214 - Esquerdo R$ 439,00; 74x214 - Direito R$ 439,00; 74x214 - Esquerdo R$ 439,00; 84x214 - Direito R$ 439,00; 84x214 - Esquerdo R$ 439,00; 94x214 - Direito R$ 439,00; 94x214 - Esquerdo R$ 439,00
+- Preço por medida/opção: 64x214 - Direito R$ 339,00; 64x214 - Esquerdo R$ 339,00; 74x214 - Direito R$ 339,00; 74x214 - Esquerdo R$ 339,00; 84x214 - Direito R$ 339,00; 84x214 - Esquerdo R$ 339,00; 94x214 - Direito R$ 339,00; 94x214 - Esquerdo R$ 339,00
 
 #### Alisar de Madeira Sucupira para Porta 5 cm e 7 cm
 - Página: https://portasejanelasmarilandia.com.br/produtos/alisar-sucupira/
@@ -2248,8 +2248,8 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
 - **O que é um kit de porta pronta?**
   - É a porta vendida como conjunto: a folha (a porta em si) já vem combinada com o batente, também chamado de marco, e, em alguns modelos, com ferragens. O conteúdo muda de produto para produto, por isso a regra é conferir o que está incluso antes de comprar. Veja como isso aparece…
   - Modelo | O que o catálogo informa que vem | Medidas no catálogo | Preço inicial
-  - Porta Pronta de Madeira Branca para Banheiro com Marco de PVC | Folha de porta e marco de PVC branco | 64x214, 74x214, 84x214 e 94x214 | R$ 439,00
-  - Porta Pronta Amadeirada com Marco de PVC para Banheiro e Quarto | Folha de porta e marco de PVC | 64x214, 74x214, 84x214 e 94x214 | R$ 439,00
+  - Porta Pronta de Madeira Branca para Banheiro com Marco de PVC | Folha de porta e marco de PVC branco | 64x214, 74x214, 84x214 e 94x214 | R$ 339,00
+  - Porta Pronta Amadeirada com Marco de PVC para Banheiro e Quarto | Folha de porta e marco de PVC | 64x214, 74x214, 84x214 e 94x214 | R$ 339,00
 - **Quais são as vantagens de comprar o conjunto?**
   - Menos peças para combinar. Folha e batente já são vendidos como um conjunto compatível, em vez de você casar medidas de peças compradas em lugares diferentes.
 - **Como o kit reduz os erros de medida?**
