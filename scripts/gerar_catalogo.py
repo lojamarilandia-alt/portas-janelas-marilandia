@@ -183,7 +183,7 @@ def main():
                  f'<ul>{"".join(card(p) for p in G[k])}</ul>{mais}</section>')
         if k == MINI[-1]: secs += '</div>'
     pags = ''.join(f'<a href="?pagina={i}" data-num="{i}">{i}</a>' for i in range(1, len(PAGINAS) + 1)) + '<a href="?pagina=2" data-num="mais" aria-label="Próxima página">Próxima</a>'
-    linhas = ''.join(f'<tr><td><a href="#{k}">{nome}</a></td><td>{num(k)}</td><td>{brl(base[k])}</td><td>{brl(topo[k])}</td></tr>' for k, nome, _, _ in cats[:10])
+    linhas = ''.join(f'<tr role="row"><th role="rowheader" scope="row"><a href="#{k}"><img src="{foto(vitrine.get(k) or G[k][0])}" alt="" width="120" height="120" loading="lazy" decoding="async">{nome}</a></th><td role="cell" class="ct-de">{curto(base[k])}</td><td role="cell" class="ct-ate">até {curto(topo[k])}</td><td role="cell" class="ct-qt">{num(k)} modelos</td></tr>' for k, nome, _, _ in cats[:10])
     faq = [
         ('De qual loja é este catálogo?', f'Da Portas e Janelas Marilândia, loja física em Belo Horizonte, na R. Júlio Mesquita, 193. São {n} produtos com foto, medida e preço. Atendimento de segunda a sexta, das 8h às 18h, e sábado, das 8h às 13h.'),
         ('Qual o preço de uma porta?', f'No catálogo, portas de madeira começam em {brl(base["portas-de-madeira"])}, portas prontas com batente ou marco em {brl(base["portas-prontas"])}, portas de alumínio em {brl(base["portas-de-aluminio"])} e portas de aço em {brl(base["portas-de-aco"])}. O valor muda com a medida e o modelo.'),
@@ -206,11 +206,11 @@ def main():
 <label for="ctMax">Preço</label><select id="ctMax"><option value="">Todos</option><option value="300">Até R$ 300</option><option value="500">Até R$ 500</option><option value="1000">Até R$ 1.000</option><option value="2000">Até R$ 2.000</option></select></form>
 <nav aria-label="Categorias">{menu}</nav></aside>
 <div class="ct-lista"><p id="ctAviso" role="status" hidden></p>{secs}<nav class="ct-pags" aria-label="Páginas do catálogo">{pags}</nav></div></div>
-<div class="wrap ct-info"><section aria-labelledby="t-precos"><h2 id="t-precos">Quanto custam portas e janelas</h2><p>Preço inicial de cada modelo, na menor medida. Frete e instalação à parte.</p>
-<div class="ct-rola"><table><thead><tr><th>Tipo</th><th>Modelos</th><th>Mais barato</th><th>Mais caro</th></tr></thead><tbody>{linhas}</tbody></table></div>
-<p>Não sabe a medida? Veja a <a href="../guias/medidas-padrao-portas-janelas.html">tabela de medidas padrão</a> ou <a href="../blog/como-medir-o-vao-antes-de-comprar/">como medir o vão</a>.</p></section>
-<section aria-labelledby="t-faq"><h2 id="t-faq">Dúvidas sobre o catálogo</h2>{"".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in faq)}</section>
-<section class="ct-zap"><div><h2>Não achou a medida?</h2><p>Mande a foto e as medidas do vão. A loja confere o modelo e passa o valor com frete.</p></div><a href="{ZAP}Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20no%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></section></div>
+<section class="ct-precos" aria-labelledby="t-precos"><div class="wrap"><h2 id="t-precos">Quanto custam portas e janelas</h2><p>Do modelo mais barato ao mais caro, na menor medida. Frete e instalação à parte.</p>
+<table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Tipo</th><th role="columnheader">Mais barato</th><th role="columnheader">Mais caro</th><th role="columnheader">Modelos</th></tr></thead><tbody role="rowgroup">{linhas}</tbody></table></div></section>
+<section class="wrap ct-duv" aria-labelledby="t-faq"><div class="ct-ajuda"><h2 id="t-faq">Ficou com dúvida?</h2><p>Mande a foto e as medidas do vão. A loja confere o modelo e passa o valor com frete.</p><a href="{ZAP}Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20no%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<p class="ct-guias"><a href="../guias/medidas-padrao-portas-janelas.html">Tabela de medidas padrão</a><a href="../blog/como-medir-o-vao-antes-de-comprar/">Como medir o vão</a></p></div>
+<div class="ct-perg">{"".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in faq)}</div></section>
 </main>'''
     titulo = 'Catálogo de Portas e Janelas com Preços em BH | Marilândia'
     desc = f'Catálogo com {n} portas, janelas, vitrôs e acessórios: foto, medidas e preço. Loja em BH, pronta entrega, frete para a Grande BH e envio para o Brasil.'
@@ -235,7 +235,7 @@ def main():
         cab = re.sub(r'(<meta ' + a + r' content=")[^"]*', lambda m: m[1] + e(desc), cab)
     for a in ('property="og:title"', 'name="twitter:title"', 'name="twitter:image:alt"'):
         cab = re.sub(r'(<meta ' + a + r' content=")[^"]*', lambda m: m[1] + titulo, cab)
-    cab = re.sub(r'catalogo\.css\?v=\d+', 'catalogo.css?v=4', cab); cab = re.sub(r'catalogo\.js\?v=\d+', 'catalogo.js?v=4', cab)
+    cab = re.sub(r'catalogo\.css\?v=\d+', 'catalogo.css?v=5', cab); cab = re.sub(r'catalogo\.js\?v=\d+', 'catalogo.js?v=4', cab)
     if 'catalogo.css' not in cab:
         cab = cab.replace('</head>', '<link rel="stylesheet" href="../assets/css/catalogo.css?v=3"><script defer src="../assets/js/catalogo.js?v=3"></script></head>')
     cab = cab.replace('</head>', '<script type="application/ld+json">' + json.dumps(g, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script></head>')
