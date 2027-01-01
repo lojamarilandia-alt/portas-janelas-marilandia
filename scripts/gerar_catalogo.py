@@ -27,6 +27,13 @@ CATS = [
 ]
 
 
+# cor do banner e posição da foto de cada categoria (fotos em assets/img/catalogo/)
+BANNER = {'janelas-de-aluminio': ('preto', '60% 40%'), 'portas-prontas': ('vermelho', '60% 60%'), 'portas-de-madeira': ('amarelo', '30% 30%'), 'portas-de-aluminio': ('preto', '40% 50%'),
+          'portas-de-correr': ('vermelho', '60% 60%'), 'portas-pivotantes': ('amarelo', '50% 40%'), 'portas-de-aco': ('preto', '50% 50%'), 'janelas-de-aco': ('vermelho', '50% 35%'),
+          'janelas-de-madeira': ('amarelo', '50% 40%'), 'vitros': ('preto', '60% 20%'), 'batentes': ('vermelho', '60% 70%'), 'ferragens': ('amarelo', '50% 50%'),
+          'acabamento': ('preto', '50% 40%'), 'outros': ('vermelho', '50% 30%')}
+
+
 def ler(c):
     with open(os.path.join(RAIZ, c), encoding='utf-8') as f:
         return f.read()
@@ -56,6 +63,10 @@ def grupo(p):
 def brl(v):
     s = f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
     return 'R$ ' + s
+
+
+def curto(v):
+    return brl(v).removesuffix(',00').replace(' ', chr(160))
 
 
 def menor(p):
@@ -101,7 +112,7 @@ def card(p):
     pr = [v['p'] for v in p['v'] if v.get('p')]
     valor = (f'<small>{"A partir de" if min(pr) != max(pr) else "Por"}</small> {brl(min(pr))}' if pr else 'Consultar preço')
     return (f'<li data-p="{menor(p):g}" data-m="{e(termos(p))}"><a href="{rel(p["u"])}"><img src="{foto(p)}" alt="{e(p["t"])}" width="300" height="300" loading="lazy" decoding="async">'
-            f'<b>{e(p["t"])}</b><span class="ct-med">{e(medidas(p))}</span><em>{valor}</em></a></li>')
+            f'<b>{e(p["t"])}</b><span class="ct-med">{e(medidas(p))}</span><em>{valor}</em><span class="ct-ver">Ver medidas</span></a></li>')
 
 
 def main():
@@ -115,13 +126,16 @@ def main():
     n = len(P); num = lambda k: len(G[k]); base = {k: min((menor(p) for p in l if menor(p)), default=0) for k, l in G.items()}
     topo = {k: max((menor(p) for p in l), default=0) for k, l in G.items()}
     por = {p['f']: p for p in P}; vitrine = {'portas-de-aluminio': por.get('p039'), 'vitros': por.get('p019'), 'portas-de-correr': por.get('p030')}
-    tiles = ''.join(f'<a href="#{k}"><img src="{foto(vitrine.get(k) or G[k][0])}" alt="" width="120" height="120" decoding="async"><span><b>{nome}</b><small>{num(k)} modelos, desde {brl(base[k]).removesuffix(',00').replace(' ', chr(160))}</small></span></a>' for k, nome, _, _ in cats[:10])
+    tiles = ''.join(f'<a href="#{k}"><img src="{foto(vitrine.get(k) or G[k][0])}" alt="" width="120" height="120" decoding="async"><span><b>{nome}</b><small>{num(k)} modelos, desde {curto(base[k])}</small></span></a>' for k, nome, _, _ in cats[:10])
     menu = ''.join(f'<a href="#{k}">{nome} <span>{num(k)}</span></a>' for k, nome, _, _ in cats)
     secs = ''
     for k, nome, txt, url in cats:
         mais = f'<button type="button" class="ct-mais" aria-expanded="false">Ver os {num(k)} modelos</button>' if num(k) > 8 else ''
         guia = f'<a class="ct-guia" href="{url}">Comparar {nome.split(" (")[0].split(",")[0].lower()}</a>' if url else ''
-        secs += (f'<section id="{k}" class="ct-sec" aria-labelledby="t-{k}"><div class="ct-topo"><div><h2 id="t-{k}">{nome}</h2><p>{txt}</p></div>{guia}</div>'
+        cor, foco = BANNER[k]
+        secs += (f'<section id="{k}" class="ct-sec" aria-labelledby="t-{k}"><div class="ct-ban {cor}"><div class="ct-btx"><h2 id="t-{k}">{nome}</h2><p>{txt}</p>'
+                 f'<p class="ct-selo"><small>a partir de</small> <b>{curto(base[k])}</b></p>{guia}</div>'
+                 f'<img src="../assets/img/catalogo/{k}.webp" alt="" width="900" height="900" loading="lazy" decoding="async" style="object-position:{foco}"></div>'
                  f'<ul>{"".join(card(p) for p in G[k])}</ul>{mais}</section>')
     linhas = ''.join(f'<tr><td><a href="#{k}">{nome}</a></td><td>{num(k)}</td><td>{brl(base[k])}</td><td>{brl(topo[k])}</td></tr>' for k, nome, _, _ in cats[:10])
     faq = [
@@ -136,8 +150,10 @@ def main():
     ]
     principal = f'''<main class="ct">
 <div class="ct-cab"><div class="wrap"><nav class="ct-trilha" aria-label="Trilha"><a href="../">Início</a> › Catálogo</nav>
-<h1>Catálogo de portas e janelas com preços</h1>
-<p>{n} produtos a pronta entrega em Belo Horizonte, em madeira, alumínio, aço e PVC. Veja foto, medida e preço e peça pelo WhatsApp.</p>
+<div class="ct-hero"><div><h1>Catálogo de portas e janelas com preços</h1>
+<p>{n} produtos a pronta entrega em Belo Horizonte, em madeira, alumínio, aço e PVC.</p>
+<a class="ct-chama" href="{ZAP}Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20no%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir preço no WhatsApp</a></div>
+<div class="ct-etqs"><a href="#portas-de-madeira"><span>Portas de madeira desde</span><b>{curto(base["portas-de-madeira"])}</b></a><a href="#janelas-de-aluminio"><span>Janelas de alumínio desde</span><b>{curto(base["janelas-de-aluminio"])}</b></a></div></div>
 <nav class="ct-tipos" aria-label="Tipos de produto">{tiles}</nav></div></div>
 <div class="wrap ct-corpo" id="catalogo">
 <aside class="ct-lado"><form id="ctFiltro" role="search"><label for="ctQ">Procurar no catálogo</label><input id="ctQ" type="search" placeholder="Ex.: 100x120" autocomplete="off">
@@ -173,8 +189,9 @@ def main():
         cab = re.sub(r'(<meta ' + a + r' content=")[^"]*', lambda m: m[1] + e(desc), cab)
     for a in ('property="og:title"', 'name="twitter:title"', 'name="twitter:image:alt"'):
         cab = re.sub(r'(<meta ' + a + r' content=")[^"]*', lambda m: m[1] + titulo, cab)
+    cab = re.sub(r'catalogo\.css\?v=\d+', 'catalogo.css?v=2', cab)
     if 'catalogo.css' not in cab:
-        cab = cab.replace('</head>', '<link rel="stylesheet" href="../assets/css/catalogo.css?v=1"><script defer src="../assets/js/catalogo.js?v=1"></script></head>')
+        cab = cab.replace('</head>', '<link rel="stylesheet" href="../assets/css/catalogo.css?v=2"><script defer src="../assets/js/catalogo.js?v=1"></script></head>')
     cab = cab.replace('</head>', '<script type="application/ld+json">' + json.dumps(g, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script></head>')
     t = cab + principal + t[j:]
     if t != antes:
