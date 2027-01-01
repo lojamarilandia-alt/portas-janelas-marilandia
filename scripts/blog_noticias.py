@@ -72,6 +72,7 @@ BANNERS = {
     'grade': ('grade', 'Mais proteção', 'sem perder o vento', 'Portas e janelas com grade', 'Pedir orçamento', 'porta ou janela com grade'),
     'instalacao': ('instalacao', 'A gente entrega', 'e instala em Minas', 'Em até 10x no cartão', 'Pedir orçamento', 'portas e janelas com instalação'),
 }
+FEED = '<link rel="alternate" type="application/rss+xml" title="Blog da Portas e Janelas Marilândia" href="/blog/feed.xml">'
 CSS_BANNER = (
     '<style>.bn{position:relative;display:block;overflow:hidden;margin:2rem 0;border-radius:1.25rem;aspect-ratio:16/9;background:#18181b;box-shadow:0 8px 24px rgb(0 0 0/.16)}'
     '.texto a.bn{text-decoration:none;color:#fff}.bn .bn-ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
@@ -123,7 +124,7 @@ def pagina(n, todas):
                          ('property="og:url"', url), ('property="og:image"', capa), ('name="twitter:title"', n['title']),
                          ('name="twitter:description"', n['descricao']), ('name="twitter:image"', capa), ('name="twitter:image:alt"', n['alt'])):
         h = troca(rf'<meta {re.escape(chave)} content="[^"]*">', f'<meta {chave} content="{e(valor)}">', h)
-    h = troca(r'</head>', CSS_BANNER + '</head>', h)
+    h = troca(r'</head>', FEED + CSS_BANNER + '</head>', h)
     h = re.sub(r'(rastreador\.js\?v=)\w+', r'\g<1>bn1', h)
     h = h.replace(f'data-blog="{MODELO}"', f'data-blog="{n["slug"]}"', 1)
 
@@ -157,6 +158,8 @@ def indice(publicadas):
     h = ler(arq)
     if 'data-f="noticias"' not in h:
         h = h.replace('aria-pressed="true">Todos</button>', 'aria-pressed="true">Todos</button><button type="button" data-f="noticias" aria-pressed="false">Notícias</button>', 1)
+    if 'application/rss+xml' not in h:
+        h = h.replace('</head>', FEED + '</head>', 1)
     h = re.sub(r'<article class="bm-card" data-cat="noticias">.*?</article>', '', h, flags=re.S)
     if '<div class="bm-grade">' not in h:
         sys.exit('Grade do blog não encontrada')
@@ -184,6 +187,22 @@ def sitemap(novas):
     gravar(arq, t[:fim] + linhas + t[fim:])
 
 
+def feed(publicadas):
+    """blog/feed.xml: o Pinterest lê este arquivo e cria um Pin por notícia; o Google usa no botão Seguir."""
+    data = lambda n: datetime.strptime(n['data'] + ' 08:00', '%Y-%m-%d %H:%M').replace(tzinfo=BRASILIA).strftime('%a, %d %b %Y %H:%M:%S %z')
+    itens = ''
+    for n in publicadas[:30]:
+        url, img = f'{SITE}/blog/{n["slug"]}/', RAIZ / 'assets' / 'img' / 'blog' / f'{n["capa"]}.webp'
+        src = f'{SITE}/assets/img/blog/{n["capa"]}.webp'
+        itens += (f'<item><title>{e(n["titulo"])}</title><link>{url}</link><guid isPermaLink="true">{url}</guid><pubDate>{data(n)}</pubDate>'
+                  f'<description>{e(n["descricao"])}</description><category>Notícias</category>'
+                  f'<enclosure url="{src}" length="{img.stat().st_size}" type="image/webp"/>'
+                  f'<media:content url="{src}" medium="image" type="image/webp" width="1200" height="800"/></item>\n')
+    gravar(RAIZ / 'blog' / 'feed.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">'
+           f'<channel><title>Blog da Portas e Janelas Marilândia</title><link>{SITE}/blog/</link><description>Notícias e guias sobre portas e janelas.</description>'
+           f'<language>pt-BR</language><atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>\n{itens}</channel></rss>\n')
+
+
 def resumo_ia():
     """Atualiza llms.txt e llms-full.txt, que as IAs leem."""
     sys.path.insert(0, str(RAIZ / 'scripts'))
@@ -207,6 +226,7 @@ def main():
     for n in novas:
         pagina(n, vencidas)
     indice(vencidas)
+    feed(vencidas)
     sitemap(novas)
     resumo_ia()
 
