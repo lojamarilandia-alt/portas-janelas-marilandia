@@ -10,7 +10,7 @@
     if (/pivotante/.test(t)) return 'pivotantes';
     if (/janela|basculante|vitr/.test(t)) return 'janelas';
     if (/kit|pronta/.test(t)) return 'kits';
-    if (/porta/.test(t)) return 'madeira';
+    if (/porta/.test(t) && /madeira|angelim|tauari|mogno|eucalipto|prancheta/.test(t) && !/alumínio amadeirada/.test(t)) return 'madeira';
     return 'outros';
   }
 

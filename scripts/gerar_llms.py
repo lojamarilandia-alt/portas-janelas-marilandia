@@ -163,6 +163,11 @@ def escreve_secoes(sec, max_par=2, max_chars=380, tabela_inteira=False, max_tab=
     return out
 
 
+
+def paginas_reais(padrao):
+    """Páginas que existem de verdade (as que só redirecionam ficam de fora)."""
+    return sorted(a for a in glob.glob(padrao) if 'http-equiv="refresh"' not in open(a, encoding='utf-8').read(3000))
+
 # ---------------------------------------------------------------------- produtos
 def carregar_produtos():
     txt = ler('assets/js/dados.js')
@@ -280,7 +285,6 @@ def secao_entrega():
     paginas = [('politica-de-retirada-entrega-e-trocas/index.html', 'Política de retirada, entrega e trocas', '/politica-de-retirada-entrega-e-trocas/'),
                ('envio-para-todo-brasil.html', 'Envio para todo o Brasil', '/envio-para-todo-brasil.html'),
                ('cidades-atendidas-mg.html', 'Cidades atendidas em Minas Gerais', '/cidades-atendidas-mg.html'),
-               ('areas-atendidas.html', 'Áreas atendidas', '/areas-atendidas.html'),
                ('politica-de-troca-e-devolucao/index.html', 'Política de troca e devolução', '/politica-de-troca-e-devolucao/'),
                ('orcamento-obra-construtoras/index.html', 'Orçamento para obras e construtoras', '/orcamento-obra-construtoras/'),
                ('contato/index.html', 'Contato', '/contato/')]
@@ -307,7 +311,7 @@ def secao_cidades():
     out = ['## Cidades com página própria (entrega e orçamento por região)', '',
            'A loja entrega com frota própria na Grande BH e em Minas Gerais e envia por transportadora para outros estados. '
            'Cada cidade abaixo tem uma página com produtos e canal de orçamento pelo WhatsApp.', '']
-    pastas = sorted(glob.glob(os.path.join(RAIZ, 'portas-e-janelas-*', 'index.html')))
+    pastas = paginas_reais(os.path.join(RAIZ, 'portas-e-janelas-*', 'index.html'))
     for arq in pastas:
         rel = os.path.relpath(arq, RAIZ)
         slug = rel.split('/')[0]
@@ -327,7 +331,7 @@ def secao_cidades():
 def secao_blog():
     out = ['## Blog: resumo de cada artigo', '',
            'Artigos de escolha, medidas e instalação escritos pela equipe da loja.', '']
-    for arq in sorted(glob.glob(os.path.join(RAIZ, 'blog', '*', 'index.html'))):
+    for arq in paginas_reais(os.path.join(RAIZ, 'blog', '*', 'index.html')):
         rel = os.path.relpath(arq, RAIZ)
         slug = rel.split('/')[1]
         s = sopa(rel)
@@ -348,7 +352,7 @@ def secao_blog():
 
 def secao_guias():
     out = ['## Guias de escolha: resumo de cada guia', '']
-    for arq in sorted(glob.glob(os.path.join(RAIZ, 'guias', '*.html'))):
+    for arq in paginas_reais(os.path.join(RAIZ, 'guias', '*.html')):
         rel = os.path.relpath(arq, RAIZ)
         s = sopa(rel)
         out.append(f'### {h1(s) or rel}')
@@ -379,12 +383,12 @@ def secao_resumo():
            '- Prazo de instalação varia e pode chegar a 7 dias. Orçamento da instalação pelo WhatsApp (31) 97259-2933.',
            f'- Detalhes: {SITE}/instalacao/', '']
     out += ['## Cidades atendidas com página própria', '']
-    for arq in sorted(glob.glob(os.path.join(RAIZ, 'portas-e-janelas-*', 'index.html'))):
+    for arq in paginas_reais(os.path.join(RAIZ, 'portas-e-janelas-*', 'index.html')):
         rel = os.path.relpath(arq, RAIZ); slug = rel.split('/')[0]
         s = sopa(rel)
         out.append(f'- [{h1(s) or slug}]({SITE}/{slug}/): {corta(meta_desc(s), 150)}')
     out += ['', '## Blog e guias (resumo de uma linha)', '']
-    for arq in sorted(glob.glob(os.path.join(RAIZ, 'blog', '*', 'index.html'))) + sorted(glob.glob(os.path.join(RAIZ, 'guias', '*.html'))) + [os.path.join(RAIZ, 'instalacao', 'index.html')]:
+    for arq in paginas_reais(os.path.join(RAIZ, 'blog', '*', 'index.html')) + paginas_reais(os.path.join(RAIZ, 'guias', '*.html')) + [os.path.join(RAIZ, 'instalacao', 'index.html')]:
         if not os.path.exists(arq):
             continue
         rel = os.path.relpath(arq, RAIZ); s = sopa(rel)
