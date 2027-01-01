@@ -404,6 +404,12 @@ def main():
         if alterados and not a.dry_run:
             import versionar
             versionar.versionar(RAIZ)
+            # títulos do Google que mostram o preço
+            try:
+                import ajustar_seo
+                alterados = sorted(set(alterados) | set(ajustar_seo.aplicar_proprios(P_atual())))
+            except Exception as x:
+                avisos.append(f'Título com preço não atualizado: {x}')
             # tabela de preços e "Quanto custa?" das categorias; se falhar, não impede a publicação
             try:
                 import resumo_ia

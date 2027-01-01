@@ -16,7 +16,23 @@ FINAIS = ["Pronta entrega em BH e envio para todo o Brasil. Veja fotos, medidas 
           "Pronta entrega em BH."]
 
 
+# Produtos com título próprio no Google. {preco} vira o menor preço do catálogo, então nunca fica desatualizado.
+PROPRIOS = json.load(open('scripts/seo_produtos.json', encoding='utf-8'))
+
+
+def com_preco(p, texto):
+    menor = min((v['p'] for v in p['v'] if v['p']), default=0)
+    if not menor:
+        return None
+    inteiro = float(menor).is_integer()
+    valor = f'{menor:,.0f}' if inteiro else f'{menor:,.2f}'
+    return texto.replace('{preco}', 'R$ ' + valor.replace(',', 'X').replace('.', ',').replace('X', '.'))
+
+
 def titulo(p):
+    proprio = PROPRIOS.get(p['h'], {}).get('t')
+    if proprio and com_preco(p, proprio):
+        return com_preco(p, proprio)
     t = p['t'].strip()
     for fim in (' em BH | Marilândia', ' | Marilândia', ''):
         if len(t + fim) <= 60:
@@ -25,6 +41,8 @@ def titulo(p):
 
 
 def descricao(p):
+    if PROPRIOS.get(p['h'], {}).get('d'):
+        return PROPRIOS[p['h']]['d']
     r = (p.get('r') or '').strip()
     if len(r) < 60:      # texto curto demais: começa pelo nome
         r = p['t'] + ('. ' + r if r and r.lower().rstrip('.') not in p['t'].lower() else '')
@@ -54,6 +72,12 @@ def aplicar(arq, t=None, d=None):
         open(arq, 'w', encoding='utf-8', newline='').write(cab + '</head>' + resto)
         return 1
     return 0
+
+
+def aplicar_proprios(P):
+    """Chamado na publicação do painel: mantém o preço do título igual ao do catálogo."""
+    return [p['u'] + 'index.html' for p in P if p['h'] in PROPRIOS and p['u'].endswith('/')
+            and os.path.exists(p['u'] + 'index.html') and aplicar(p['u'] + 'index.html', titulo(p), descricao(p))]
 
 
 if __name__ == '__main__':
