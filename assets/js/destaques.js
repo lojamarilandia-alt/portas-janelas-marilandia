@@ -1,14 +1,15 @@
 /* Vitrine "Mais Acessados" da página inicial. Nomes, fotos, medidas e preços vêm de dados.js.
-   ACESSADOS = produtos com mais visualizações no Google Analytics (Páginas e telas), de 02/09 a 30/11/2026, em ordem. Os dois que saíram do ar foram trocados por p044 e p019.
-   Em 29/12/2026 a loja pediu p014 (porta pronta com marco de PVC) no lugar de p019.
+   ACESSADOS = produtos mais clicados no Google (Search Console, out. a dez/2026), em ordem.
+   Em 01/01/2027 a loja pediu preço mais baixo na home: só entram os 10 primeiros com opção de até R$ 500 (TETO).
    Para atualizar a vitrine, troque os códigos nas listas abaixo. */
 (() => {
-  const ACESSADOS = ["p014", "p002", "p026", "p009", "p077", "p110", "p020", "p004", "p025", "p044"];
+  const ACESSADOS = ["p014", "p026", "p002", "p020", "p004", "p017", "p034", "p008", "p001", "p012", "p027", "p121", "p007", "p009"];
+  const TETO = 500;
   const GRUPOS = {
-    madeira: { ids: ["p032", "p108", "p045", "p011", "p051"], link: "#lista-m0", ver: "Ver todas as portas de madeira" },
+    madeira: { ids: ["p011", "p045", "p036", "p108", "p032"], link: "#lista-m0", ver: "Ver todas as portas de madeira" },
     janelas: { ids: ["p044", "p002", "p013", "p022", "p064"], link: "categorias/janelas-de-aluminio.html", ver: "Ver todas as janelas de alumínio" },
     maximar: { ids: ["p019", "p103", "p115"], link: "?busca=maxi-ar", ver: "Ver os vitrôs maxim-ar" },
-    portas: { ids: ["p119", "p111", "p093", "p110", "p049"], link: "#lista-m1", ver: "Ver todas as portas de alumínio" },
+    portas: { ids: ["p017", "p121", "p027", "p119", "p110"], link: "#lista-m1", ver: "Ver todas as portas de alumínio" },
     ferragens: { ids: ["p047", "p094", "p089", "p095", "p097"], link: "#lista-m4", ver: "Ver ferragens, tintas e acessórios" }
   };
   const grade = document.getElementById("dq-grade");
@@ -55,7 +56,7 @@
   const verTodos = document.getElementById("dq-vertodos");
   function mostrar(g) {
     const grupo = GRUPOS[g];
-    grade.innerHTML = (grupo ? grupo.ids : ACESSADOS).map(id => cartao(id)).join("");
+    grade.innerHTML = (grupo ? grupo.ids : ACESSADOS.filter(id => { const p = P.find(x => x.f === id); return p && Math.min(...p.v.map(v => v.p)) <= TETO; }).slice(0, 10)).map(id => cartao(id)).join("");
     verTodos.href = grupo ? grupo.link : "#lista-todos";
     verTodos.textContent = (grupo ? grupo.ver : "Ver todos os produtos") + " →";
     document.querySelectorAll("[data-destaque]").forEach(b => b.setAttribute("aria-pressed", b.dataset.destaque === (g || "todos")));
