@@ -424,6 +424,9 @@ def montar(texto_atual, max_faq=0, completo=False):
 
 
 def main():
+    if '--stdout' not in sys.argv:  # o catálogo acompanha os preços novos em toda publicação
+        import gerar_catalogo
+        gerar_catalogo.main()
     atual = ler('llms.txt')
     curto = montar(atual)
     cheio = montar(atual, completo=True)

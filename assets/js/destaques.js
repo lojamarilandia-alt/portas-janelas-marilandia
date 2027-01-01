@@ -57,8 +57,8 @@
   function mostrar(g) {
     const grupo = GRUPOS[g];
     grade.innerHTML = (grupo ? grupo.ids : ACESSADOS.filter(id => { const p = P.find(x => x.f === id); return p && Math.min(...p.v.map(v => v.p)) <= TETO; }).slice(0, 10)).map(id => cartao(id)).join("");
-    verTodos.href = grupo ? grupo.link : "#lista-todos";
-    verTodos.textContent = (grupo ? grupo.ver : "Ver todos os produtos") + " →";
+    verTodos.href = grupo ? grupo.link : "produtos/";
+    verTodos.textContent = (grupo ? grupo.ver : "Ver o catálogo com preços") + " →";
     document.querySelectorAll("[data-destaque]").forEach(b => b.setAttribute("aria-pressed", b.dataset.destaque === (g || "todos")));
     const faixa = document.querySelector(".dq-chips"), ativo = faixa.querySelector('[aria-pressed="true"]');
     if (ativo) faixa.scrollLeft = ativo.offsetLeft - faixa.offsetLeft - (faixa.clientWidth - ativo.offsetWidth) / 2;

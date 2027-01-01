@@ -4,6 +4,8 @@
 
 Versão completa, com preço de cada medida de todos os produtos, fretes, cidades e blog: https://portasejanelasmarilandia.com.br/llms-full.txt
 
+Catálogo com foto, medida e preço de todos os produtos: https://portasejanelasmarilandia.com.br/produtos/
+
 ## Dados da loja
 
 - Nome oficial: Portas e Janelas Marilândia (CNPJ 29.167.576/0001-20)
@@ -2615,12 +2617,12 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
 
 ## Páginas úteis
 
-- [Catálogo completo](https://portasejanelasmarilandia.com.br/produtos/)
+- [Catálogo de portas e janelas com preços](https://portasejanelasmarilandia.com.br/produtos/): todos os produtos da loja com foto, medidas e preço, separados por tipo, e tabela com o menor e o maior preço de cada um.
 - [Calculadora de medidas de portas](https://portasejanelasmarilandia.com.br/calculadora-medidas-portas/)
 - [Orçamento para obras e construtoras](https://portasejanelasmarilandia.com.br/orcamento-obra-construtoras/)
 - [Portas e janelas no Barreiro e em Belo Horizonte](https://portasejanelasmarilandia.com.br/portas-e-janelas-belo-horizonte/)
 - [Portas e janelas em Contagem e Betim](https://portasejanelasmarilandia.com.br/portas-e-janelas-contagem/)
-- [Portas e janelas em Ibirité e Sarzedo](https://portasejanelasmarilandia.com.br/portas-e-janelas-ibirite-sarzedo/)
+- [Portas e janelas em Ibirité](https://portasejanelasmarilandia.com.br/portas-e-janelas-ibirite/)
 - [Perguntas frequentes](https://portasejanelasmarilandia.com.br/faq/)
 - [Contato](https://portasejanelasmarilandia.com.br/contato/)
 - [Cidades atendidas em Minas Gerais](https://portasejanelasmarilandia.com.br/cidades-atendidas-mg.html)
