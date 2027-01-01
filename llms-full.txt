@@ -1769,6 +1769,7 @@ Cada produto abaixo traz a página oficial, as medidas disponíveis com o preço
 - **Quanto custa uma porta com batente de alumínio?** No nosso catálogo, a Porta Batente em Alumínio custa R$ 285 (64x214, 74x214 e 84x214 cm) e a Porta e Marco de Alumínio custa R$ 399 (60, 70 ou 80 cm).
 - **Porta com batente de alumínio serve para banheiro?** O alumínio não apodrece com a umidade, por isso é uma escolha comum em banheiro e lavanderia. Confirme o modelo e a medida do vão.
 - **Precisa quebrar a parede para instalar trilho invisível?** Em geral, não. O trilho é fixado por fora e fica escondido atrás da folha. Quem exige obra na parede é a porta embutida.
+- **Posso usar o dinheiro para pagar o instalador?** Pode. O crédito cobre material, mão de obra, projeto e assistência técnica.
 - **Como saber se a janela cabe no meu vão?** Meça a largura e a altura do vão pronto em três pontos, use a menor medida e confirme com a loja.
 - **Qual medida do vão devo informar?** A menor de três medidas: largura embaixo, no meio e em cima; altura à esquerda, no centro e à direita. Veja o passo a passo em como medir o vão.
 - **A loja instala a porta?** Sim, em toda Minas Gerais, com montador próprio, segurança e garantia. Peça o orçamento da instalação pelo WhatsApp. Veja como funciona em /instalacao/.
@@ -2060,6 +2061,26 @@ A loja entrega com frota própria na Grande BH e em Minas Gerais e envia por tra
 
 Artigos de escolha, medidas e instalação escritos pela equipe da loja.
 
+### Janeiro de 2027 terá mais chuva em Minas: como evitar água entrando pela janela e pela porta
+- Página: https://portasejanelasmarilandia.com.br/blog/chuva-janeiro-2027-minas-gerais-agua-entrando-pela-janela/
+- Resumo: Inmet prevê janeiro de 2027 com mais chuva em Minas Gerais. Veja por que entra água pela janela e pela porta e o que revisar antes do temporal.
+- **O que diz a previsão para Minas Gerais**
+  - A tendência divulgada no fim de dezembro é de um mês mais molhado e mais quente que o normal . No Sudeste, a chuva acima da média também é esperada no Rio de Janeiro e no Espírito Santo . É uma previsão para o mês inteiro. Para o dia a dia, acompanhe os avisos do Inmet e da…
+- **Por que entra água pela janela quando chove?**
+  - Quase nunca é culpa do vidro. Olhe por onde a água aparece e compare:
+  - Onde a água aparece | Causa mais comum | O que fazer
+  - Poça no trilho de baixo | Furos de drenagem entupidos | Limpar o trilho e desentupir os furos
+  - Canto entre a janela e a parede | Vedação ressecada ou descolada | Retirar a antiga e aplicar selante novo, com tudo seco
+  - Embaixo do peitoril | Peitoril sem caimento ou sem pingadeira | Corrigir o caimento para fora
+- **Checklist de 20 minutos antes do temporal**
+  - Aspire ou escove o trilho. Folha seca e terra são o que mais entope.
+- **E a porta de madeira que incha?**
+  - Madeira sem proteção absorve umidade, aumenta de tamanho e começa a prender. Não lixe a porta no meio do período de chuva: quando ela secar, pode sobrar folga. Veja por que a porta empena na chuva e como proteger a parte de baixo .
+- **Perguntas frequentes**
+  - Por que entra água pela janela de correr? O motivo mais comum é trilho sujo com os furos de drenagem entupidos. A água acumula e transborda para dentro. Limpe o trilho e teste com um copo de água.
+  - Qual produto usar para vedar a janela? Para o encontro do marco com a parede, use selante próprio para área externa e compatível com o material da janela. Aplique com a superfície limpa e seca e siga o tempo de cura da embalagem.
+  - Posso tampar os furos do trilho para não entrar vento? Não. Esses furos servem para a água sair. Se forem tampados, ela volta para dentro de casa.
+
 ### Como escolher janela de alumínio para quarto, sala e banheiro sem errar na ventilação e vedação
 - Página: https://portasejanelasmarilandia.com.br/blog/como-escolher-janela-de-aluminio-quarto-sala-banheiro/
 - Resumo: Compare janela veneziana, maxim-ar e de correr de alumínio para quarto, sala e banheiro, com dicas de ventilação, vedação, manutenção e segurança.
@@ -2305,6 +2326,26 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Batente e marco são a mesma coisa? No uso comum, sim: é a estrutura fixada na parede que recebe a folha. Aduela também é usada como sinônimo.
   - Quantos lados de guarnição preciso? Normalmente se faz o acabamento nos dois lados do vão. Confirme se o preço do alisar é por peça, por lado ou por jogo.
 
+### Onda de calor em Minas: qual janela ventila mais e como deixar a casa mais fresca
+- Página: https://portasejanelasmarilandia.com.br/blog/onda-de-calor-janela-que-ventila-mais-casa-fresca/
+- Resumo: O ano começa com onda de calor em Minas Gerais. Compare quanto cada tipo de janela abre e veja como usar a ventilação cruzada para refrescar a casa.
+- **Calor continua nos primeiros dias de 2027**
+  - Minas Gerais virou o ano sob onda de calor. O Inmet indicava o fenômeno até 2 de janeiro, e o Climatempo estendia o período até o dia 7 . A previsão para o mês também é de temperatura acima da média em quase todo o estado .
+- **Qual tipo de janela ventila mais?**
+  - Compare pela área que realmente abre, não pelo tamanho da janela:
+  - Tipo de janela | Quanto do vão abre | Ponto de atenção
+  - De giro (abrir) | Quase todo | Precisa de espaço livre para a folha
+  - Maxim-ar | Depende do ângulo de abertura | Ajuda em chuva fraca; vai bem em banheiro e cozinha
+  - Correr 2 folhas | Cerca de metade | Uma folha sempre fica na frente da outra
+- **Como fazer ventilação cruzada**
+  - A ideia é simples: o vento entra por uma abertura e sai por outra, em paredes opostas ou vizinhas . Sem saída, o ar fica parado, mesmo com a janela toda aberta.
+- **Veneziana refresca mesmo?**
+  - Ela segura o sol antes que ele esquente o quarto. Em uma pesquisa on-line com 473 moradores no Brasil , quem tinha veneziana relatou mais conforto térmico e visual do que quem tinha só janela de vidro. É percepção de moradores, não medição de temperatura, mas combina com a…
+- **Perguntas frequentes**
+  - Qual janela é melhor para quarto quente? Uma que faça sombra e deixe passar ar, como a veneziana, combinada com a porta do quarto aberta ou outra abertura para o ar sair.
+  - Janela de correr ventila bem? Ventila, mas a de 2 folhas abre cerca de metade do vão. Se o quarto é muito quente, considere uma janela mais larga ou um modelo que abra mais.
+  - É melhor deixar a janela aberta ou fechada no calor? Nas horas de sol forte, mantenha fechado e sombreado o lado que recebe sol. Abra quando o ar de fora estiver mais fresco, em geral de noite e de manhã cedo.
+
 ### Porta camarão completa com batente: o que vem, medidas e onde usar
 - Página: https://portasejanelasmarilandia.com.br/blog/porta-camarao-completa-com-batente/
 - Resumo: Porta camarão completa com batente: o que vem no conjunto, espaço para dobrar, lado de abertura, medidas de 60 a 80 cm e diferença para a sanfonada.
@@ -2460,6 +2501,29 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Porta sanfonada de PVC estraga com água? O PVC não enferruja nem apodrece, por isso vai bem em banheiro e lavanderia. Evite só solvente e produto abrasivo na limpeza.
   - A porta sanfonada tem chave? Alguns modelos têm trinco ou fecho simples. Confirme o fecho do modelo antes de comprar. Ela não é indicada para segurança de entrada.
 
+### Reforma Casa Brasil financia troca de portas e janelas: veja as regras para usar em 2027
+- Página: https://portasejanelasmarilandia.com.br/blog/reforma-casa-brasil-trocar-portas-e-janelas-como-funciona/
+- Resumo: Reforma Casa Brasil cobre troca de portas e janelas: crédito de R$ 10 mil a R$ 50 mil, juros de 0,99% ao mês e renda até R$ 13 mil. Veja como planejar.
+- **O que o programa cobre**
+  - A lista de serviços da Caixa tem um item só para portas e janelas. O crédito também pode pagar material, mão de obra, projeto e assistência técnica . Ou seja: cabe a janela e cabe o serviço de quem instala.
+- **Regras principais**
+  - Regra | Como está hoje
+  - Renda familiar bruta | Até R$ 13 mil por mês
+  - Valor | De R$ 10 mil a R$ 50 mil
+  - Juros | 0,99% ao mês
+  - As condições foram ampliadas em maio de 2026 . Elas podem mudar: confirme no site ou em uma agência da Caixa antes de assinar. A aprovação depende de análise de crédito.
+- **Quanto fica a parcela?**
+  - Só para ter ideia, calculamos a 0,99% ao mês, com parcelas fixas e sem outros custos:
+  - Valor | 36 parcelas | 72 parcelas
+  - R$ 10 mil | R$ 331,57 | R$ 194,88
+  - R$ 20 mil | R$ 663,14 | R$ 389,76
+- **Passo a passo para não perder o prazo**
+  - Liste cada porta e cada janela que vai trocar, com foto.
+- **Perguntas frequentes**
+  - O Reforma Casa Brasil paga troca de portas e janelas? Sim. Instalar ou trocar portas e janelas está na lista de serviços divulgada pela Caixa.
+  - Posso usar o dinheiro para pagar o instalador? Pode. O crédito cobre material, mão de obra, projeto e assistência técnica.
+  - Quem ganha até R$ 13 mil tem aprovação garantida? Não. A renda é uma das condições, mas a Caixa também faz análise de crédito.
+
 ### Salva-porta: o que é e como proteger a porta de madeira da água
 - Página: https://portasejanelasmarilandia.com.br/blog/salva-porta-como-proteger-porta-de-madeira-da-agua/
 - Resumo: Salva-porta é o protetor da parte de baixo da porta de madeira. Veja se funciona, como instalar sem prender umidade e quando é hora de trocar a porta.
@@ -2496,6 +2560,26 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Qual o tamanho padrão de janela de quarto? 100x120 e 100x150 cm são as medidas que mais aparecem nos modelos para quarto do catálogo.
   - Qual o tamanho de janela de banheiro? Para banheiro, o vitrô maxi-ar nas medidas 40x40, 50x50 e 60x60 cm costuma atender.
 
+### Tendências de portas para 2027: madeira em tom quente, batente colorido e vidro canelado
+- Página: https://portasejanelasmarilandia.com.br/blog/tendencias-de-portas-2027-cores-madeira-vidro/
+- Resumo: Tendências de portas para 2027: madeira quente, batente colorido, porta da cor da parede e vidro canelado. Veja o que funciona em casa brasileira.
+- **O que está em alta**
+  - Tendência | Onde combina | Cuidado
+  - Madeira em tom quente | Entrada, sala e quartos | Comparar com o piso para não brigar o tom
+  - Batente colorido | Corredor e quarto | Cor forte pede parede neutra
+  - Porta da cor da parede | Sala pequena e corredor | Exige boa pintura e alinhamento
+  - As quatro primeiras aparecem em levantamentos recentes: o da Revista Oeste , que reúne fabricante e revista de decoração, e o do Terra , que destaca o vidro e as portas grandes. São opiniões de quem projeta, não pesquisa de vendas.
+- **Madeira em tom quente: a mais fácil de acertar**
+  - Ela conversa com piso vinílico, cimento queimado e parede clara. A dica é repetir o tom em mais um ponto do ambiente, como um móvel ou rodapé. Repare também no material: “aparência de madeira” pode ser madeira maciça, lâmina ou pintura, e cada uma pede um cuidado. Entenda a…
+- **Cor sem arrependimento**
+  - Se bate medo de pintar a porta inteira, comece pelo batente. É menos área, custa pouco e dá para voltar atrás. Azul, verde e terracota funcionam bem com parede branca ou bege.
+- **O que muda em casa pequena**
+  - Porta da mesma cor da parede deixa o ambiente visualmente maior, porque não corta a vista. Onde a folha atrapalha a circulação, porta de correr resolve: veja como funciona o trilho invisível . Na entrada, compare pivotante de madeira e de alumínio .
+- **Perguntas frequentes**
+  - Porta branca saiu de moda? Não. Ela continua funcionando, principalmente com parede clara. O que mudou é que madeira e cor viraram opções mais procuradas em projetos.
+  - Qual cor de porta valoriza a casa? Tons neutros e madeira agradam mais gente. Se pretende vender ou alugar, deixe a cor forte para portas internas.
+  - Posso pintar porta de alumínio? Pode, mas precisa de preparação e produto próprios para metal. Muitas vezes compensa mais comprar na cor desejada.
+
 ### Verga e contraverga de janela: para que servem e qual medida usar
 - Página: https://portasejanelasmarilandia.com.br/blog/verga-e-contraverga-janela-medidas/
 - Resumo: Verga e contraverga de janela: para que servem, quanto passar de cada lado do vão, exemplos por tamanho de janela e o que conferir antes de instalar.
@@ -2515,6 +2599,26 @@ Artigos de escolha, medidas e instalação escritos pela equipe da loja.
   - Porta precisa de contraverga? Não. A porta vai até o piso, então leva só a verga, em cima. A contraverga é para janelas.
   - Janela pequena de banheiro precisa de verga e contraverga? Sim. O vão é menor, mas os cantos também concentram esforço. A referência de pelo menos 20 cm de cada lado continua valendo.
   - Dá para fazer verga em casa pronta? Dá, mas é preciso escorar a parede e abrir com cuidado. É serviço para profissional, porque há peso em cima do vão.
+
+### Férias de janeiro: como proteger portas e janelas antes de viajar
+- Página: https://portasejanelasmarilandia.com.br/blog/viajar-nas-ferias-como-proteger-portas-e-janelas/
+- Resumo: Vai viajar nas férias de janeiro? Veja o que revisar em portas e janelas, as dicas da Polícia Militar e quando vale a pena usar grade ou trocar a porta.
+- **Por que janeiro pede mais atenção**
+  - Muita casa fica vazia ao mesmo tempo. Um levantamento do Estado de Minas contou 506 furtos a residências em Belo Horizonte em janeiro de 2024 , e 888 na Grande BH. Em 39% dos casos da capital houve arrombamento de porta, janela, tranca ou cadeado . Os números são daquele ano…
+- **Checklist de portas e janelas**
+  - Tranque e destranque cada porta. A lingueta precisa entrar inteira no batente.
+- **O que a polícia recomenda**
+  - Trancar portas, janelas e portões e pedir a uma pessoa de confiança que observe o imóvel .
+- **Grade, porta de aço ou fechadura nova?**
+  - Situação | O que costuma resolver
+  - Porta boa, tranca fraca | Trocar a fechadura e reforçar o batente
+  - Folha oca na entrada | Trocar por porta própria para área externa
+  - Janela baixa, voltada para a rua | Janela com grade
+  - Para porta de correr, entenda como funciona a fechadura bico de papagaio . Para a entrada, compare madeira maciça, alumínio e aço . Veja também as opções de janela com grade .
+- **Perguntas frequentes**
+  - Deixar luz acesa ajuda? Uma luz acesa o dia todo pode mostrar que não há ninguém. Lâmpada com temporizador, que acende e apaga em horários normais, disfarça melhor.
+  - Qual porta é mais segura para a entrada? A segurança depende do conjunto: folha própria para área externa, batente bem fixado, dobradiças firmes e boa fechadura. Uma porta forte em batente solto não resolve.
+  - Janela de alumínio pode ter grade? Pode. Há modelos que já vêm com grade e também dá para instalar grade separada, conforme o vão.
 
 ## Guias de escolha: resumo de cada guia
 

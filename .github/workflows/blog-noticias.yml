@@ -1,0 +1,43 @@
+name: Publica a notícia do dia no blog
+
+on:
+  schedule:
+    # 08:07 em Brasília, com novas tentativas às 10:37 e 14:07 caso a primeira atrase ou falhe
+    - cron: '7 11 * * *'
+    - cron: '37 13 * * *'
+    - cron: '7 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-noticias
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gera a página
+        run: |
+          pip install -q beautifulsoup4
+          python3 scripts/blog_noticias.py
+
+      - name: Publica no site
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nada para hoje."; exit 0; fi
+          git config user.name "Blog Marilandia"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Blog: publica a noticia do dia"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          sleep 120
+          python3 scripts/indexnow.py --horas 1 || true
