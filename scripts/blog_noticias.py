@@ -65,6 +65,34 @@ def foto_html(f):
             f'<figcaption>{e(f["legenda"])} Foto: Pexels.</figcaption></figure>')
 
 
+# Banners da própria loja: (foto, título, parte em destaque, linha de apoio, texto do botão, pedido na mensagem)
+BANNERS = {
+    'janela': ('janela', 'Janela nova,', 'casa mais fresca', 'Vários tamanhos a pronta entrega', 'Pedir orçamento', 'uma janela'),
+    'porta': ('porta', 'A entrada que', 'sua casa merece', 'Portas de madeira, alumínio e aço', 'Pedir orçamento', 'uma porta'),
+    'grade': ('grade', 'Mais proteção', 'sem perder o vento', 'Portas e janelas com grade', 'Pedir orçamento', 'porta ou janela com grade'),
+    'instalacao': ('instalacao', 'A gente entrega', 'e instala em Minas', 'Em até 10x no cartão', 'Pedir orçamento', 'portas e janelas com instalação'),
+}
+CSS_BANNER = (
+    '<style>.bn{position:relative;display:block;overflow:hidden;margin:2rem 0;border-radius:1.25rem;aspect-ratio:16/9;background:#18181b;box-shadow:0 8px 24px rgb(0 0 0/.16)}'
+    '.texto a.bn{text-decoration:none;color:#fff}.bn .bn-ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
+    '.bn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.82) 0,rgb(0 0 0/.6) 42%,rgb(0 0 0/0) 78%)}'
+    '.bn-tx{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.3rem;padding:1.75rem;line-height:1.15}'
+    '.bn-tx b,.bn-tx mark{font-size:1.9rem;font-weight:800;text-transform:uppercase}.bn-tx mark{background:#FFD100;color:#18181b;padding:.1rem .5rem}'
+    '.bn-tx small{margin:.55rem 0 .9rem;font-size:1rem}.bn-bt{border-radius:999px;background:#15803d;color:#fff;font-size:1rem;font-weight:800;padding:.8rem 1.4rem}'
+    '.bn .bn-logo{position:absolute;z-index:1;right:1rem;bottom:1rem;width:7.5rem;height:auto;border-radius:.5rem}'
+    '@media(max-width:640px){.bn{aspect-ratio:1/1}.bn::after{background:linear-gradient(0deg,rgb(0 0 0/.88) 0,rgb(0 0 0/.62) 45%,rgb(0 0 0/0) 80%)}'
+    '.bn-tx{justify-content:flex-end;padding:1.1rem}.bn-tx b,.bn-tx mark{font-size:1.45rem}.bn-tx small{margin:.4rem 0 .7rem;font-size:.95rem}.bn .bn-logo{top:.9rem;bottom:auto;right:.9rem;width:6.2rem}}</style>')
+
+
+def banner(chave, n):
+    img, linha1, linha2, apoio, botao, quero = BANNERS[chave]
+    zap = 'https://wa.me/5531972592933?text=' + quote(f'Olá! Vi no blog "{n["titulo"]}" e quero um orçamento de {quero}.\nMedida do vão: \nMinha cidade: ')
+    return (f'<a class="bn" data-banner="{chave}" href="{e(zap)}" target="_blank" rel="noopener" aria-label="{e(linha1)} {e(linha2)}. {e(apoio)}. {e(botao)} no WhatsApp">'
+            f'<img class="bn-ft" src="{foto("banner-" + img)}" alt="" width="1200" height="896" loading="lazy" decoding="async">'
+            f'<span class="bn-tx"><b>{e(linha1)}</b><mark>{e(linha2)}</mark><small>{e(apoio)}</small><span class="bn-bt">{e(botao)}</span></span>'
+            f'<img class="bn-logo" src="../../assets/img/logo.svg" alt="" width="399" height="105" loading="lazy" decoding="async"></a>')
+
+
 def pagina(n, todas):
     url = f'{SITE}/blog/{n["slug"]}/'
     h = ler(RAIZ / 'blog' / MODELO / 'index.html')
@@ -95,6 +123,8 @@ def pagina(n, todas):
                          ('property="og:url"', url), ('property="og:image"', capa), ('name="twitter:title"', n['title']),
                          ('name="twitter:description"', n['descricao']), ('name="twitter:image"', capa), ('name="twitter:image:alt"', n['alt'])):
         h = troca(rf'<meta {re.escape(chave)} content="[^"]*">', f'<meta {chave} content="{e(valor)}">', h)
+    h = troca(r'</head>', CSS_BANNER + '</head>', h)
+    h = re.sub(r'(rastreador\.js\?v=)\w+', r'\g<1>bn1', h)
     h = h.replace(f'data-blog="{MODELO}"', f'data-blog="{n["slug"]}"', 1)
 
     corpo = n['corpo'].replace('{{video}}', video_html(n['video']))
@@ -102,17 +132,19 @@ def pagina(n, todas):
         corpo = corpo.replace('{{foto%d}}' % i, foto_html(f))
     if '{{' in corpo:
         sys.exit('Marcador sem conteúdo em ' + n['slug'])
+    partes = corpo.split('<h2>')  # primeiro banner no meio do texto, antes de um subtítulo
+    meio = max(2, len(partes) // 2)
+    corpo = '<h2>'.join(partes[:meio]) + banner(n['banners'][0], n) + '<h2>' + '<h2>'.join(partes[meio:])
     faq = ''.join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(r)}</p></details>' for i, (q, r) in enumerate(n['faq']))
     fontes = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in n['fontes'])
     leia = ''.join(cartao(o, '../../', 3, '../') for o in [x for x in todas if x['slug'] != n['slug']][:3])
-    zap = 'https://wa.me/5531972592933?text=' + quote('Olá! Li no blog: ' + n['titulo'] + '. Quero tirar uma dúvida.')
     principal = (
         f'<main>\n<div class="wrap py-6"><nav class="mb-3 text-xs text-zinc-500" aria-label="Trilha"><a class="underline" href="../../">Início</a> › '
         f'<a class="underline" href="../">Blog</a> › {e(n["trilha"])}</nav><article class="guia texto gv-artigo bm-artigo"><span class="bm-tag">Notícias</span>'
         f'<h1>{e(n["titulo"])}</h1><p class="gv-autor">Por Equipe Marilândia • publicado em <time datetime="{publicado}">{data_br(n)}</time> • {minutos(n)} min de leitura</p>'
         f'<figure class="bl-capa bm-capa"><img src="{foto(n["capa"])}" alt="{e(n["alt"])}" width="1200" height="800" fetchpriority="high" decoding="async">'
         f'<figcaption>{e(n["alt"])}. Foto: Pexels.</figcaption></figure><p class="gv-resumo">{n["resumo"]}</p>\n{corpo}\n'
-        f'<p><a class="btn bg-acao text-white" href="{zap}" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></p>'
+        f'{banner(n["banners"][1], n)}'
         f'<h2>Perguntas frequentes</h2><div class="gv-faq">{faq}</div><h2>Fontes</h2><ul>{fontes}</ul>'
         f'<p class="bl-leg">Fotos e vídeo ilustrativos, de banco de imagens.</p></article>'
         f'<section class="bm-leia" aria-labelledby="bmLeia"><h2 id="bmLeia">Leia também</h2><div class="bm-grade">{leia}</div></section></div>\n</main>')

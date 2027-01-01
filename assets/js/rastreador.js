@@ -61,12 +61,12 @@
   // cliques no WhatsApp e em botões de orçamento
   var ZAP = /^(https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\/|whatsapp:)/i;
   var ultimoZap = 0, ultimo = {};
-  function evento(tipo) {
+  function evento(tipo, banner) {
     var agora = Date.now();
     if (tipo === 'whatsapp') ultimoZap = agora;
     if (agora - (ultimo[tipo] || 0) < 1500) return;   // clique duplo
     ultimo[tipo] = agora;
-    var dados = { p_kind: tipo, p_path: location.pathname, p_title: document.title, p_known: !!origem };
+    var dados = { p_kind: tipo, p_path: location.pathname, p_title: (banner ? 'Banner ' + banner + ' · ' : '') + document.title, p_known: !!origem };
     for (var k in origem || {}) dados[k] = origem[k];
     enviar('track_event', dados);
   }
@@ -80,7 +80,7 @@
   function clique(e) {
     var el = e.target.closest && e.target.closest('a, button, [role="button"], input[type="submit"]');
     if (!el || (e.type === 'auxclick' && e.button !== 1)) return;
-    if (el.href && ZAP.test(el.href)) return evento('whatsapp');
+    if (el.href && ZAP.test(el.href)) return evento('whatsapp', el.getAttribute('data-banner'));
     var rede = redeDoLink(el);
     if (rede) return enviar('track_social', { p_rede: rede, p_path: location.pathname });
     if (/or[çc]amento/i.test(el.textContent || el.value || '')) {

@@ -63,5 +63,9 @@
    "Secretaria de Saúde do Espírito Santo: horários do mosquito",
    "https://mosquito.saude.es.gov.br/aedes-aegypti"
   ]
+ ],
+ "banners": [
+  "janela",
+  "grade"
  ]
 }
